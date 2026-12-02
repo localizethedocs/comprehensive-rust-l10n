@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Comprehensive Rust 🦀\n"
-"POT-Creation-Date: 2026-05-19T11:02:32Z\n"
+"POT-Creation-Date: 2026-12-02T05:15:20Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -29,12 +29,8 @@ msgstr ""
 msgid "// SPDX-License-Identifier: Apache-2.0\n"
 msgstr ""
 
-#: src/user-defined-types/static.md:15
-msgid "\"Welcome to RustOS 3.14\""
-msgstr ""
-
 #: src/user-defined-types/static.md:18
-msgid "\"{BANNER}\""
+msgid "\"{VERSION}\""
 msgstr ""
 
 #: src/user-defined-types/static.md:22
@@ -57,24 +53,30 @@ msgid ""
 "required by types with interior mutability such as `Mutex<T>`."
 msgstr ""
 
-#: src/user-defined-types/static.md:35
-msgid "More to Explore"
+#: src/user-defined-types/static.md:34
+msgid ""
+"`VERSION` stores the integer directly at its associated memory location. "
+"Demo: Print `&VERSION` with `{:p}` to show this address."
 msgstr ""
 
 #: src/user-defined-types/static.md:37
+msgid "More to Explore"
+msgstr ""
+
+#: src/user-defined-types/static.md:39
 msgid ""
 "Because `static` variables are accessible from any thread, they must be "
 "`Sync`. Interior mutability is possible through a [`Mutex`](https://doc.rust-"
 "lang.org/std/sync/struct.Mutex.html), atomic or similar."
 msgstr ""
 
-#: src/user-defined-types/static.md:42
+#: src/user-defined-types/static.md:44
 msgid ""
 "It is common to use `OnceLock` in a static as a way to support "
 "initialization on first use. `OnceCell` is not `Sync` and thus cannot be "
 "used in this context."
 msgstr ""
 
-#: src/user-defined-types/static.md:45
+#: src/user-defined-types/static.md:47
 msgid "Thread-local data can be created with the macro `std::thread_local`."
 msgstr ""

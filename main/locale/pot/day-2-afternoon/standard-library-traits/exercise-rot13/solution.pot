@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Comprehensive Rust 🦀\n"
-"POT-Creation-Date: 2026-05-19T11:02:32Z\n"
+"POT-Creation-Date: 2026-12-02T05:15:20Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -24,11 +24,11 @@ msgid "// SPDX-License-Identifier: Apache-2.0\n"
 msgstr ""
 
 #: src/std-traits/solution.md:24
-msgid "'A'"
+msgid "b'A'"
 msgstr ""
 
 #: src/std-traits/solution.md:24
-msgid "'a'"
+msgid "b'a'"
 msgstr ""
 
 #: src/std-traits/solution.md:39

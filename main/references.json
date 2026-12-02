@@ -37,9 +37,9 @@
     "branch" : "main",
     "commit" : 
     {
-      "date" : "2026-10-23 16:40:05 +0000",
-      "hash" : "c271ecdcb63c37195fcc9715039a96ed7d758e80",
-      "title" : "Avoid saying \"return\" when we don't mean return (#3314)"
+      "date" : "2026-12-01 20:31:26 +0000",
+      "hash" : "3364373ed38ee9f1c9211642f8690cab028450d0",
+      "title" : "cargo: bump pretty_env_logger from 0.5.0 to 0.6.0 (#3360)"
     }
   },
   "type" : "branch",
