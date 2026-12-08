@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Comprehensive Rust 🦀\n"
-"POT-Creation-Date: 2026-05-19T11:02:32Z\n"
+"POT-Creation-Date: 2026-12-08T20:05:40Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -48,7 +48,7 @@ msgid "Owned Trait Objects"
 msgstr ""
 
 #: src/smart-pointers.md:15
-msgid "Exercise: Binary Tree"
+msgid "Exercise: Binary Search Tree"
 msgstr ""
 
 #: src/smart-pointers.md:15

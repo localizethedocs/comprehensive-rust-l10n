@@ -1,0 +1,64 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-08T20:05:40Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/smart-pointers/exercise.md:6
+msgid "Exercise: Binary Search Tree"
+msgstr ""
+
+#: src/smart-pointers/exercise.md:8
+msgid ""
+"A _binary tree_ is a tree-type data structure where each node has at most "
+"two children (left and right). In this exercise, we will implement a _binary "
+"search tree_, which maintains an ordering invariant: for every node, all "
+"values in its left subtree are smaller than its value, and all values in its "
+"right subtree are larger. The `insert` and `has` methods rely on this "
+"ordering to decide which subtree to visit. A given value should only be "
+"stored in the tree once, i.e. no duplicate nodes."
+msgstr ""
+
+#: src/smart-pointers/exercise.md:16
+msgid "Implement the following types, so that the given tests pass."
+msgstr ""
+
+#: src/smart-pointers/exercise.md:19
+msgid "// Copyright 2023 Google LLC\n"
+msgstr ""
+
+#: src/smart-pointers/exercise.md:20
+msgid "// SPDX-License-Identifier: Apache-2.0\n"
+msgstr ""
+
+#: src/smart-pointers/exercise.md:21
+msgid "/// A node in the binary search tree.\n"
+msgstr ""
+
+#: src/smart-pointers/exercise.md:29
+msgid "/// A possibly-empty subtree.\n"
+msgstr ""
+
+#: src/smart-pointers/exercise.md:33
+msgid ""
+"/// A container storing a set of values, using a binary search tree.\n"
+"///\n"
+"/// If the same value is added multiple times, it is only stored once.\n"
+msgstr ""
+
+#: src/smart-pointers/exercise.md:59
+msgid ""
+"// Implement `new` for `Node`.\n"
+"// Implement `new`, `insert`, `len`, and `has` for `Subtree`.\n"
+msgstr ""
+
+#: src/smart-pointers/exercise.md:75
+msgid "// not a unique item\n"
+msgstr ""

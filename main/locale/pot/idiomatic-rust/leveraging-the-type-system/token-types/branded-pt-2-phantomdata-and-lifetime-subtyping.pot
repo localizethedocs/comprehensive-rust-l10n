@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Comprehensive Rust 🦀\n"
-"POT-Creation-Date: 2026-05-19T11:02:32Z\n"
+"POT-Creation-Date: 2026-12-08T20:05:41Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -43,6 +43,12 @@ msgstr ""
 
 #: src/idiomatic/leveraging-the-type-system/token-types/branded-02-phantomdata.md:35
 msgid "// We want this to NOT compile\n"
+msgstr ""
+
+#: src/idiomatic/leveraging-the-type-system/token-types/branded-02-phantomdata.md:45
+msgid ""
+"We saw `PhantomData` back in the [Borrow Checker Invariants](../borrow-"
+"checker-invariants/phantomdata-01-types.md) chapter."
 msgstr ""
 
 #: src/idiomatic/leveraging-the-type-system/token-types/branded-02-phantomdata.md:49
@@ -197,9 +203,9 @@ msgstr ""
 
 #: src/idiomatic/leveraging-the-type-system/token-types/branded-02-phantomdata.md:125
 msgid ""
-"The reason this compiles is that the [**Variance**](https://doc.rust-lang."
-"org/stable/reference/subtyping.html#r-subtyping.variance) of the lifetime "
-"inside of `InvariantLifetime` is too lenient."
+"The reason this compiles is that the [**Variance**](https://doc.rust-"
+"lang.org/stable/reference/subtyping.html#r-subtyping.variance) of the "
+"lifetime inside of `InvariantLifetime` is too lenient."
 msgstr ""
 
 #: src/idiomatic/leveraging-the-type-system/token-types/branded-02-phantomdata.md:129
