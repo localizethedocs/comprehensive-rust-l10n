@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Comprehensive Rust 🦀\n"
-"POT-Creation-Date: 2026-05-19T11:02:32Z\n"
+"POT-Creation-Date: 2026-12-08T20:05:41Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -29,10 +29,13 @@ msgstr ""
 
 #: src/bare-metal/microcontrollers.md:37
 msgid ""
-"The `cortex_m_rt::entry` macro requires that the function have type `fn() -"
-"> !`, because returning to the reset handler doesn't make sense."
+"The `cortex_m_rt::entry` macro requires that the function have type `fn() "
+"-> !`, because returning to the reset handler doesn't make sense."
 msgstr ""
 
 #: src/bare-metal/microcontrollers.md:39
-msgid "Run the example with `cargo embed --bin minimal`"
+msgid ""
+"Run the example with `cargo embed --bin minimal` from `src/bare-metal/"
+"microcontrollers/examples/` in a local checkout of the course repository. "
+"The other examples in this section are run from the same directory."
 msgstr ""
