@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/02-paperwork.md:1
+msgid "`unsafe` Is Paperwork"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/02-paperwork.md:3
+msgid "A 4,000-line crate, three `unsafe` blocks."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/02-paperwork.md:4
+msgid "No `unsafe`: no memory-safety bugs start here."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/02-paperwork.md:5
+msgid "Each `unsafe` block requires a developer show their work."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/02-paperwork.md:7
+msgid ""
+"```text\n"
+"$ grep -rn \"unsafe\" src/\n"
+"src/buffer.rs:41:    unsafe "
+"{ self.ptr.as_ptr().add(self.len).write(value) };\n"
+"src/buffer.rs:88:    unsafe { self.ptr.as_ptr().add(i).drop_in_place() };\n"
+"src/ffi.rs:17:    let n = unsafe { strlen(s.as_ptr()) };\n"
+"```"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/02-paperwork.md:17
+msgid ""
+"**Point:** `unsafe` marks the only places a memory-safety bug can start, and "
+"each one is where a person has to show their work."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/02-paperwork.md:20
+msgid ""
+"Before a review, you search the crate and find three blocks. That's where "
+"the compiler handed the proof to a person."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/02-paperwork.md:22
+msgid ""
+"`unsafe` is bureaucracy: it marks where paperwork is required. If you never "
+"use it, you can't write a memory-safety bug."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/02-paperwork.md:24
+msgid ""
+"Careful: a block's proof can depend on other code in its module. [The "
+"Renovation](../05-unsafe-vs-unsound/06-renovation.md) shows that."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/02-paperwork.md:26
+msgid ""
+"`#![forbid(unsafe_code)]` turns \"this crate has no `unsafe`\" into a "
+"compile error if someone adds some."
+msgstr ""

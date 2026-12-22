@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:1
+msgid "Nullable Callbacks"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:3
+msgid "C function pointers may be `NULL`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:4
+msgid "Rust `fn` pointers may not."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:5
+msgid ""
+"`Option<extern \"C\" fn(..)>`: [same ABI](https://doc.rust-lang.org/std/"
+"option/index.html#representation)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:7
+msgid "`None` is `NULL`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:16
+msgid "/// Opaque for now: we only pass pointers to it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:24
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:26
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:27
+msgid ""
+"// C: `void lp_set_callback(lp_parser *p, lp_callback cb, void *user);`\n"
+"    // `cb` may be NULL, which maps to `None`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:40
+msgid ""
+"**Point:** a Rust `fn` pointer is never null, so a C callback that may be "
+"NULL is `Option<extern \"C\" fn>`, which has the same ABI."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:43
+msgid ""
+"A Rust `fn` pointer, like a reference, is never null. A null one is an "
+"invalid value, which is UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:45
+msgid ""
+"`Option<fn>` uses null as `None`. This is [guaranteed](https://doc.rust-"
+"lang.org/std/option/index.html#representation) for `extern \"C\" fn`, so "
+"`Option<lp_callback>` has exactly the ABI of C's `lp_callback`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:49
+msgid ""
+"Direction matters: passing a non-`Option` `fn` to C is only less flexible. "
+"Receiving one from C (a return value or struct field) that might be null is "
+"UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/04-nullable-callbacks.md:52
+msgid ""
+"Callbacks are `unsafe extern \"C\" fn`: C may call them with any `user` "
+"pointer, so the callback has a precondition. We write it in [FFI](../05-"
+"ffi.md)."
+msgstr ""

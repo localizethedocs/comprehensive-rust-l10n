@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:1
+msgid "Initialized"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:3
+msgid ""
+"A read needs initialized memory. \"Valid for reads\" doesn't promise it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:4
+msgid "A write doesn't need it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:5
+msgid "On uninitialized memory, `write`, not `=`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:13
+msgid ""
+"// let n = unsafe { (*sp).len() }; // UB: `*sp` isn't initialized yet.\n"
+"    // unsafe { *sp = String::from(\"hi\") }; // UB: drops the uninitialized "
+"old\n"
+"    // value. SAFETY: `sp` is valid for an aligned write of one `String`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:16
+msgid "\"hi\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:16
+msgid ""
+"// Writes without dropping.\n"
+"    // SAFETY: `s` was initialized by the `write` above.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:19
+msgid "\"{s}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:25
+msgid ""
+"**Point:** a read needs initialized memory and a write doesn't, so use "
+"`write` on uninitialized memory."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:28
+msgid ""
+"The lifecycle from [Initialization](../04-initialization.md) (uninitialized, "
+"then `write`, then initialized, then dropped, then uninitialized again), "
+"applied to what a pointer points at."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:31
+msgid ""
+"A pointer can be valid for writes and not for reads at the same moment, like "
+"`sp` before the `write`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:33
+msgid ""
+"`*sp = ...` drops the old `String` first, so it needs initialized memory, "
+"just like a read."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/03-initialized.md:35
+msgid ""
+"\"Valid for reads\" doesn't include \"initialized\", so a `# Safety` section "
+"lists it separately: [`ptr::read`'s `# Safety`](https://doc.rust-lang.org/"
+"std/ptr/fn.read.html#safety) has \"valid for reads\" and \"properly "
+"initialized\" as separate bullets. See [Shorthands for \"Valid\"](../10-"
+"picking-the-lifetime-of-a-raw-borrow/06-shorthands.md)."
+msgstr ""

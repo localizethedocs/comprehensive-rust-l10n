@@ -1,0 +1,105 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:1
+msgid "Reviewing an Unsound Diff"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:3
+msgid "A contributor sends a PR: \"2x faster parsing.\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:4
+msgid "It adds `unsafe` to the wrapper."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:5
+msgid "Every test passes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:6
+msgid "Your job: find the safe caller that triggers UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:8
+msgid "Change"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:8
+msgid "Why it's faster"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:10
+msgid "Adopt C's buffers instead of copying"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:10
+msgid "No allocation"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:11
+msgid "`unsafe impl<H> Send for Parser<H>`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:11
+msgid "Parse on a pool"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:12
+msgid "Return slices of C memory as `&'static`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:12
+msgid "No copies"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:13
+msgid "Rewrite the record filter in place"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:13
+msgid "No second `Vec`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:18
+msgid ""
+"**Goal:** students review a realistic `unsafe` change, find the safe caller "
+"that triggers UB in each bug, and say what isn't a fix. **Arc:** the 2x-"
+"faster PR → a safe `from_raw` → `Send` without a bound → `'static` slices of "
+"C memory → a double drop on panic → what to keep."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:23
+msgid ""
+"This is the last round of \"who's at fault?\" for the course. Each change "
+"from this PR gets two slides: the code and the question, then the answer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:25
+msgid ""
+"For each bug, ask the same question: which safe caller triggers UB? Then: "
+"what isn't a fix?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:27
+msgid ""
+"Tests passing proves little here. Each bug needs a caller the tests didn't "
+"write: one that passes the wrong pointer, uses another thread, keeps a "
+"reference too long, or panics."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff.md:30
+msgid ""
+"The speedups are real. The point isn't \"reject `unsafe`\", it's that each "
+"change needs a proof."
+msgstr ""

@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:1
+msgid "Contextually Sound"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:3
+msgid "Sound where `usize` is 64 bits."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:4
+msgid "Unsound where it's 32 bits."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:5
+msgid "Soundness can depend on the platform."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:6
+msgid "And on the compiler version."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:12
+msgid "// Safety invariant: `rgba.len() == w * h * 4`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:18
+msgid "// Can't overflow where `usize` is 64 bits: at most about 2^34.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:26
+msgid "// SAFETY: `i < w * h * 4 == rgba.len()`, by the invariant.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:35
+msgid ""
+"**Walk through first:** `Image` holds `w`, `h`, and an RGBA buffer whose "
+"length should be `w * h * 4`. `new` computes that length in `usize`; `red` "
+"asserts `x` and `y` are in range, then reads `get_unchecked(i)`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:39
+msgid ""
+"**Point:** code can be sound where `usize` is 64 bits and unsound where it's "
+"32 (or with another compiler), and debug-build tests may never see it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:42
+msgid ""
+"On a 32-bit target, `Image::new(32768, 32768)` computes 2^32, which wraps to "
+"0 in a release build. `red(0, 0)` then reads past an empty buffer."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:44
+msgid ""
+"Debug builds check for overflow and panic instead, so the tests may never "
+"see it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:46
+msgid ""
+"Code that's sound only in some contexts is _contextually sound_. That "
+"includes code that relies on today's compiler, such as an [unsettled rule]"
+"(../../day1-morning/03-undefined-behavior/08-unsettled.md) or the current "
+"layout of a `repr(Rust)` type."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/03-contextually-sound.md:50
+msgid ""
+"Ask: how would you make the 32-bit build safe? Hold the answers for [Compile "
+"Error > Panic > UB](06-ladder.md)."
+msgstr ""

@@ -1,0 +1,126 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:1
+msgid "Exercise: Wrap `qsort_r`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:3
+msgid "Fill in `trampoline` and `sort_by`, with `SAFETY:` comments."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:4
+msgid "Run it. What does the `NaN` comparator do? Is it UB?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:5
+msgid "Read C's rules below. Is `sort_by` sound for every closure? Fix it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:7
+msgid ""
+"C11 7.22.5: \"The comparison function shall not alter the contents of the "
+"array. \\[...\\] for `qsort` they shall define a total ordering on the array."
+"\" Breaking a \"shall\" is UB in C (C11 4p2)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:17
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:19
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:34
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:20
+msgid ""
+"// glibc: void qsort_r(void *base, size_t nmemb, size_t size,\n"
+"    //          int (*compar)(const void *, const void *, void *), void "
+"*arg);\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:30
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// TODO\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:39
+msgid "\"turn `a` and `b` into `&T`, `arg` into `&mut F`, and call it\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:43
+msgid "\"call `qsort_r` with `trampoline::<T, F>` and a pointer to `cmp`\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:52
+msgid "// What happens?\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:59
+msgid ""
+"**Goal:** write a callback trampoline with `SAFETY:` comments, and see that "
+"C's rules for the comparator make a safe `sort_by` unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:62
+msgid ""
+"[Export a Counter to C](../../07-bonus-exercises/02-export-a-counter-to-"
+"c.md) is in [Bonus Exercises](../../07-bonus-exercises.md), for students who "
+"want more."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:66
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:67
+msgid ""
+"Runs on the playground, which is Linux with glibc. Plain `qsort` has no "
+"`void *` for the closure, so you'd need a global, which breaks with re-entry "
+"and threads. `qsort_r` is in glibc and POSIX 2024. macOS and older BSDs have "
+"a `qsort_r` with the arguments in a different order, and Windows has "
+"`qsort_s`. With hand-written bindings, you check each target."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:72
+msgid ""
+"Hint: what does `unwrap` do on `None`? Can a panic leave an `extern \"C\"` "
+"fn?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:73
+msgid ""
+"If they reach for `catch_unwind`, then return 0: do the later answers still "
+"agree with the earlier ones? Reread C's rule."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:75
+msgid ""
+"If they reach for `extern \"C-unwind\"`: does glibc say `qsort_r` can be "
+"unwound through?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:77
+msgid ""
+"If they say \"a comparator that isn't a total order gives a garbage order, "
+"but no UB\": is that a promise from Rust's `slice::sort_by`, or from C's "
+"`qsort`?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:80
+msgid "If stuck on the fix: who writes the closure, and can it lie?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r.md:81
+msgid "Ask: can `cmp` change an element through a `&T`?"
+msgstr ""

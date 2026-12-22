@@ -1,0 +1,86 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:1
+msgid "A Safe `set_head`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:3
+msgid ""
+"[Your Type's Rules](03-your-types-rules.md): to trust `current`, read `new` "
+"and `advance`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:5
+msgid "A teammate adds a safe `set_head`. No `unsafe` in it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:6
+msgid "Is anything unsound now? Who's at fault?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:11
+msgid "// Safety invariant: `head < buf.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:22
+msgid "// SAFETY: `head < buf.len()`, by the invariant on `head`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:26
+msgid "// Added later.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:35
+msgid ""
+"**Question:** students work out that a safe `set_head` makes `current` "
+"unsound, and that `set_head` is at fault. The answer is on [Privacy Is the "
+"Boundary](05-privacy-boundary.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:39
+msgid ""
+"The first bullet answers the question on [Your Type's Rules](03-your-types-"
+"rules.md): \"Which functions do you have to read to trust `current`?\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:42
+msgid ""
+"One change from [Your Type's Rules](03-your-types-rules.md): `advance` "
+"became `set_head`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:44
+msgid ""
+"Ask: \"Is anything unsound now? Who's at fault?\" [Privacy Is the Boundary]"
+"(05-privacy-boundary.md) opens with the answer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:46
+msgid ""
+"Who's at fault? `set_head`. The usual wrong answer is `current`, because it "
+"has the `unsafe` block. Its proof was right until `set_head` broke the "
+"invariant it cites."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:49
+msgid ""
+"Fixes: check (`assert!(head < self.buf.len())`), or make it an `unsafe fn` "
+"with a `# Safety` section."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/04-harmless-setter.md:51
+msgid ""
+"A reviewer of this PR sees no `unsafe` in the diff. That's why the invariant "
+"is written on the field."
+msgstr ""

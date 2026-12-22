@@ -1,0 +1,93 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:1
+msgid "The Callback Runs on Another Thread"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:3
+msgid "C's docs: callbacks run on a worker thread."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:4
+msgid "So `State` must be `Send`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:5
+msgid "The `void*` hides that from the compiler."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:6
+msgid ""
+"[`env::set_var`](https://doc.rust-lang.org/std/env/fn.set_var.html#safety) "
+"is `unsafe` for the same reason."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:14
+msgid "// C runs `on_record` on its worker thread, so this must be `Send`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:20
+msgid "// Fails to compile if `State` isn't `Send`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:24
+msgid ""
+"// SAFETY: No other thread exists yet. The library's worker thread reads "
+"the\n"
+"    // environment with C's `getenv`, so this must run before `lp_new`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:26
+msgid "\"TZ\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:26
+msgid "\"UTC\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:33
+msgid ""
+"**Point:** the `void*` hides threads from the compiler, so `State` must be "
+"`Send`, checked with a `const` assertion. `env::set_var` is `unsafe` for the "
+"same reason."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:37
+msgid ""
+"A pointer through `void*` erases the type, so no `Send` bound applies. The "
+"`const` assertion puts the check back: remove `+ Send` from `handler`, and "
+"it fails to compile."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:40
+msgid ""
+"`Send` is enough if only one thread touches `State` at a time. If `Parser` "
+"also reads `records` while the worker thread runs, `State` needs a `Mutex` "
+"or atomics too."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:43
+msgid ""
+"`env::set_var` became `unsafe` in [the 2024 edition](https://doc.rust-"
+"lang.org/edition-guide/rust-2024/newly-unsafe-functions.html#stdenvset_var-"
+"remove_var). Rust's own `env` functions take a lock, but C's `getenv` "
+"doesn't, so another thread calling `getenv` at the same time is a data race."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/03-other-thread.md:47
+msgid ""
+"Ask: \"Who else might call `getenv`?\" Any C library, including `logparse` "
+"and the C library's time functions. Usually the only safe time is before "
+"starting threads."
+msgstr ""

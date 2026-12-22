@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:3
+msgid ""
+"Fails: aligned (almost always), in bounds (short files), valid value "
+"(`compressed` not 0 or 1)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:5
+msgid "Parse field by field from a checked byte range. No `unsafe` left."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:18
+msgid "// In bounds.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:20
+msgid "// Native-endian, like the C overlay. A file format should pick one.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:26
+msgid "// Valid value.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:33
+msgid "b\"SAV\\x10\\0\\0\\0\\x01\\0\\0\\0\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:34
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:35
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:35
+msgid "b\"SAV\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:35
+msgid "// `None` instead of UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:41
+msgid ""
+"**Answer:** it fails aligned, in bounds, and a valid `bool`; parse from a "
+"checked byte range, with no `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:44
+msgid ""
+"non-null and live hold for every `buf`, because it's a `&[u8]`. Initialized "
+"holds too: `u8`s, and `Header` has no padding."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:46
+msgid ""
+"Usual wrong answer: \"fine on x86.\" The misaligned _reference_ is UB on "
+"every target."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:48
+msgid ""
+"What isn't a fix: `read_unaligned`, or `#[repr(packed)]`. Both fix "
+"alignment, but not the length or the `bool`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:50
+msgid ""
+"crates like `zerocopy` derive these checks for you, including the `bool` "
+"(its `TryFromBytes` trait)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay/01-solution.md:52
+msgid ""
+"if students reach for `read_unaligned`, ask what it returns for `compressed "
+"== 2`. It returns an invalid `Header`, which is UB."
+msgstr ""

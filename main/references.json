@@ -37,9 +37,9 @@
     "branch" : "main",
     "commit" : 
     {
-      "date" : "2026-10-23 16:40:05 +0000",
-      "hash" : "c271ecdcb63c37195fcc9715039a96ed7d758e80",
-      "title" : "Avoid saying \"return\" when we don't mean return (#3314)"
+      "date" : "2026-12-21 17:20:54 +0000",
+      "hash" : "b1e42e52ed99a07801b5b53327cabadace10ce7f",
+      "title" : "Use `cargo xtask` commands in the unsafe deep dive setup page (#3320)"
     }
   },
   "type" : "branch",

@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:1
+msgid "Exercise: Four Uses of `as_bytes_mut`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:3
+msgid "Each function calls `str::as_bytes_mut`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:4
+msgid "Which ones break its contract?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:5
+msgid "For each one that does: give an input, and say when it breaks."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:9
+msgid "// 1. Replace spaces with underscores.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:14
+msgid "b' '"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:15
+msgid "b'_'"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:19
+msgid "// 2. Ported from C: uppercase the Latin-1 letters `à` to `þ`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:29
+msgid ""
+"// 3. Reverse the characters: reverse all bytes, then fix up each "
+"character.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:38
+msgid "// Skip continuation bytes, which now come first.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:44
+msgid "// 4. Hide the first `n` bytes of a password.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:49
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:26
+msgid "b'*'"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:54
+msgid "\"a é\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:54
+msgid "// Try your own inputs.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:55
+msgid "\"underscores\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:56
+msgid "\"upcase_latin1\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:57
+msgid "\"reverse\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:58
+msgid "\"mask_prefix\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:58
+msgid "// Try other `n`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:60
+msgid ""
+"// Runs `f` on a copy of `input`, then checks the bytes it left behind.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:67
+msgid "\"{name}: {s:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:68
+msgid "\"{name}: not UTF-8: {bytes:02X?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:75
+msgid ""
+"**Skip if behind.** [A Bullet with a Clock](../05-a-bullet-with-a-clock.md) "
+"already taught the idea and the Line Reader practices it; instead say "
+"\"every bullet has a when\", and ask the bridge on its solution page."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:78
+msgid ""
+"**Walk through first:** Four functions, each takes `as_bytes_mut` and edits "
+"bytes: 1 turns spaces into underscores, 2 subtracts `0x20` from bytes "
+"`0xE0..=0xFE`, 3 reverses all bytes and then each character's bytes, 4 "
+"overwrites the first `n` bytes with `*`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:83
+msgid ""
+"**Goal:** applying \"valid UTF-8 when the borrow ends\" to real code, and "
+"finding the input that breaks it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:86
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:87
+msgid ""
+"Hint: try characters of each UTF-8 length: `a`, `é`, `€`, and `😀`. Which "
+"bytes does each function change?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:89
+msgid "Hint: tests in English or French only use 1- and 2-byte characters."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:90
+msgid ""
+"If they say \"invalid at any point is UB\": reread the [`# Safety` section]"
+"(https://doc.rust-lang.org/std/primitive.str.html#method.as_bytes_mut). "
+"_When_ must the bytes be valid UTF-8?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:93
+msgid ""
+"If they say \"Only some inputs break it, so it's fine\": who picks the input "
+"to a safe `fn`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:95
+msgid ""
+"If they suggest `str::from_utf8(bytes).unwrap()` after the loop: what state "
+"are the bytes in when the panic ends the borrow?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:98
+msgid ""
+"`main` runs each function on `\"a é\"` and prints the result, or the raw "
+"bytes if they aren't UTF-8. All four pass on it, like tests written in "
+"French: the hint's `€` and `😀`, and other `n` for `mask_prefix`, are where "
+"it breaks. Finding those inputs is the exercise. `check` takes the bytes "
+"back with `into_bytes`, so it never reads a broken `str`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:103
+msgid ""
+"Miri won't flag a function that leaves invalid UTF-8: a non-UTF-8 `str` is "
+"library UB, not language UB (the [`str` invariant](https://doc.rust-lang.org/"
+"std/primitive.str.html#invariant)). Running `main` is the check."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:107
+msgid "UTF-8 bytes, for the debrief:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:109
+msgid "Byte"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:109
+msgid "Meaning"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:111
+msgid "`0xxxxxxx`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:111
+msgid "ASCII: a whole 1-byte character"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:112
+msgid "`11xxxxxx`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:112
+msgid "Lead byte: its leading `1`s give the length (`110` is two)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:113
+msgid "`10xxxxxx`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:113
+msgid "Continuation byte: the rest of that character"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut.md:115
+msgid ""
+"Every byte of a multi-byte character has its top bit set, the lead byte "
+"included. Only ASCII has it clear. `é` is `C3 A9`, `€` is `E2 82 AC`, and `😀"
+"` is `F0 9F 98 80`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:3
+msgid "1 (`underscores`) and 3 (`reverse`) are fine."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:4
+msgid ""
+"2 (`upcase_latin1`) breaks for `\"€\"`, and 4 (`mask_prefix`) for "
+"`mask_prefix(\"é\", 1)`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:6
+msgid "Both break when the borrow ends: the bytes aren't UTF-8 then."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:10
+msgid "// 2. Work on `char`s, not bytes. Safe, but it may change the length.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:15
+msgid "// 4. Stop at a character boundary.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:22
+msgid ""
+"// SAFETY: `as_bytes_mut` requires valid UTF-8 when the borrow ends.\n"
+"    // `..n` is whole characters, which all become ASCII `*`. `n` is a\n"
+"    // character boundary, so `n..` is still whole characters.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:30
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:32
+msgid "\"é1\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:34
+msgid "\"**1\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:35
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:35
+msgid "\"ÿ\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:41
+msgid "**Skip if behind.** It goes with its exercise."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:42
+msgid ""
+"**Walk through first:** Only the two broken functions are shown: `upcase` "
+"now returns a new `String` from `to_uppercase`, and `mask_prefix` backs `n` "
+"up to a character boundary before filling with `*`. `main` tries it on "
+"`\"é1\"`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:46
+msgid ""
+"**Answer:** 2 breaks for 3- and 4-byte characters like `€`, and 4 when `n` "
+"cuts a character. 1 and 3 are fine: the bytes only have to be valid when the "
+"borrow ends."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:50
+msgid ""
+"`to_uppercase` returns a new `String`, because uppercasing can change the "
+"length (`ß` becomes `SS`). In-place byte tricks only work for ASCII, which "
+"`str::make_ascii_uppercase` already does safely."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:53
+msgid ""
+"the `SAFETY:` comment on `mask_prefix` answers the clock: it says why the "
+"bytes are valid when the borrow ends."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:55
+msgid "1, `underscores`, is fine: ASCII bytes become ASCII bytes."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:56
+msgid ""
+"2, `upcase_latin1` (subtract `0x20` from bytes `0xE0..=0xFE`), breaks for "
+"any 3- or 4-byte character. `€` is `E2 82 AC`; `E2` becomes `C2`, which "
+"leaves `AC` on its own. ASCII and `é` (`C3 A9`) pass, so tests in English or "
+"French pass too."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:60
+msgid ""
+"3, `reverse`, is fine. The bytes are invalid halfway through, and valid "
+"again when the borrow ends. The usual wrong answer: \"invalid at any point "
+"is UB\". This bullet has a clock."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:63
+msgid ""
+"If asked how `reverse`'s fix-up works: `b[j] & 0xC0 == 0x80` keeps the top "
+"two bits and asks \"is this `10xxxxxx`?\", a continuation byte. Every byte "
+"of a multi-byte character has its top bit set; only continuation bytes start "
+"`10`. After `b.reverse()`, each character's continuation bytes come first "
+"and its lead byte last. So `while b[j] & 0xC0 == 0x80 { j += 1; }` stops at "
+"the lead byte `j`, and `b[i..=j].reverse()` puts that character back in "
+"order. An ASCII byte stops at once (`j == i`). Example: `\"a€\"` is `61 E2 "
+"82 AC`; `b.reverse()` gives `AC 82 E2 61`; the loop turns `AC 82 E2` back "
+"into `E2 82 AC`, giving `\"€a\"`. The exercise's `main` shows `\"😀 € é a\"`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:72
+msgid ""
+"4, `mask_prefix`, breaks when `n` cuts a character: `mask_prefix(\"é\", 1)`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:73
+msgid ""
+"Usual wrong answer: \"Only some inputs break it, so it's fine.\" Each of "
+"these is a safe `fn`, so every input counts. [Sound for Every Safe Caller]"
+"(../../../06-sound-for-every-safe-caller.md) comes back to this."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:77
+msgid ""
+"Not a fix: `str::from_utf8(bytes).unwrap()` after the loop. The panic ends "
+"the borrow while the bytes are still invalid, and whoever catches it sees a "
+"broken `str`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/07-exercises/01-four-uses-of-as-bytes-mut/01-solution.md:80
+msgid ""
+"**Bridge to next:** Now that you can read a contract, how do you prove you "
+"met it?"
+msgstr ""

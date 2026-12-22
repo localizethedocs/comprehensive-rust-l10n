@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:1
+msgid "Exercise: Catch Layout Drift"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:3
+msgid "`logparse` v1.1 adds `lp_get_stats`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:4
+msgid "Assert every field's offset, using the header's comments."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:5
+msgid "One assert fails. Fix the struct."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:6
+msgid "Delete `#[repr(C)]`. Do the asserts still pass? Is it correct now?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:9
+msgid "// logparse.h (v1.1)\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:11
+msgid "// offset 0\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:12
+msgid "// offset 8\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:13
+msgid "// offset 12\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:14
+msgid "// offset 14\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:15
+msgid "// sizeof 16\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:36
+msgid "// Checked when the crate compiles: no test has to run.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:41
+msgid "// TODO: assert the offset of every other field.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:44
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:54
+msgid ""
+"**Goal:** check a struct's layout against C with compile-time `offset_of!` "
+"asserts whose numbers come from the header, not from Rust."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:57
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:58
+msgid ""
+"The numbers come from the header (or C's `offsetof`), never from printing "
+"what Rust chose. An assert copied from today's Rust layout checks nothing."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:60
+msgid "If they only check the size: would it catch two fields swapped?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:61
+msgid ""
+"For the last bullet: do the asserts check a guarantee, or one compiler on "
+"one target?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/02-catch-layout-drift.md:63
+msgid "`bindgen` generates layout checks like these for every struct."
+msgstr ""

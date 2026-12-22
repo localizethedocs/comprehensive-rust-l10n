@@ -1,0 +1,124 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:1
+msgid "`Size32` Makes the Promise `unsafe`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:3
+msgid "`Size32` promises 4 bytes. `write_to` relies on it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:4
+msgid "A wrong `unsafe impl` writes out of bounds."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:5
+msgid "Blame: the `unsafe impl`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:9
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// Implementors must be exactly 4 bytes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:14
+msgid "// SAFETY: `u32` is exactly 4 bytes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:16
+msgid "// SAFETY: `f32` is exactly 4 bytes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:18
+msgid "// SAFETY: Wrong! `u64` is 8 bytes, not 4.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:23
+msgid ""
+"// SAFETY: `T: Size32`, so `value` fits exactly in the 4 bytes of `buf`.\n"
+"    // `write_unaligned` because `buf` may not be aligned for `T`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:30
+msgid "// Fine: 4 bytes into 4.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:31
+msgid "// UB: 8 bytes into 4.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:38
+msgid ""
+"**Skip if behind.** [Traits Can Carry Promises](01-unsafe-trait.md) makes "
+"the same point with `Zeroable` and less machinery; if skipping, say: a "
+"promise `unsafe` code relies on must be an `unsafe trait`, and a wrong "
+"`unsafe impl` is at fault."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:42
+msgid ""
+"**Walk through first:** \"An `unsafe trait Size32`, whose `# Safety` says "
+"implementors are exactly 4 bytes, with `unsafe impl`s for `u32` and `f32`, "
+"and a wrong one for `u64`. Then a safe `write_to` that writes a `T: Size32` "
+"into a 4-byte `MaybeUninit<u8>` buffer with `write_unaligned`, and a `main` "
+"that calls it with a `u32`, then a `u64`.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:48
+msgid ""
+"**Point:** a promise `unsafe` code relies on must be an `unsafe trait`, and "
+"a wrong `unsafe impl` is at fault."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:51
+msgid ""
+"Compare with `Eq`: there, a lie was the implementor's logic bug. Here, a lie "
+"is UB, so the promise has to be an `unsafe trait`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:53
+msgid ""
+"`unsafe impl Size32 for u64` compiles, and `write_to` then writes 8 bytes "
+"into a 4-byte buffer. The `unsafe impl` is at fault, not `write_to`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:55
+msgid ""
+"Run it with Miri: no typing needed. It flags the `write_unaligned` inside "
+"`write_to::<u64>`, an 8-byte write into `main`'s 4-byte `buf`. The `u32` "
+"call before it is fine."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:58
+msgid ""
+"[`write_unaligned`](https://doc.rust-lang.org/std/"
+"primitive.pointer.html#method.write_unaligned) has no alignment requirement, "
+"and `buf` is only aligned for `u8`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:60
+msgid ""
+"`MaybeUninit<u8>` is a byte that might not be initialized. It comes back in "
+"[Two Fixes](../../day1-afternoon/02-reading-a-safety-section/04-two-"
+"fixes.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/03-size32.md:62
+msgid ""
+"Sharp students: `size_of::<T>() == 4` could be checked at compile time, and "
+"that would be better. `Size32` stands in for promises the compiler can't "
+"check."
+msgstr ""

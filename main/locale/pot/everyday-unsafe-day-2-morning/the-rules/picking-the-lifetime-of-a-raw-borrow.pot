@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:1
+msgid "Picking the Lifetime of a Raw Borrow"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:3
+msgid "A lifetime says how long a borrow lasts."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:4
+msgid "Nothing else: not scope, not when memory is freed."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:5
+msgid "Raw pointers have none, so you pick one."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:10
+msgid "// The borrow of `v` starts here...\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:11
+msgid "\"{r}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:11
+msgid "// ...and ends after the last use of `r`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:12
+msgid ""
+"// Fine: `r` isn't used after this.\n"
+"    // println!(\"{r}\"); // Error: this would extend the borrow past "
+"`drop(v)`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:20
+msgid ""
+"**Goal:** students give a reference made from a raw pointer a lifetime "
+"that's actually true. **Arc:** a lifetime describes a borrow → who picks "
+"`'a`? → tie `'a` to something real → valid until the next call: which "
+"signature? → borrow `&mut self` → when no lifetime fits → exercises."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:25
+msgid ""
+"Lifetimes are Rust's way of writing \"valid until\". Thread: _until when?_"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:26
+msgid ""
+"The compiler checks that the borrow ends before `v` is moved or freed. It "
+"doesn't keep `v` alive."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:28
+msgid ""
+"When `unsafe` code turns a raw pointer into a reference, the compiler can't "
+"check anything. The lifetime you write is a claim, like a `SAFETY:` comment."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md:30
+msgid ""
+"Ask: \"A `# Safety` section says `logger` must stay live 'for as long as the "
+"`Handler` exists'. What does that claim?\" Valid until the `Handler` is "
+"dropped: a lifetime written in prose. (It's Day 1's [`unsafe fn "
+"Handler::new`](../day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-"
+"handler-new-unsafe.md); say the bullet aloud rather than asking who "
+"remembers it.)"
+msgstr ""

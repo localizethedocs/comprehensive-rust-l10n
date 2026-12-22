@@ -1,0 +1,76 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:1
+msgid "Evidence, Not Reassurance"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:3
+msgid "Name the requirement."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:4
+msgid "Point at the evidence."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:5
+msgid "A reviewer must be able to check it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:10
+msgid ""
+"// Reassurance: \"SAFETY: this is fine.\"\n"
+"    // Reassurance: \"SAFETY: `i` is valid.\"\n"
+"    // Evidence:\n"
+"    // SAFETY: `get_unchecked` requires `i < v.len()`. The `assert!` above\n"
+"    // checks it, and neither `i` nor `v` changes in between.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:21
+msgid ""
+"**Walk through first:** `pick` asserts `i < v.len()`, then reads "
+"`get_unchecked(i)`. Above the block are two reassurance comments, then one "
+"evidence comment."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:25
+msgid ""
+"**Point:** a `SAFETY:` comment names the requirement and points at evidence "
+"a reviewer can check. \"This is fine\" and \"`i` is valid\" give them "
+"nothing."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:28
+msgid ""
+"[`get_unchecked`'s `# Safety` section](https://doc.rust-lang.org/std/"
+"primitive.slice.html#method.get_unchecked): an out-of-bounds index is UB, "
+"even if the resulting reference is never used."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:30
+msgid ""
+"\"This is fine\" gives the reviewer nothing to check. \"`i` is valid\" uses "
+"a word that hides the actual property."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:32
+msgid ""
+"Have the class rewrite a few vague comments from their own codebase, if they "
+"have some."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/04-evidence-not-reassurance.md:34
+msgid ""
+"Of course, `v[i]` would do the same check without `unsafe`. Keep the example "
+"small; the point is the comment."
+msgstr ""

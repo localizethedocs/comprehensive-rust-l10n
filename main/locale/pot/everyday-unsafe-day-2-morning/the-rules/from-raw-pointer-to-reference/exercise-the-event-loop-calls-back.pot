@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:1
+msgid "Exercise: The Event Loop Calls Back"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:3
+msgid ""
+"Fill in the `todo!`, with a `SAFETY:` comment listing what `&mut *` promises."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:4
+msgid "Which line breaks your comment? Follow `loop_emit`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:5
+msgid "Fix `on_event` so no `&mut State` is live when the loop can call back."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:10
+msgid ""
+"// == Simulated C library: `void loop_emit(loop_t *lp, int event);` ==\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:12
+msgid ""
+"// \"Calls the registered callback right away, on the calling thread.\"\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:14
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:33
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:34
+msgid "\"convert `user_data`, with a `SAFETY:` comment\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:35
+msgid "\"event {event}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:38
+msgid "// SAFETY: `lp` is the loop that called us.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:39
+msgid "// A resize needs a redraw.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:40
+msgid "\"resized {} times\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:47
+msgid "// SAFETY: `lp` is a live `Loop`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:49
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:55
+msgid ""
+"**Goal:** a reentrant callback breaks a `&mut` on a single thread, so end "
+"the borrow before calling out."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:58
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:59
+msgid ""
+"Hint: go down the references checklist for the `SAFETY:` comment (validity: "
+"non-null, aligned, a live, initialized `State`; aliasing: nothing else "
+"accesses it; for how long: while `state` is live). Which item is about "
+"_other_ accesses to the `State`?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:63
+msgid ""
+"If stuck on the break: what does `loop_emit` call, and with which "
+"`user_data`?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:65
+msgid ""
+"If they say \"the inner call only touches `log`, not `resizes`\": how much "
+"of `State` does a `&mut State` cover?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:67
+msgid ""
+"If they say \"fine, it's single-threaded\": what does the optimizer assume "
+"about a `&mut`?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back.md:69
+msgid "If they use `user_data.cast::<State>().as_mut()`: what does it check?"
+msgstr ""

@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers.md:1
+msgid "Contracts Between Engineers"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers.md:3
+msgid "Every engineer in a large system deals with rules and regulations."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers.md:4
+msgid ""
+"These rules allow different specialties to declare constraints and design "
+"within them."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers.md:6
+msgid "These prevent disaster due to miscommunication of expectations."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers.md:11
+msgid ""
+"**Opens with:** So who is responsible for keeping the rules? Each engineer, "
+"by following the written contract of the layer below."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers.md:14
+msgid ""
+"**Goal:** students see the rules `unsafe` code follows as contracts between "
+"engineers: each layer trusts the documented rules of the one below, and a "
+"contract nobody wrote down can't be reviewed. **Arc:** rules between "
+"specialties → the electrician trusts the label → a stack of contracts → "
+"which contract broke? → usually your code → two LZO functions, one signature "
+"→ the trusting one → the unwritten contract → writing it down as `# Safety`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers.md:21
+msgid ""
+"Start outside software. An architect, a plumber, and an electrician design "
+"one building without meeting, because each follows a code and trusts the "
+"others to follow theirs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers.md:24
+msgid ""
+"Ask: what's a rule in your field that lets another team work without asking "
+"you? (An API's documentation, a wire protocol, a file format.)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers.md:26
+msgid "The rest of this section: where those rules live in a Rust program."
+msgstr ""

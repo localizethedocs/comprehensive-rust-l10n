@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:1
+msgid "Exercise: The C Struct Overlay"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:3
+msgid ""
+"Write out a `SAFETY` comment in `header` to find the bugs that make `header` "
+"unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:5
+msgid ""
+"Find inputs that violate three different requirements of the `unsafe` block."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:6
+msgid "Rewrite `header` to be sound, with one of these options:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:7
+msgid "Copy the `Header` and return `Option<Header>`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:8
+msgid "Return `Option<&Header>`, rejecting some input."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:9
+msgid "Make it `unsafe` with a `# Safety` section."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:11
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:11
+msgid "To read a `T` through a pointer, it must be"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:11
+msgid "Meaning"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:13
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:13
+msgid "Non-null"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:13
+msgid "Not `0`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:14
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:14
+msgid "Live"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:14
+msgid "Not freed, dropped, or out of scope"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:15
+msgid "3"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:15
+msgid "Aligned"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:15
+msgid "Address is a multiple of `align_of::<T>()`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:16
+msgid "4"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:16
+msgid "Initialized"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:16
+msgid "Every byte read has been written"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:17
+msgid "5"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:17
+msgid "In bounds"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:17
+msgid "Inside the allocation its provenance covers"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:20
+msgid "/// A save file: 3 magic bytes `b\"SAV\"`, then this header.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:29
+msgid "// Ported from C: `return (const struct header *)(buf + 3);`\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:36
+msgid "b\"SAV\\x10\\0\\0\\0\\x01\\0\\0\\0\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:37
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:37
+msgid "// UB, almost surely: see the checklist.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:43
+msgid ""
+"**Goal:** a C struct cast fails several checklist items at once (aligned, in "
+"bounds, valid value), and parsing field by field needs no `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:46
+msgid ""
+"Do this exercise first. Short on time: skip [The Aligned Bump Allocator](02-"
+"the-aligned-bump-allocator.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:49
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:50
+msgid ""
+"Hint: go down the checklist one requirement at a time. Which ones does a "
+"`&[u8]` already guarantee?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:52
+msgid "Bigger hints, one per failing requirement:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:53
+msgid ""
+"Aligned fails for almost every `buf`: allocations are usually 8- or 16-"
+"aligned, so `+ 3` isn't a multiple of 4."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:55
+msgid ""
+"In bounds fails for `buf.len() < 11`. Below 3 bytes, even the `add(3)` is UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:57
+msgid "Valid value fails when byte 9 isn't 0 or 1: `compressed` is a `bool`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:58
+msgid ""
+"If they say \"fine on x86\": is the problem the read, or making the "
+"reference?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/01-the-c-struct-overlay.md:59
+msgid ""
+"If they reach for `read_unaligned` or `#[repr(packed)]`: what do those do "
+"about the length, or the `bool`?"
+msgstr ""

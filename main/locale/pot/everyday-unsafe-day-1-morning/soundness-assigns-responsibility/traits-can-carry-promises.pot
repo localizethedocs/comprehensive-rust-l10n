@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:1
+msgid "Traits Can Carry Promises"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:3
+msgid "Most traits promise only signatures."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:4
+msgid "An `unsafe trait` promises more."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:5
+msgid "Each `unsafe impl` signs that promise."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:8
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// Implementors must ensure that the all-zero bit pattern is a valid "
+"`Self`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:12
+msgid "// SAFETY: Every bit pattern, including all zeros, is a valid `u32`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:17
+msgid "// SAFETY: `T: Zeroable`, so all zeros is a valid `T`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:25
+msgid ""
+"**Walk through first:** \"An `unsafe trait Zeroable` with a `# Safety` "
+"section, one `unsafe impl` for `u32`, and a safe generic `zeroed<T: "
+"Zeroable>` that calls `mem::zeroed` in an `unsafe` block.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:29
+msgid ""
+"**Point:** an `unsafe trait` carries a safety contract and each `unsafe "
+"impl` signs it, so generic `unsafe` code can rely on the trait bound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:32
+msgid ""
+"`Zeroable` from [Two Roles of `unsafe`](../01-purpose-of-unsafe/03-two-"
+"roles.md), now with generic code that relies on it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:35
+msgid ""
+"`zeroed` is safe: its `unsafe` block is justified by the trait bound alone. "
+"Its callers never write `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:37
+msgid ""
+"Ask: what would `unsafe impl Zeroable for &u32` do? `zeroed::<&u32>()` would "
+"make a null reference, and the `unsafe impl` would be at fault."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/01-unsafe-trait.md:39
+msgid ""
+"The best-known unsafe traits are `Send` and `Sync`. They come in [`Send`, "
+"`Sync`, and Data Races](../../day2-morning/09-send-sync-and-data-races.md)."
+msgstr ""

@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:3
+msgid "`parse_header_c_style` is UB for 252 command bytes and 254 flag bytes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:4
+msgid "Check each byte before building the value."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:5
+msgid "An unknown byte becomes an error, not UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:62
+msgid ""
+"**Answer:** any command byte outside the four, or a flag byte other than 0 "
+"or 1, is UB; check each one and return an error."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:65
+msgid ""
+"the `match` usually compiles to one or two comparisons. Crates can derive "
+"`TryFrom<u8>` so you don't write it by hand."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:67
+msgid ""
+"With `zerocopy` 0.8 (`features = [\"derive\"]`; run it in a local crate): "
+"add `TryFromBytes` to `Command`'s `derive`, delete `impl TryFrom<u8>`, and "
+"replace `parse_header`. `bool` is `TryFromBytes` too, so the flag gets the "
+"same check."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:83
+msgid ""
+"`Err(b)` keeps the bad byte, so the caller can log it or skip the message."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:84
+msgid ""
+"Any `buf[0]` other than the four listed values, and any `buf[1]` other than "
+"0 or 1, is UB, at the `transmute`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:86
+msgid ""
+"Usual wrong answer: \"only unknown commands.\" The `bool` is the same bug, "
+"and it's easier to miss because \"C would treat 7 as true\". A C `(bool)` "
+"cast would, but the C code reads the byte through a `bool *`, which is UB in "
+"C too. The command is the reverse: fine in C, where an `enum` holds any "
+"integer, and UB in Rust."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/02-parse-the-header/01-solution.md:91
+msgid ""
+"What isn't a fix: `debug_assert!` before the `transmute` (release builds "
+"still have UB), or a `_ =>` arm in a later `match` on `Command`."
+msgstr ""

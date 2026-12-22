@@ -1,0 +1,105 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:1
+msgid "More on Day 2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:3
+msgid ""
+"Non-null is only one part of [\"valid\"](https://doc.rust-lang.org/std/ptr/"
+"index.html#safety)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:5
+msgid "No runtime check tells you a pointer is valid."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:6
+msgid ""
+"[The Raw Pointer Checklist](../../day2-morning/07-the-raw-pointer-"
+"checklist.md) unpacks \"valid\" into a list."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:13
+msgid "// Non-null, aligned.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:17
+msgid "// Non-null, but `x` is gone.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:18
+msgid "\"{p:?} {q:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:18
+msgid ""
+"// Fine: printing doesn't read through them.\n"
+"    // `unsafe { *p }` or `unsafe { *q }` would be UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:26
+msgid ""
+"**Walk through first:** \"`main` makes two raw pointers. `p` comes from "
+"`NonNull::dangling()`. `q` points at a local `x` inside an inner block that "
+"has already ended. Then it prints both, and never reads through either.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:30
+msgid ""
+"**Point:** non-null isn't valid: a dangling pointer is non-null, no runtime "
+"check can tell, and [The Raw Pointer Checklist](../../day2-morning/07-the-"
+"raw-pointer-checklist.md) lists the rest of validity."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:35
+msgid ""
+"The logger hits this later: in [Null Checks Don't Make It Sound](../06-"
+"fixing-an-unsound-logger/01-null-checks-dont-make-it-sound.md), a null check "
+"lets `NonNull::dangling()` through."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:38
+msgid ""
+"If asked why `NonNull::dangling` exists: the [docs](https://doc.rust-"
+"lang.org/std/ptr/struct.NonNull.html#method.dangling) say it's \"useful for "
+"initializing types which lazily allocate, like `Vec::new` does\": an empty "
+"`Vec` needs a non-null, aligned `ptr` without allocating. The docs don't "
+"promise its address. Today it's `align_of::<T>()` (`core/src/ptr/"
+"non_null.rs` in Rust 1.100.1), and the docs warn that address may also "
+"belong to a real value, so it's no \"not yet initialized\" sentinel."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:45
+msgid ""
+"`q` is the C bug of returning the address of a local. Rust lets you make the "
+"pointer; it just won't let you read through it without `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:47
+msgid ""
+"Ask: \"What else could make a pointer invalid?\" Collect answers (freed, "
+"misaligned, wrong type, out of bounds) and park them for [The Raw Pointer "
+"Checklist](../../day2-morning/07-the-raw-pointer-checklist.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:50
+msgid ""
+"For the rest of today, \"valid\" means \"points at a live value of the right "
+"type\". We practice reading and writing the contract itself."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers/02-more-on-day-2.md:52
+msgid "**Bridge to next:** What does \"wrong\" actually do?"
+msgstr ""

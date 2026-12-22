@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:1
+msgid "`transmute` Reinterprets Bit Patterns"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:3
+msgid ""
+"[`transmute`](https://doc.rust-lang.org/std/mem/fn.transmute.html) keeps the "
+"bits and changes the type."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:5
+msgid "The compiler believes the new type."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:6
+msgid "It checks sizes. Validity is on you."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:7
+msgid "`bool` is either 0 or 1. What does the last line print?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:30
+msgid "// SAFETY: Same size, and every bit pattern is a valid `u32`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:32
+msgid "\"{n}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:32
+msgid "// 1 on little-endian targets.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:35
+msgid "// SAFETY: Same size: a `bool` is one byte.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:37
+msgid "\"{b}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:43
+msgid ""
+"**Question:** students predict what printing 57 `transmute`d to `bool` shows "
+"(anything: it's UB). The answer is on [Any Output Is Possible](03-any-"
+"output.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:47
+msgid ""
+"One picture: `transmute` takes a bit pattern and a destination type and "
+"smushes one into the other."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:49
+msgid ""
+"Ask: \"What does the last line print?\" Collect guesses before [Any Output "
+"Is Possible](03-any-output.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:51
+msgid ""
+"Expected answer: anything. 57 isn't a valid `bool`, so the `transmute` is "
+"UB, and the program has no meaning after it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:53
+msgid ""
+"Usual wrong answer: `true`, from C, where `(bool)57` converts the value."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/02-transmute.md:54
+msgid ""
+"The second `SAFETY:` comment only repeats what `transmute` already checks."
+msgstr ""

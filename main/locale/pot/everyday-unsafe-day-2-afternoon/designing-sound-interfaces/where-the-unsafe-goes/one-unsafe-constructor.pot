@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:1
+msgid "One `unsafe` Constructor"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:3
+msgid "One `unsafe fn new` states the contract."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:4
+msgid "The caller proves it once."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:5
+msgid "Accessors are safe: they rely on `new`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:21
+msgid ""
+"// Safety invariant: every field is a NUL-terminated string, valid for "
+"`'a`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:26
+msgid ""
+"/// # Safety\n"
+"    ///\n"
+"    /// Every field of `raw` must point to a NUL-terminated string that "
+"stays\n"
+"    /// valid and unchanged for `'a`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:35
+msgid "// SAFETY: By the invariant on `raw`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:39
+msgid "// ...six more accessors like `host`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:45
+msgid ""
+"**Point:** one `unsafe fn new` takes the C contract once. A private field "
+"and its field invariant make every accessor safe to call."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:48
+msgid ""
+"The `# Safety` section repeats the C library's contract for `lp_record`, "
+"which is what [`CStr::from_ptr`](https://doc.rust-lang.org/std/ffi/"
+"struct.CStr.html#method.from_ptr) requires. The callback calls `Record::new` "
+"once, with one `SAFETY:` comment that points at the C docs."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:53
+msgid ""
+"The accessors still contain `unsafe` blocks, but they're safe to call. Their "
+"`SAFETY:` comments rely on a field invariant, and only `new` can create a "
+"`Record`, so the invariant always holds."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:56
+msgid ""
+"The field is private. If it were `pub`, safe code could build a `Record` "
+"around any `lp_record`, and the accessors would be unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/01-one-unsafe-constructor.md:58
+msgid ""
+"The lifetime `'a` encodes \"until we return\": a `Record` can't outlive the "
+"callback's borrow of `rec`."
+msgstr ""

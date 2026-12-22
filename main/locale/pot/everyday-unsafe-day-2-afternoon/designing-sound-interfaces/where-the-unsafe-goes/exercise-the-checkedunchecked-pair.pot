@@ -1,0 +1,99 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:1
+msgid "Exercise: The Checked/Unchecked Pair"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:3
+msgid ""
+"Write `parse_header_unchecked`. Its `# Safety` section lists exactly what "
+"`parse_header` checks."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:5
+msgid ""
+"Rewrite `parse_header` as checks plus one call to `parse_header_unchecked`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:6
+msgid "Add one `debug_assert!` per `# Safety` bullet."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:24
+msgid "/// Byte 0 is the kind, byte 1 the payload length, then the payload.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:38
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// TODO: exactly what `parse_header` checks.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:43
+msgid "\"`get_unchecked` for the bytes, `transmute` for `kind`\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:47
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:50
+msgid "b'a'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:47
+msgid "b'b'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:47
+msgid "b'c'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:48
+msgid "b\"abc\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:56
+msgid ""
+"**Goal:** write a `# Safety` section that lists exactly what the checked "
+"function checks, as expressions a reviewer could put in an `assert!`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:59
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:60
+msgid "Hint: one `# Safety` bullet per way `parse_header` can return `None`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:61
+msgid "If stuck on the length bullet: how many bytes come before the payload?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:62
+msgid ""
+"If they write \"`buf` must be a valid header\": could a reviewer put that in "
+"an `assert!`, or compare it with `parse_header`?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:64
+msgid ""
+"Ask: is `transmute::<u8, Kind>(3)` UB at the `transmute`, or only when "
+"someone `match`es on it?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair.md:66
+msgid ""
+"If they make `parse_header_unchecked` safe because it has `debug_assert!`s: "
+"what happens in release builds?"
+msgstr ""

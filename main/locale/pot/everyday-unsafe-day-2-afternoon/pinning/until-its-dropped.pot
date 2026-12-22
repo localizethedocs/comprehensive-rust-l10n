@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:1
+msgid "Until It's Dropped"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:3
+msgid ""
+"Pinned memory [stays valid until `drop` runs](https://doc.rust-lang.org/std/"
+"pin/index.html#drop-guarantee)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:5
+msgid "Freeing or reusing it without `drop` breaks the promise."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:6
+msgid "What if `drop` never runs?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:18
+msgid "// C++: `~Widget() { reg->remove(this); }`\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:19
+msgid "\"unregister {}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:25
+msgid "// Fine: `drop` unregisters, then the memory is freed.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:28
+msgid "// A bug?\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:35
+msgid ""
+"**Question:** students decide whether `mem::forget` on a pinned value is a "
+"bug: a leak, not UB. The answer is on [Leaking Is Fine](08-leaking-is-"
+"fine.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:39
+msgid ""
+"Until when? From the moment it's pinned until its destructor runs. This is "
+"[`Pin`'s drop guarantee](https://doc.rust-lang.org/std/pin/index.html#drop-"
+"guarantee)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:41
+msgid ""
+"That's what makes registering `this` work: whatever holds the address can "
+"count on the destructor running before the memory is reused."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:43
+msgid ""
+"Ask: \"Is `mem::forget` on a pinned value a bug?\" Expected answer: a leak, "
+"not UB. The memory is never freed, so a registered address stays valid."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:45
+msgid ""
+"Usual wrong answer: \"UB: `Pin` promises that `drop` runs.\" It promises "
+"`drop` runs before the memory is reused, and leaked memory never is."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/07-until-dropped.md:47
+msgid ""
+"Hint if the class is stuck: recall [Leaking Is Safe](../../day2-morning/05-"
+"panics-leaks-and-drop-guarantees/01-leaking-is-safe.md). Is `mem::forget` "
+"`unsafe`?"
+msgstr ""

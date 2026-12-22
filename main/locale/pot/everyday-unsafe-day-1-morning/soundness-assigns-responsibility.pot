@@ -1,0 +1,145 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:1
+msgid "Soundness Assigns Responsibility"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:3
+msgid "Who's responsible for a bug?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:4
+msgid ""
+"Ideally, exactly one owner: whoever broke a promise `unsafe` code may rely "
+"on."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:5
+msgid "Often not the function where the UB happened."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:7
+msgid "Example"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:7
+msgid "The UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:7
+msgid "At fault"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:9
+msgid ""
+"[Unsafe vs Unsound](05-unsafe-vs-unsound/03-touch.md): `read_and_double`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:9
+msgid "Safe `main` passes null"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:9
+msgid "`read_and_double`: its safe signature accepts any pointer"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:10
+msgid ""
+"[The logger, with `unsafe fn Handler::new`](06-fixing-an-unsound-logger/04-"
+"how-long-must-it-stay-valid.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:10
+msgid "`log` uses a pointer to a local that's gone"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:10
+msgid "`make_handler`: its `SAFETY:` comment"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:11
+msgid ""
+"[The logger, with a safe `Handler::new`](06-fixing-an-unsound-logger/05-a-"
+"safe-handler-new.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:11
+msgid "The same"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:11
+msgid "`Handler::new`: a safe `fn` that accepts any pointer"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:12
+msgid ""
+"[Our `Vec`, with `truncate`'s check deleted](07-operation-vs-interface/04-"
+"delete-half.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:12
+msgid ""
+"`truncate(100)` grows `len`, then `get` reads past the initialized values"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:12
+msgid "`truncate`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:17
+msgid ""
+"**Opens with:** Who's at fault when UB happens far from the bug? Whoever "
+"made the promise the `unsafe` code relied on."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:20
+msgid ""
+"**Goal:** students can say who's at fault for UB: whoever broke a promise "
+"`unsafe` code may rely on (a safe signature, a `# Safety` section, an "
+"`unsafe impl`), and know that trait laws and application rules don't count. "
+"**Arc:** recap: who's at fault? → traits can carry promises → `Eq` can lie → "
+"`Size32` makes the promise `unsafe` → a dangerous `connect` → `unsafe` is "
+"only for memory safety → exercise."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:27
+msgid "A recap of Day 1 morning so far, read as \"who's at fault?\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:28
+msgid ""
+"The rule: follow the promise. A safe signature promises every caller is "
+"fine. An `unsafe fn` call promises the `# Safety` section is met. An `unsafe "
+"impl` promises the trait's `# Safety` section."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:31
+msgid ""
+"Only those count. A safe trait's docs (like [`Eq`'s](https://doc.rust-"
+"lang.org/std/cmp/trait.Eq.html) `x == x`, or a doc comment saying a method "
+"returns \"at most 64\") are trait laws, not safety contracts: `unsafe` code "
+"can't rely on them, so a lying impl is never at fault for UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:36
+msgid ""
+"Safe code that only calls sound interfaces is never at fault for UB. That's "
+"the soundness property, put to work."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility.md:38
+msgid ""
+"Soundness exists so that a bug has one clear owner, and the review knows "
+"where to look."
+msgstr ""

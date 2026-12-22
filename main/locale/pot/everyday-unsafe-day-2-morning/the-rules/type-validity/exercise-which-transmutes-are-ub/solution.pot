@@ -1,0 +1,99 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:3
+msgid "UB: 1, 2, 4, 6. Fine: 3, 5, 7."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:4
+msgid "Every UB line has a safe conversion in `std`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:12
+msgid "// 1: UB before. Decide what 2 means.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:13
+msgid "// 2: UB before. Now `None`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:14
+msgid "// 3: Fine. Endian-dependent.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:15
+msgid "// 4: UB before. Null is `None`, never `&u8`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:16
+msgid "// 5: Fine. `None`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:17
+msgid "// 6: UB before. Now `None`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:18
+msgid "// 7: Fine. `None`, guaranteed by `Option`'s docs.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:24
+msgid ""
+"**Answer:** UB: 1, 2, 4, 6. Fine: 3, 5, 7. Every UB line has a checked `std` "
+"conversion."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:27
+msgid ""
+"1: UB. 2: UB (surrogates aren't `char`s). 3: fine, but the value depends on "
+"endianness. 4: UB (a null `&u8`). 5: fine, `None`. 6: UB. 7: fine, `None`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:29
+msgid ""
+"5 and 7 surprise people: the [`Option` docs](https://doc.rust-lang.org/std/"
+"option/index.html#representation) guarantee that all-zero bits are `None` "
+"for these types. That's the niche, used on purpose."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:33
+msgid ""
+"Usual wrong answer for 4: \"fine, as long as nobody reads it.\" Creating a "
+"null reference is UB already. The compiler warns about line 4, and only line "
+"4: a lint is a hint, not a review."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:36
+msgid ""
+"Safe versions: `two != 0`, `char::from_u32`, `u32::from_ne_bytes`, "
+"`NonZeroU8::new`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:38
+msgid ""
+"lines 5 and 7 are the same bits as lines 6 and 4. Only the type changed: 5 "
+"was `Option<NonZeroU8> = transmute(zero)` and 6 was `NonZeroU8 = "
+"transmute(zero)`; 7 was `Option<&u8> = transmute(0usize)` and 4 was `&u8 = "
+"transmute(zero as usize)`. That's the whole lesson: validity belongs to the "
+"type, not to the bits."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub/01-solution.md:43
+msgid ""
+"if students ask about 3, point out it's fine on every target, but gives a "
+"different number on big-endian ones: a bug, not UB."
+msgstr ""

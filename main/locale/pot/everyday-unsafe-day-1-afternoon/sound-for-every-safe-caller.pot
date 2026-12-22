@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:1
+msgid "Sound for Every Safe Caller"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:3
+msgid "A safe function with `unsafe` inside."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:4
+msgid "Your job: cause UB from safe code."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:5
+msgid "No `unsafe` allowed at the call site."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:8
+msgid "/// Returns `v[i]` and `v[i + 1]`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:11
+msgid "// SAFETY: `i < i + 1 < v.len()`, checked by the `assert!`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:19
+msgid ""
+"**Opens with:** \"Who exactly do you have to be sound for?\" Every safe "
+"caller, however hostile; this section plays that caller."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:21
+msgid ""
+"**Answer is on the next slide** ([Weird Values](06-sound-for-every-safe-"
+"caller/01-weird-values.md)): `pair(&v, usize::MAX)`: in release, `i + 1` "
+"wraps to 0, the `assert!` passes, and `get_unchecked(usize::MAX)` is UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:26
+msgid ""
+"**Goal:** students review a safe function by playing the hostile safe "
+"caller: if any safe caller can cause UB, it's unsound. **Arc:** break `pair` "
+"→ weird values → a closure that panics → a trait that lies → a generic `T` → "
+"a `Drop` that panics → the review question → exercise."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:31
+msgid ""
+"Play the hostile safe caller. A safe function promises that no safe caller "
+"can cause UB, however strange the arguments."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:33
+msgid "Give the class two minutes. Ask: \"What arguments would you try?\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:34
+msgid ""
+"Expect: an empty slice, `i = 0`, `i = v.len()`, `i = usize::MAX`. Try each "
+"against the `assert!` and the `SAFETY:` comment."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller.md:36
+msgid ""
+"Don't reveal the answer yet. [Weird Values](06-sound-for-every-safe-caller/"
+"01-weird-values.md) does."
+msgstr ""

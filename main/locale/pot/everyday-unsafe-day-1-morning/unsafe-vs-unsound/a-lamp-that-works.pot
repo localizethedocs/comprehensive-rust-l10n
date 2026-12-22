@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/02-lamp.md:1
+msgid "A Lamp That Works"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/02-lamp.md:3
+msgid "A safe `fn` that takes a raw pointer."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/02-lamp.md:4
+msgid "Every test passes, like a lamp that lights up."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/02-lamp.md:5
+msgid "Is `read_and_double` OK?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/02-lamp.md:16
+msgid ""
+"**Answer is on the next slide** ([Until Someone Touches It](03-touch.md)): "
+"no: safe `main` can pass null and cause UB, so `read_and_double` is unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/02-lamp.md:19
+msgid ""
+"**Question:** students decide whether `read_and_double` is OK even though "
+"every test passes (no: a safe caller can pass null). The answer is on [Until "
+"Someone Touches It](03-touch.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/02-lamp.md:23
+msgid ""
+"An outlet with hot and neutral swapped (reversed polarity) still lights a "
+"lamp, and the lamp's switch still works. But the bulb socket's screw shell, "
+"meant to be on neutral, is now live, even with the lamp switched off. Nobody "
+"notices until someone changes a bulb and touches the shell ([why lamp plugs "
+"are polarized](https://www.boulderufixitclinic.org/lamp-repair))."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/02-lamp.md:28
+msgid ""
+"Be precise if asked: it's the bulb socket's screw shell, not the lamp's "
+"metal body. A lamp's body is never wired to neutral."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/02-lamp.md:30
+msgid ""
+"Ask: is `read_and_double` OK? Usual answer: \"yes, if the tests pass\". "
+"Expected answer: no, and [Until Someone Touches It](03-touch.md) shows why."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/02-lamp.md:32
+msgid ""
+"Ask: what does the signature promise a caller? (It's safe, so: any `*mut "
+"u32` is fine to pass.)"
+msgstr ""

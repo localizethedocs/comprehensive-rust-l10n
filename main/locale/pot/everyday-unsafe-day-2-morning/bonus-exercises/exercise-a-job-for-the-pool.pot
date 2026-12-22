@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:1
+msgid "Exercise: A `Job` for the Pool"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:3
+msgid "The `SAFETY:` comment is true. Why is the `unsafe impl` still unsound?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:4
+msgid "Write a `main`, with safe code only, that has a data race."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:5
+msgid "Fix the `unsafe impl`, and check that your `main` no longer compiles."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:11
+msgid "/// A job for the worker pool.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:15
+msgid "// Always points to a static C string.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:20
+msgid "\"job\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:23
+msgid ""
+"// SAFETY: `name` points to immutable static data, so any thread may read "
+"it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:29
+msgid "// Move the whole `Job` into the thread.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:35
+msgid "\"cause a data race, with safe code only\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:41
+msgid ""
+"**Goal:** a true `SAFETY:` comment can still miss part of an `unsafe impl`, "
+"which covers every `T`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:44
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:45
+msgid ""
+"Hint: the `SAFETY:` comment talks about `name`. What else is in a `Job<T>`, "
+"and which `T`s does the `impl` cover?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:47
+msgid ""
+"Bigger hint: send a `Job<Rc<u32>>`, and clone the `Rc` on both threads. The "
+"race: both threads update the `Rc`'s non-atomic count at the same time."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:49
+msgid "If they add `T: Sync`: what does moving a `T` to another thread need?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:50
+msgid ""
+"If they add `T: Send` to `run_on_worker` only: is `Job<Rc<u32>>` still "
+"`Send`? Can `thread::spawn` move it anyway?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool.md:52
+msgid "Ask: could `name` be a type the compiler already knows is `Send`?"
+msgstr ""

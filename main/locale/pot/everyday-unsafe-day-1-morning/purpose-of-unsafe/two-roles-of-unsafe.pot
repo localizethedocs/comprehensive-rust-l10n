@@ -1,0 +1,105 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:1
+msgid "Two Roles of `unsafe`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:3
+msgid "`unsafe fn`, `unsafe trait`: ask for a proof. Declare what you require."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:4
+msgid ""
+"`unsafe {}`, `unsafe impl`: provide one. Show you can give what they require."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:5
+msgid "`/// # Safety` requests. `// SAFETY:` responds."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:8
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that `i < v.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:12
+msgid ""
+"// SAFETY: The caller guarantees `i < v.len()`, the only precondition of\n"
+"    // `get_unchecked`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:16
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// Implementors must ensure that the all-zero bit pattern is a valid "
+"`Self`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:21
+msgid "// SAFETY: Every bit pattern, including all zeros, is a valid `u32`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:28
+msgid "// SAFETY: `2 < v.len()` was checked on the line above.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:29
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:37
+msgid ""
+"**Walk through first:** \"Here's `get_fast`, an `unsafe fn` whose `# Safety` "
+"asks for `i < v.len()`, and whose body calls `get_unchecked`. Then an empty "
+"`unsafe trait Zeroable`, with one `unsafe impl` for `u32`. `main` makes a "
+"three-element array and calls `get_fast(&v, 2)`.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:42
+msgid ""
+"**Point:** `unsafe fn` and `unsafe trait` ask for a proof (`# Safety` "
+"section); `unsafe {}` and `unsafe impl` provide one (`SAFETY:` comment)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:45
+msgid ""
+"The same keyword does two opposite jobs. `unsafe fn` says \"callers have "
+"homework\". `unsafe {}` says \"I did the homework\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:47
+msgid ""
+"`get_fast` does both: it asks its caller for `i < v.len()`, and uses that to "
+"answer [`get_unchecked`'s requirement](https://doc.rust-lang.org/std/"
+"primitive.slice.html#method.get_unchecked)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:50
+msgid "Ask: who proves `2 < v.len()` here? (`main`, with the `if`.)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:51
+msgid ""
+"Next: [`unsafe` in a Trait](04-trait-positions.md), the same split inside a "
+"trait, where `unsafe` can sit in three places."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/03-two-roles.md:53
+msgid ""
+"`Zeroable` comes back in [Traits Can Carry Promises](../08-soundness-assigns-"
+"responsibility/01-unsafe-trait.md)."
+msgstr ""

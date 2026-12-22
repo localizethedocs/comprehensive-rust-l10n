@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:1
+msgid "The Sibling Chip"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:3
+msgid "A related chip: also `xtensa`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:4
+msgid "Different memory map."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:5
+msgid "Same code reads the wrong register."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:6
+msgid "Gate on the exact fact you rely on."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:9
+msgid ""
+"/// Returns 32 bits from the hardware random number generator.\n"
+"// `target_arch = \"xtensa\"` alone also matches chips with other memory "
+"maps.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:11
+msgid "\"xtensa\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:11
+msgid "\"esp32\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:13
+msgid "// ESP32 hardware RNG data register. Other chips put it elsewhere.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:16
+msgid ""
+"// SAFETY: The `esp32` feature is only enabled for ESP32 builds, so this is\n"
+"    // an ESP32, where `RNG_DATA_REG` is an always-mapped memory-mapped "
+"register. It\n"
+"    // may be read with an aligned 32-bit read at any time from any core.\n"
+"    //\n"
+"    // Volatile because the hardware changes the value outside the "
+"compiler's view.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:28
+msgid ""
+"**Skip if behind.** [Portability](01-portability.md) already made the `cfg` "
+"point; instead say \"gate the `cfg` on the exact fact your `SAFETY:` comment "
+"relies on, not just `target_arch`\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:31
+msgid ""
+"**Walk through first:** Same function as Portability. The `cfg` now also "
+"requires the `esp32` feature, and the `SAFETY:` comment cites the feature."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:34
+msgid ""
+"**Point:** gate on the exact fact the `SAFETY:` comment relies on: "
+"`target_arch = \"xtensa\"` alone also matches chips with other memory maps."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:37
+msgid ""
+"Someone reuses the ESP32 code on a sibling chip with the same `target_arch`. "
+"It builds, and silently reads some unrelated register."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:39
+msgid ""
+"The `SAFETY:` comment relied on \"this is an ESP32\", but the `cfg` only "
+"checked \"this is Xtensa\". The check didn't match the claim."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:41
+msgid ""
+"There's no built-in `cfg` for the exact chip, so the build has to provide "
+"one, here a Cargo feature. Now the wrong build fails to compile."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/02-sibling-chip.md:43
+msgid ""
+"The feature is now the claim to review. Nothing in Rust stops someone from "
+"enabling `esp32` for another chip, so the `SAFETY:` comment says what it "
+"trusts: \"only enabled for ESP32 builds\". A reviewer checks that in the "
+"build configuration, not in this file."
+msgstr ""

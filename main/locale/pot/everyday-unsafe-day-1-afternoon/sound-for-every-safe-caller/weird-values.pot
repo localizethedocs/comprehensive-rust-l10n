@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:1
+msgid "Weird Values"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:3
+msgid "Try empty slices, `0`, and `usize::MAX`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:4
+msgid "Release builds wrap on overflow."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:5
+msgid ""
+"Empty `v`: the `assert!` catches it. `i = usize::MAX`: `i + 1` wraps to 0 in "
+"release, and the `assert!` passes."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:11
+msgid "// SAFETY: `i < i + 1 < v.len()`, checked by the `assert!`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:17
+msgid ""
+"// Debug build: panics on overflow. Release build: `i + 1` wraps to 0,\n"
+"    // the `assert!` passes, and `get_unchecked(usize::MAX)` is UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:26
+msgid ""
+"**Walk through first:** Same `pair` as the last slide. `main` calls it on a "
+"two-element array with `i = usize::MAX`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:29
+msgid ""
+"**Answer:** `i = usize::MAX` wraps `i + 1` to 0 in release builds, so the "
+"`assert!` passes and `get_unchecked` is UB, then the takeaway: always try "
+"empty, `0`, and `usize::MAX`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:33
+msgid ""
+"The `SAFETY:` comment claims `i < i + 1`. That's false when `i + 1` wraps."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:34
+msgid ""
+"Overflow checks are on in debug builds and off in release by default. Tests "
+"in debug pass; production has UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:36
+msgid ""
+"The empty slice is safe here (the `assert!` fails), but it's always worth "
+"trying: `v.len() - 1` is the classic."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:38
+msgid ""
+"Fixes: `i.checked_add(1)`, or plain `(&v[i], &v[i + 1])`. Ask: \"Is the "
+"`unsafe` worth it at all?\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/01-weird-values.md:40
+msgid ""
+"Day 2's [In-Bounds Access](../../day2-morning/07-the-raw-pointer-checklist/"
+"04-in-bounds.md) comes back to arithmetic like this."
+msgstr ""

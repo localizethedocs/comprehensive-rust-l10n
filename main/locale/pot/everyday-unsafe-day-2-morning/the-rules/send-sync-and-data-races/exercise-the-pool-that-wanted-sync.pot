@@ -1,0 +1,99 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:1
+msgid "Exercise: The Pool That Wanted `Sync`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:3
+msgid ""
+"Read the C docs. Which `unsafe impl` do they justify? Write its `SAFETY:`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:4
+msgid "Delete the other one."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:5
+msgid "Make `main` compile again, with no new `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:11
+msgid ""
+"// Simulated C library. Docs: \"A handle may be used from any thread, but "
+"never\n"
+"// from two threads at the same time. `db_close` may be called on any thread."
+"\"\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:18
+msgid "// Not thread-safe.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:27
+msgid "// Safety invariant: `raw` is an open handle, owned by this `Db`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:36
+msgid "// SAFETY: `raw` is open, by the invariant on `raw`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:43
+msgid "// SAFETY: `raw` is open, and this `Db` owns it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:47
+msgid "// Added \"to make the pool happy\".\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:64
+msgid ""
+"**Goal:** C docs that say \"one thread at a time\" justify `Send` but not "
+"`Sync`, so sharing goes through a `Mutex`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:67
+msgid ""
+"\"A `Job` for the Pool\" is in Bonus Exercises at the end of the day, for "
+"students who want more."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:70
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:71
+msgid ""
+"Hint: which trait means \"may move to another thread\", and which means "
+"\"may be used from two threads at once\"? Which one do the docs allow?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:73
+msgid ""
+"If they make `query` take `&mut self`: does it work? What does every caller "
+"need then?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:75
+msgid "If stuck on `main`: which `std` type makes a `Send` type `Sync`?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:76
+msgid ""
+"If they say \"`Sync` is harmless, our pool never shares a handle\": who does "
+"an `unsafe impl` make a promise to?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/09-exercises/01-the-pool-that-wanted-sync.md:78
+msgid "Ask: on which thread does `Drop` run?"
+msgstr ""

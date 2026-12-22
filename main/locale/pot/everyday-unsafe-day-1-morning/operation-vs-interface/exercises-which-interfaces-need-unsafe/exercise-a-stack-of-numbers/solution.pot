@@ -1,0 +1,158 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:3
+msgid "`as_slice` trusts `len <= data.len()`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:4
+msgid ""
+"`set_len` and `from_parts` become `unsafe fn`. `replace_storage` clamps "
+"`len`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:5
+msgid "`clear` doesn't need `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:11
+msgid ""
+"// Every slot holds a number. The length of `data` is the capacity.\n"
+"    // `len` says how many are in use.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:14
+msgid "// Safety invariant: `len <= data.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:19
+msgid ""
+"/// # Safety\n"
+"    ///\n"
+"    /// The caller must ensure that `len <= data.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:27
+msgid "// Panics when full, so `len` stays in range.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:31
+msgid ""
+"/// # Safety\n"
+"    ///\n"
+"    /// The caller must ensure that `len` is at most the capacity.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:39
+msgid "// Shrinking keeps the invariant: no `unsafe` needed.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:43
+msgid "// Keep the invariant for the new storage.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:54
+msgid ""
+"**Skip if behind.** It's the solution to the skippable `Stack` exercise; if "
+"skipping, still ask the bridge question at the bottom."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:56
+msgid ""
+"**Walk through first:** \"The same `Stack`, showing only the methods that "
+"changed or are worth comparing: `from_parts` and `set_len` are now `unsafe "
+"fn`s with `# Safety` sections, `clear` is safe, and `replace_storage` clamps "
+"`len` before swapping.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:61
+msgid ""
+"**Answer:** `set_len` and `from_parts` become `unsafe fn` (or check), "
+"`replace_storage` clamps `len`, and `clear` doesn't need `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:64
+msgid "`with_capacity`, `truncate`, and `as_slice` are unchanged and left out."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:65
+msgid ""
+"`from_parts` could stay safe with `assert!(len <= data.len())` instead. "
+"Either is sound. The check is better unless callers need the speed."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:67
+msgid ""
+"`replace_storage` could also be an `unsafe fn`. Clamping is cheaper for "
+"callers and keeps it safe."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:69
+msgid ""
+"`as_slice` trusts `len <= data.len()`. Code that writes `len` _or_ `data` "
+"can break it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:71
+msgid "Must change: `set_len`, `from_parts`, and `replace_storage`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:72
+msgid ""
+"Already sound: `push` (indexing panics when the stack is full), `truncate` "
+"(only shrinks), `with_capacity`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:74
+msgid "Crying wolf: `clear`. Setting `len` to 0 can't break the invariant."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:75
+msgid ""
+"Usual wrong answer: \"`push` writes `len`, so it needs `unsafe`\". The "
+"indexing checks first."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:77
+msgid ""
+"Usual wrong answer: \"`replace_storage` doesn't touch `len`\". It changes "
+"the other side of the invariant, like `push_byte` in [The Renovation]"
+"(../../../05-unsafe-vs-unsound/06-renovation.md), a safe method that pushed "
+"any byte into `Digits`, whose `as_str` trusted \"every byte is an ASCII "
+"digit\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:82
+msgid ""
+"What isn't a fix: making `as_slice` an `unsafe fn`. Every reader would have "
+"to prove an invariant they can't see, and the writers are the bug. Also not "
+"a fix: a doc comment on `set_len`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:85
+msgid ""
+"`std` agrees: [`Vec::set_len`](https://doc.rust-lang.org/std/vec/"
+"struct.Vec.html#method.set_len) and [`Vec::from_raw_parts`](https://doc.rust-"
+"lang.org/std/vec/struct.Vec.html#method.from_raw_parts) are `unsafe`; "
+"[`truncate`](https://doc.rust-lang.org/std/vec/"
+"struct.Vec.html#method.truncate) and [`clear`](https://doc.rust-lang.org/std/"
+"vec/struct.Vec.html#method.clear) are safe."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers/01-solution.md:94
+msgid "**Bridge to next:** Who's at fault when UB happens far from the bug?"
+msgstr ""

@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:1
+msgid "Why a `Box` Isn't Enough"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:3
+msgid "Moving a `Box` doesn't move its contents."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:4
+msgid "But a `&mut T` can: `mem::swap`, `mem::replace`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:5
+msgid "`Box<T>` hands out `&mut T` to anyone."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:10
+msgid "// Points into `data`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:20
+msgid "b\"abcd\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:21
+msgid "b\"wxyz\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:22
+msgid "// Fine: swaps the pointers.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:23
+msgid "// Moves the `SelfRef`s themselves.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:24
+msgid "\"{:p} vs {:p}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:24
+msgid "// Stale again.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:31
+msgid ""
+"**Point:** a `Box` keeps its contents in place only until someone gets a "
+"`&mut T`. `mem::swap` through it moves them."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:34
+msgid ""
+"The first `swap` exchanges the two `Box` pointers. Each `SelfRef` stays "
+"where it is, so its `ptr` is still right."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:36
+msgid ""
+"The second `swap` goes through `&mut SelfRef`, and moves the values between "
+"the two allocations. Both `ptr`s now point into the other box."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:38
+msgid ""
+"Boxing a C++ object \"to avoid pinning\" also breaks earlier: `Box::new(x)` "
+"moves `x` into the heap after it was constructed and registered. The object "
+"has to be constructed at its final address."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/02-box-isnt-enough.md:41
+msgid ""
+"Ask: \"So what do we need?\" A pointer that never hands out `&mut T`. That's "
+"`Pin`."
+msgstr ""

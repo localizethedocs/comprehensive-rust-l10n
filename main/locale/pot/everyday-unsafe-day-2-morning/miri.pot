@@ -1,0 +1,99 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:1
+msgid "Miri"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:3
+msgid "Run shows one outcome of UB. It could have been anything."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:4
+msgid ""
+"Miri runs your program step by step, and checks each step against the rules."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:5
+msgid "Every example today has a Miri button next to Run."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:15
+msgid "// The memory is freed.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:20
+msgid "\"{is_admin}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:27
+msgid ""
+"**Goal:** students can check an example with Miri, read its report, and say "
+"what a clean Miri run does and doesn't prove. **Arc:** a use after free "
+"under Run, then Miri → Miri passed: is it sound? → Miri only checks your "
+"tests."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:31
+msgid ""
+"This is the example from [What Can This Print?](../day1-morning/03-undefined-"
+"behavior/04-not-a-crash.md). Ask: \"Press Run. What did it print?\" Then: "
+"\"Now press Miri.\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:34
+msgid ""
+"Run can print `true`, `false`, or anything: the freed `Session` may now hold "
+"`_attacker`'s byte. In testing, Run printed `true` and Run with "
+"optimizations printed `false`: the same source, two outcomes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:37
+msgid ""
+"Miri stops at the read: \"Undefined Behavior: memory access failed: ... has "
+"been freed, so this pointer is dangling\". It also shows where the `Box` was "
+"allocated and freed."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:40
+msgid ""
+"Miri is an interpreter, not a compiler. It tracks every allocation, every "
+"initialized byte, and every borrow. That's why it's slow, and why it sees "
+"what Run can't."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:43
+msgid ""
+"It reports out-of-bounds reads, use after free, uninitialized reads, "
+"misaligned accesses, invalid values like a `bool` of 2, data races, and "
+"aliasing violations. It also reports leaks, which aren't UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:46
+msgid ""
+"The button uses Tree Borrows, one of two candidate aliasing models. [Not "
+"Every Rule Is Settled](../day1-morning/03-undefined-behavior/08-"
+"unsettled.md) applies: Tree Borrows accepts some code the final rules may "
+"reject."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:49
+msgid ""
+"On your machine: `rustup +nightly component add miri`, then `cargo +nightly "
+"miri test` or `cargo +nightly miri run`. Set `MIRIFLAGS=-Zmiri-tree-borrows` "
+"to match the button. On Windows, add `--target x86_64-unknown-linux-gnu`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri.md:53
+msgid "In an editable example, Ctrl-Shift-Enter also runs Miri."
+msgstr ""

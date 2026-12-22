@@ -1,0 +1,221 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:1
+msgid "Exercise: Strong Enough, Not Too Strong"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:3
+msgid "Write the `# Safety` section from what the body needs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:4
+msgid "Then judge X and Y: too weak, too strong, or right?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:5
+msgid "Too weak means a call that meets it can still cause UB. Find one."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:8
+msgid ""
+"/// Splits `s` into `s[..mid]` and `s[mid..]`, without checks.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// TODO\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:15
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:17
+msgid "// SAFETY: TODO\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:22
+msgid ""
+"// Two `# Safety` sections from code review. Too weak, too strong, or "
+"right?\n"
+"//\n"
+"// X: \"The caller must ensure that `mid` is in bounds.\"\n"
+"// Y: \"The caller must ensure that `s` is ASCII and `mid < s.len()`.\"\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:31
+msgid ""
+"**Skip if behind.** The index calls it the warm-up, and [A Line Reader from "
+"C](02-a-line-reader-from-c.md) is the one that matters; instead say \"too "
+"weak allows UB, too strong rejects fine calls, and only too strong is safe "
+"to loosen later\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:35
+msgid ""
+"**Walk through first:** `split_unchecked` takes `s`'s bytes, cuts `..mid` "
+"and `mid..` with `get_unchecked`, then turns both halves into `&str` with "
+"`from_utf8_unchecked`. The `# Safety` and both `SAFETY:` comments are TODO; "
+"X and Y at the bottom are two proposed contracts."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:40
+msgid ""
+"**Goal:** deriving a `# Safety` section from exactly what the body needs, "
+"and judging a contract as too weak (allows UB) or too strong (rejects fine "
+"calls)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:43
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:44
+msgid ""
+"Hint: what does each `unsafe` block in the body need? Write exactly that."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:45
+msgid ""
+"Bigger hint: which `str` method tells you whether `mid` is a safe place to "
+"cut?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:47
+msgid ""
+"Hint for X and Y: find a call each one allows that's UB, and a call each one "
+"rejects that would work fine."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:49
+msgid "Hint for \"find one\": try a string with a non-ASCII character."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:50
+msgid "If they write `mid < s.len()`: what does `mid == s.len()` give?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong.md:51
+msgid ""
+"Ask after: which is easier to change later, a contract that's too strong, or "
+"one that's too weak? Loosening a too-strong contract later is fine; "
+"tightening a too-weak one silently breaks callers."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:3
+msgid "One bullet: `s.is_char_boundary(mid)`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:4
+msgid "X (\"`mid` is in bounds\") is too weak (`\"é\"`, `1`)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:5
+msgid "Y (\"`s` is ASCII and `mid < s.len()`\") is too strong."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:8
+msgid ""
+"/// Splits `s` into `s[..mid]` and `s[mid..]`, without checks.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that `s.is_char_boundary(mid)`. (This is false\n"
+"/// for `mid > s.len()`, so it also means `mid` is in bounds.)\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:16
+msgid ""
+"// SAFETY: `get_unchecked` requires `mid <= b.len()` for both ranges.\n"
+"    // `is_char_boundary(mid)` implies it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:19
+msgid ""
+"// SAFETY: `from_utf8_unchecked` requires valid UTF-8. `s` is valid UTF-8,\n"
+"    // and cutting it at a character boundary leaves two valid halves.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:27
+msgid "\"héllo\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:29
+msgid "// SAFETY: `3` is a character boundary of `s`, checked just above.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:31
+msgid "\"hé\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:31
+msgid "\"llo\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:37
+msgid "**Skip if behind.** It goes with its exercise."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:38
+msgid ""
+"**Walk through first:** Same function, with a one-bullet `# Safety` and both "
+"`SAFETY:` comments filled in. `main` checks a boundary, then calls it on "
+"`\"héllo\"`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:42
+msgid ""
+"**Answer:** one bullet, `s.is_char_boundary(mid)`. X is too weak (`\"é\"`, "
+"`1`), and Y is too strong."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:45
+msgid ""
+"compare [`str::get_unchecked`](https://doc.rust-lang.org/std/"
+"primitive.str.html#method.get_unchecked) in `std`. Its `# Safety` section "
+"says the same thing in three bullets: start before end, in bounds, and on "
+"character boundaries."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:49
+msgid ""
+"X (\"The caller must ensure that `mid` is in bounds.\") is too weak: "
+"`split_unchecked(\"é\", 1)` meets it, and cuts `é` in half. Neither half is "
+"UTF-8."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:52
+msgid ""
+"Y (\"The caller must ensure that `s` is ASCII and `mid < s.len()`.\") is too "
+"strong: sound, but it rejects `\"é\"` and `mid == s.len()`, which work fine. "
+"Callers have to prove things the body doesn't need."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:55
+msgid ""
+"Right: `s.is_char_boundary(mid)`. It's false for `mid > s.len()`, so it "
+"covers \"in bounds\" too."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:57
+msgid ""
+"Usual wrong answer: `mid < s.len()`. Off by one: `mid == s.len()` gives an "
+"empty tail, which is fine."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/01-strong-enough-not-too-strong/01-solution.md:59
+msgid ""
+"Loosening Y to the right contract later is fine. Tightening X later silently "
+"breaks callers."
+msgstr ""

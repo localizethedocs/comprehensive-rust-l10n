@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:1
+msgid "Leaking Is Fine"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:3
+msgid "`mem::forget` on a pinned value is a leak, not UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:4
+msgid "The memory is never reused, so the address stays valid."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:5
+msgid ""
+"[Pinning](https://doc.rust-lang.org/std/pin/index.html#drop-guarantee) "
+"doesn't need `drop` to run. It needs the memory to stay put if it doesn't."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:8
+msgid "What happens"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:8
+msgid "The registered address"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:8
+msgid "Sound?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:10
+msgid "`drop`, then free"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:10
+msgid "Unregistered before the free"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:10
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:11
+msgid "Yes"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:11
+msgid "`mem::forget`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:11
+msgid "Never freed, so still valid"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:12
+msgid "Free without `drop`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:12
+msgid "Still registered, memory reused"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:12
+msgid "No"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:17
+msgid ""
+"**Answer:** a leak, not UB, then the takeaway: pinned memory must stay valid "
+"until `drop` runs, and memory that's never freed always does."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:20
+msgid ""
+"Recall [Leaking Is Safe](../../day2-morning/05-panics-leaks-and-drop-"
+"guarantees/01-leaking-is-safe.md): [`mem::forget`](https://doc.rust-lang.org/"
+"std/mem/fn.forget.html#safety) is safe, so soundness can't depend on a "
+"destructor running. [`Pin`'s drop guarantee](https://doc.rust-lang.org/std/"
+"pin/index.html#drop-guarantee) is written around that."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:26
+msgid ""
+"The last row is what `Pin` rules out: memory reused while something still "
+"holds its address. Safe code can't do that to a pinned value. `unsafe` code "
+"that frees or overwrites pinned memory without running `drop` is unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/08-leaking-is-fine.md:29
+msgid ""
+"[FFI](../05-ffi.md) relies on this: C holds `State`'s address until "
+"`lp_free`, and `Parser`'s `Drop` calls `lp_free` before the box is freed."
+msgstr ""

@@ -1,0 +1,150 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:3
+msgid "The `NaN` comparator aborts the process: safe, but a crash."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:4
+msgid "C's contract binds the comparator, so `sort_by` must be `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:5
+msgid "Or skip C: `slice::sort_by` is never UB, even with a bad comparator."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:12
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:15
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:44
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:16
+msgid ""
+"// glibc: void qsort_r(void *base, size_t nmemb, size_t size,\n"
+"    //          int (*compar)(const void *, const void *, void *), void "
+"*arg);\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:26
+msgid ""
+"// Miri can't call C, so it gets a Rust insertion sort in place of glibc's.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:38
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that `a` and `b` each point to a live, aligned,\n"
+"/// valid `T` that nothing mutates during the call, and that `arg` points to "
+"a\n"
+"/// live `F` that nothing else accesses during the call.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:49
+msgid "// SAFETY: By this function's `# Safety` preconditions.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:52
+msgid ""
+"// A panic in `cmp` can't unwind out of an `extern \"C\"` fn: it aborts.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:53
+msgid "// `Ordering` is -1, 0, or 1.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:55
+msgid ""
+"/// Sorts `v` with C's `qsort_r`.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that `cmp` defines a total order on the elements "
+"of\n"
+"/// `v`, and doesn't change them (for example through a `Cell`).\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:66
+msgid ""
+"// SAFETY: `v` is valid for reads and writes of `v.len()` `T`s, and Rust\n"
+"    // doesn't use it during the call. C passes `trampoline` pointers to\n"
+"    // elements of `v` (C11 7.22.5p2), and nothing else uses `cmp`. The\n"
+"    // caller guarantees that `cmp` follows C's rules for comparators.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:83
+msgid "// SAFETY: `Ord for i32` is a total order, and `cmp` changes nothing.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:88
+msgid "// Or skip C: std's sort is never UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:94
+msgid ""
+"**Answer:** the `NaN` panic aborts (not UB), but C's total-order rule binds "
+"the closure, so `sort_by` must be `unsafe`. Or use `slice::sort_by`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:97
+msgid ""
+"The `NaN` comparator panics, and the panic can't leave the `extern \"C\"` "
+"trampoline, so the process aborts. That's not UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:99
+msgid ""
+"Usual wrong fix: `catch_unwind`, then return 0. `qsort_r` keeps calling the "
+"comparator, and the answers no longer agree with the earlier ones, which "
+"breaks C's rule. `extern \"C-unwind\"` needs C code that's built to be "
+"unwound through, and glibc doesn't document that for `qsort_r`. Here the "
+"abort is the sound answer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:104
+msgid ""
+"Usual wrong answer: \"A comparator that isn't a total order gives a garbage "
+"order, but no UB.\" That's true of Rust's [`slice::sort_by`](https://"
+"doc.rust-lang.org/std/primitive.slice.html#method.sort_by), whose docs say "
+"it may panic or leave an unspecified order. For C's `qsort`, it's UB. glibc "
+"up to 2.38 had a real out-of-bounds write in that case (Qualys, 2024)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:110
+msgid ""
+"So a safe `sort_by` that takes any closure is unsound: the closure is caller-"
+"provided code, and it may lie. Fixes: make it an `unsafe fn` with that `# "
+"Safety` bullet, or call `slice::sort_by` instead."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:113
+msgid ""
+"\"Shall not alter the contents\": a `T` with a `Cell` lets `cmp` mutate "
+"through `&T`. That's another `# Safety` bullet."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:115
+msgid ""
+"a `# Safety` bullet the caller can't check (is this closure a total order?) "
+"is a sign to avoid the API. Here std has a sort with no such bullet."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/06-exercises/01-wrap-qsort-r/01-solution.md:117
+msgid ""
+"the early return skips C for the edge cases: empty slices and zero-sized `T`."
+msgstr ""

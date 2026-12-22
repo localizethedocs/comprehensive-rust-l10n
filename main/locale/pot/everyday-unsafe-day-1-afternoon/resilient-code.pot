@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:1
+msgid "Resilient Code"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:3
+msgid "Sound code is resilient code, portable code is resilient code."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:4
+msgid "Resilience in the face of future edits."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:5
+msgid "One of those edits can be \"run on a different platform\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:6
+msgid "Resilient code uses local reasoning wherever possible."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:8
+msgid "Future mutations to..."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:10
+msgid "the code in the function you're writing"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:11
+msgid "its module, or its crate"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:12
+msgid "the standard library, or Rust itself"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:13
+msgid ""
+"your build environment: the future platforms the code might be compiled to "
+"run on, or the linking of a static library"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:18
+msgid ""
+"**Opens with:** \"Your contract is right today; what about after the next "
+"edit, target, or dependency update?\" Resilient code survives all three."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:21
+msgid ""
+"**Goal:** students know soundness can depend on context (platform, compiler, "
+"dependencies), and prefer code that fails to compile where it isn't valid. "
+"**Arc:** resilience to future edits → portability (ESP32) → the sibling chip "
+"→ sound only on 64-bit → a minor version bump → nobody promised that → "
+"compile error > panic > UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:27
+msgid ""
+"Usual wrong idea: \"Bastardized idea of resilient code = defensive coding, "
+"null check everything.\" [Null Checks Don't Make It Sound](../day1-morning/"
+"06-fixing-an-unsound-logger/01-null-checks-dont-make-it-sound.md) already "
+"showed a null check doesn't make code sound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:31
+msgid ""
+"\"If you need to make sync'd edits across a codebase for things to not just "
+"compile but be correct, then it's not resilient.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:33
+msgid ""
+"It's [A Stale `SAFETY:` Comment](03-writing-safety-comments/05-stale-"
+"comment.md) at a larger scale. A check is only evidence if nothing since "
+"then could undo it. A future edit, a new target, or a dependency update is "
+"just a slower way to undo it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:38
+msgid ""
+"Non-portable code should fail to compile on platforms it doesn't support. "
+"That's how it survives a platform owner changing the rules, like pointer "
+"signing on iOS taking bits that tagged pointers assumed were free."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code.md:41
+msgid ""
+"This section: a new platform (portability, the sibling chip), a dependency "
+"update, and then the ladder that ties them together."
+msgstr ""

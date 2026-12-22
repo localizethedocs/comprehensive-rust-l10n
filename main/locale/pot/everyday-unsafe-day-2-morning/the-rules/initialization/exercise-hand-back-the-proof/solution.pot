@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:3
+msgid "Project to each field with `&raw mut`, and `write` each value."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:4
+msgid "Call `assume_init_mut` once, after the last write."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:5
+msgid "The caller needs no `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:16
+msgid ""
+"/// Initializes `slot` in place. Coefficient `i` is `(i as f32 * "
+"0.001).sin()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:20
+msgid ""
+"// SAFETY: `p` points to `slot`, so both field projections stay inside it.\n"
+"    // `&raw mut` creates no reference to the uninitialized fields.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:24
+msgid "// SAFETY: `g` is valid for an aligned write of one `f32`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:27
+msgid ""
+"// SAFETY: `i < TAPS`, so `c.add(i)` is an aligned `f32` slot inside\n"
+"        // `coeffs`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:31
+msgid ""
+"// SAFETY: `gain` and all `TAPS` coefficients are written above, so every\n"
+"    // field of `Filter` is initialized.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:39
+msgid "\"{} {}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:45
+msgid ""
+"**Answer:** `&raw mut` to each field, `write` every value, then "
+"`assume_init_mut` once at the end."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:48
+msgid ""
+"Usual wrong answer: `slot.assume_init_mut()` first, then fill in the fields. "
+"That's a `&mut Filter` to uninitialized memory."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:50
+msgid "Another: `&mut (*p).coeffs`. Same problem: use `&raw mut`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:51
+msgid ""
+"Another: forgetting `gain`. Then `assume_init_mut` is UB, and the `SAFETY:` "
+"comment is where a reviewer should notice."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:53
+msgid ""
+"the last `SAFETY:` comment lists every field. Ask: \"What has to change here "
+"if someone adds a field to `Filter`?\" That's the comment that goes stale."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof/01-solution.md:55
+msgid ""
+"if `sin` could panic halfway, nothing leaks or double-drops here, because "
+"`f32` has no drop glue. For a `String` field, see [Panics, Leaks, and Drop "
+"Guarantees](../../../05-panics-leaks-and-drop-guarantees.md)."
+msgstr ""

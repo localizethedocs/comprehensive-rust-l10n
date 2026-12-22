@@ -1,0 +1,133 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:1
+msgid "Exercise: A Sentinel Search"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:3
+msgid "`lower_bound` skips the bounds check, C sentinel style."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:4
+msgid ""
+"Fill in `Score::cmp` with a safe impl that makes `lower_bound` read out of "
+"bounds. Then pick the key."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:6
+msgid "Who's at fault?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:7
+msgid "Fix it. Is it still fast?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:12
+msgid ""
+"/// Returns the index of the first item that is `>= key`, if there is one.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:20
+msgid ""
+"// SAFETY: `key <= last`, so the loop stops at the last item at the latest.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:26
+msgid "/// A float that can be sorted.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:41
+msgid "\"a safe impl that makes `lower_bound` read out of bounds\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:47
+msgid "\"pick a key\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:48
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:54
+msgid ""
+"**Walk through first:** \"`lower_bound` returns `None` if `key` is greater "
+"than the last item, then scans from 0 with `get_unchecked` while the item is "
+"less than `key`. Below it, `Score` wraps an `f64`, with `Eq`, a `PartialOrd` "
+"that defers to `cmp`, and an `Ord::cmp` that's a `todo!`. `main` has a `todo!"
+"` for the key.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:59
+msgid ""
+"**Answer is on the next slide** ([Solution](02-a-sentinel-search/01-"
+"solution.md)): `unwrap_or(Ordering::Less)` with a NaN key; `lower_bound` is "
+"at fault; fix it with safe `partition_point`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:63
+msgid ""
+"**Goal:** `unsafe` code can't rely on a caller's `Ord`: a safe impl that "
+"lies on NaN makes the sentinel loop read out of bounds, and `lower_bound` is "
+"at fault."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:67
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:68
+msgid ""
+"Hint: the guard (`key > last`) and the loop (`item < key`) compare in "
+"opposite directions. A real total order makes them agree. A lying one "
+"doesn't."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:71
+msgid ""
+"Bigger hint: Realistic liar: "
+"`self.0.partial_cmp(&other.0).unwrap_or(Ordering::Less)`, with a NaN key. "
+"Simplest liar: always return `Ordering::Less`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:74
+msgid ""
+"If they say \"`Score` broke `Ord`'s rules, so it's at fault\": what do the "
+"[`Ord` docs](https://doc.rust-lang.org/std/cmp/trait.Ord.html) say `unsafe` "
+"code may rely on?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:77
+msgid "If they fix `Score::cmp`: what happens with the next caller's `Ord`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:78
+msgid ""
+"Hint for \"is it still fast?\": is a linear scan the fastest way to search a "
+"sorted slice?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:80
+msgid "If they sort `items` first: does sorting make `Ord` honest?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:81
+msgid ""
+"If they add `debug_assert!(items.is_sorted())`, or restrict `T` to "
+"\"numbers\": does that stop the next liar in a release build?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/02-a-sentinel-search.md:83
+msgid ""
+"Ask: what do `BTreeMap`, `sort`, and `binary_search` do with a lying `Ord`?"
+msgstr ""

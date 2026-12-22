@@ -1,0 +1,120 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:1
+msgid "Exercise: The Hostile Caller"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:3
+msgid ""
+"Try an empty `v`, `n = 0`, `n = usize::MAX`, `T = ()`, and an `f` that "
+"panics."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:4
+msgid "Which calls cause UB? Which `SAFETY:` comment is false?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:5
+msgid "Fix `prepend_with` so that no safe call can cause UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:9
+msgid ""
+"/// Inserts `n` new elements, made by calling `f`, at the front of `v`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:15
+msgid "// SAFETY: The capacity is at least `len + n`, so both ranges fit.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:17
+msgid "// SAFETY: `len + n <= capacity`. Slots `0..n` are filled below.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:20
+msgid "// SAFETY: `i < n <= capacity`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:26
+msgid "\"a\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:27
+msgid "\"new\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:28
+msgid "\"{v:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:29
+msgid "// Your hostile calls here. Some of them are UB if you run them.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:35
+msgid ""
+"**Walk through first:** `prepend_with` has three `unsafe` steps, in order: "
+"shift the old elements up `n` slots with `ptr::copy`, `set_len(len + n)`, "
+"then a loop writing `f()` into slots `0..n`. `main` prepends two strings."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:39
+msgid ""
+"**Goal:** trying hostile inputs, including a panicking `f`, against a safe "
+"function, and spotting a `SAFETY:` comment that cites code that hasn't run "
+"yet."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:43
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:44
+msgid ""
+"If they say `n = usize::MAX` is UB: where does it panic, and does any "
+"`unsafe` run before that?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:46
+msgid ""
+"Hint for the false comment: a `SAFETY:` comment must be true when its "
+"`unsafe` block runs. Does any of them cite code that hasn't run yet?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:48
+msgid ""
+"Hint: what's in slots `0..n` while `f` runs? What happens if `f` panics "
+"there?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:50
+msgid ""
+"Bigger hint: with `[\"a\", \"b\", \"c\"]` and `n = 1`, the slots are `[a, a, "
+"b, c]` when `f` panics, and unwinding drops `a` twice."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:52
+msgid ""
+"If they move `set_len(len + n)` after the loop: what length does `v` have "
+"when `f` panics, and what's in those slots?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:54
+msgid "If they document \"`f` must not panic\": whose code is `f`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller.md:55
+msgid ""
+"The borrow checker helps here: `f` can't reach `v`, so it can't re-enter."
+msgstr ""

@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:1
+msgid "Exercise: Hand Back the Proof"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:3
+msgid "Fill in `init_filter`: write every field in place."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:4
+msgid ""
+"Don't zero `coeffs` first, and don't make a `&mut` to uninitialized memory."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:5
+msgid "One `SAFETY:` comment per `unsafe` block."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:17
+msgid ""
+"/// Initializes `slot` in place. Coefficient `i` is `(i as f32 * "
+"0.001).sin()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:26
+msgid "// No `unsafe` here.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:27
+msgid "\"{} {}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:33
+msgid ""
+"**Goal:** initializing in place without a `&mut` to uninitialized memory, "
+"with a last `SAFETY:` comment that lists every field."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:36
+msgid ""
+"\"A Buffer for `read()`\" is in Bonus Exercises at the end of the day, for "
+"students who want more."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:39
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:40
+msgid ""
+"Hint: it's the `Foo` from [Implementing APIs Using `MaybeUninit`](../11-"
+"implementing-apis-using-maybeuninit.md) (`&raw mut (*p).field` for each "
+"field, write each one, then `assume_init_mut()`), scaled up to the DSP table "
+"from [Initialization](../../04-initialization.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:45
+msgid ""
+"If they call `slot.assume_init_mut()` first: what type does it return, and "
+"is the memory initialized yet?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:47
+msgid ""
+"If they write `&mut (*p).coeffs`: is that a reference? How do you get a "
+"pointer to a field without one?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:49
+msgid ""
+"Hint for the last `SAFETY:` comment: which fields must be written before "
+"`assume_init_mut`? Check each one."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/14-exercises/01-hand-back-the-proof.md:51
+msgid ""
+"`slot.write(Filter { gain, coeffs: [0.0; TAPS] })` is sound, but it's the "
+"zeroing we wanted to skip."
+msgstr ""

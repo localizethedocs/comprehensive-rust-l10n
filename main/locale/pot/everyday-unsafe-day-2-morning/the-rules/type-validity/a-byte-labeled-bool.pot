@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/01-bool.md:1
+msgid "A Byte Labeled `bool`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/01-bool.md:3
+msgid "One byte, but only `0` and `1` are valid."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/01-bool.md:5
+msgid ""
+"It's [**immediate undefined behavior**](https://doc.rust-lang.org/reference/"
+"behavior-considered-undefined.html#invalid-values) to produce a value of `T` "
+"with an invalid bit pattern."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/01-bool.md:24
+msgid ""
+"**Point:** `bool` allows only 0 and 1, and an invalid value is UB the moment "
+"it exists, not when it's used."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/01-bool.md:27
+msgid "Undefined Behavior to produce invalid `T`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/01-bool.md:29
+msgid "`bool` takes a whole byte, but 254 of its 256 bit patterns are invalid."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/01-bool.md:30
+msgid ""
+"Ask: \"When does 57-as-a-`bool` become a problem?\" The usual wrong answer: "
+"\"when you branch on it.\" It's UB as soon as the value exists, because the "
+"compiler may rely on \"0 or 1\" anywhere, for example to index a two-entry "
+"table."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/01-bool.md:34
+msgid ""
+"No runtime check can test whether a `bool` is valid: by the time you have "
+"one, the compiler already assumes it is."
+msgstr ""

@@ -1,0 +1,130 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:1
+msgid "Writing a `# Safety` Section"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:3
+msgid "Who must ensure it?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:4
+msgid "What, exactly?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:5
+msgid "Until when?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:7
+msgid "Function"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:7
+msgid "Who"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:7
+msgid "What"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:7
+msgid "Until when"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:9
+msgid ""
+"[`Handler::new`](../day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-"
+"handler-new-unsafe.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:9
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:10
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:11
+msgid "The caller"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:9
+msgid "`logger` points to a live `Logger`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:9
+msgid "As long as the `Handler` exists"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:10
+msgid ""
+"[`set_len`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.set_len)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:10
+msgid "Elements `old_len..new_len` are initialized"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:10
+msgid "At the call"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:11
+msgid ""
+"[`as_bytes_mut`](https://doc.rust-lang.org/std/"
+"primitive.str.html#method.as_bytes_mut)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:11
+msgid "The bytes are valid UTF-8"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:11
+msgid "When the borrow ends"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:16
+msgid ""
+"**Opens with:** \"And when you're the one asking, how do you write the "
+"contract?\" Say who must ensure what, until when."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:19
+msgid ""
+"**Goal:** students write a `# Safety` section for their own function: who "
+"must do what, until when, and only for things that cause UB. **Arc:** who, "
+"what, until when → vague to precise → a C header comment → UB or just a bug? "
+"→ move it into a type → a precondition nobody can check → exercises."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:24
+msgid ""
+"Every row comes from a contract we already read: [Fix 2: Make `Handler::new` "
+"`unsafe`](../day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-"
+"new-unsafe.md), [`set_len`'s Two Bullets](02-reading-a-safety-section/01-two-"
+"bullets.md), and [A Bullet with a Clock](02-reading-a-safety-section/05-a-"
+"bullet-with-a-clock.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:28
+msgid ""
+"\"Who\" is almost always the caller. Saying it out loud still helps when a "
+"requirement is about some other code, like the rest of the program."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:30
+msgid ""
+"\"Until when\" is the column people forget. A requirement with no end is "
+"ambiguous: the reader has to guess."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section.md:32
+msgid "Students now write their own. Start from a vague one."
+msgstr ""

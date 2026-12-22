@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:1
+msgid "Non-Null, Even for Zero"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:3
+msgid "Bullet 1: non-null, even for `len == 0`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:4
+msgid "`(NULL, 0)` breaks it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:5
+msgid "Answering each bullet finds the bug."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:7
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:7
+msgid "`std::slice::from_raw_parts(data, len)` requires"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:9
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:9
+msgid "`data` is non-null and aligned, even if `len == 0`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:10
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:10
+msgid ""
+"`data` is valid for reads of `len * size_of::<T>()` bytes, in one allocation"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:11
+msgid "3"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:11
+msgid "`data` points to `len` initialized values of type `T`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:12
+msgid "4"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:12
+msgid "The memory isn't mutated for `'a` (except inside an `UnsafeCell`)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:13
+msgid "5"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:13
+msgid ""
+"`len * size_of::<T>()` is at most `isize::MAX`, with no address wraparound"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:17
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// If `ptr` is non-null, it must be aligned and point to `len` initialized\n"
+"/// `u16`s in one live allocation that nothing mutates for `'a`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:24
+msgid "// The C library's \"no items\".\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:26
+msgid ""
+"// SAFETY: The requirements of `slice::from_raw_parts`:\n"
+"    // 1. Non-null: checked above. Aligned: required by `# Safety`.\n"
+"    // 2. Valid for reads of `len * 2` bytes in one allocation: per `# "
+"Safety`.\n"
+"    // 3. Points to `len` initialized `u16`s: required by `# Safety`.\n"
+"    // 4. Not mutated for `'a`: required by `# Safety`.\n"
+"    // 5. `len * 2 <= isize::MAX`: follows from fitting in one allocation.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:38
+msgid ""
+"**Walk through first:** `items` is `as_slice` with one change: it returns "
+"`&[]` when `ptr` is null. Line 1 of the `SAFETY:` comment now says \"checked "
+"above\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:42
+msgid ""
+"**Answer:** `(NULL, 0)` breaks non-null, which applies even for `len == 0`, "
+"then the takeaway: answering each bullet on its own line is what finds the "
+"bug."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:46
+msgid ""
+"Answer to the question on [The Empty Array from C](02-empty-array-from-"
+"c.md): `(NULL, 0)` breaks bullet 1."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:48
+msgid ""
+"[The docs](https://doc.rust-lang.org/std/slice/"
+"fn.from_raw_parts.html#safety) say non-null and aligned even for length 0."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:50
+msgid ""
+"Why: a `&[T]` is never null, and `Option<&[T]>` uses null to mean `None`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:51
+msgid ""
+"The fix: `as_slice` from [Answer Every Bullet](01-answer-every-bullet.md) (a "
+"bare `from_raw_parts` call) with one change. The C library may return null "
+"when there are no items, so check for it and return `&[]`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:54
+msgid ""
+"Writing \"Non-null: ...\" on its own line is what makes you ask the "
+"question. A one-line \"the pointer is valid\" would have hidden it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/03-non-null-even-for-zero.md:56
+msgid ""
+"[`NonNull::dangling()`](https://doc.rust-lang.org/std/ptr/"
+"struct.NonNull.html#method.dangling) with length 0 is the other fix the docs "
+"suggest."
+msgstr ""

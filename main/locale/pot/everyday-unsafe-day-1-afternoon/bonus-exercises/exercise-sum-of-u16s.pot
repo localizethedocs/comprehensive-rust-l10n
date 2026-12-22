@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:1
+msgid "Exercise: Sum of `u16`s"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:3
+msgid "The tests pass. Find an input that causes UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:4
+msgid "Fix it, keeping the `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:5
+msgid "Then fix it without any `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:8
+msgid ""
+"/// Sums the little-endian `u16`s in `b`. A trailing odd byte is ignored.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:13
+msgid ""
+"// SAFETY: `i < b.len()` by the loop condition, and `i + 1` is the\n"
+"        // other half of the same `u16`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:29
+msgid "// Your hostile calls here.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:30
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:36
+msgid "**Skip if behind.** Bonus; homework."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:37
+msgid ""
+"**Walk through first:** `sum_u16_le` steps `i` by 2 while `i < b.len()`, "
+"reading bytes `i` and `i + 1` with `get_unchecked`. Two tests, then a `main` "
+"for your hostile calls."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:41
+msgid ""
+"**Goal:** finding the input that breaks a function whose tests pass (an odd "
+"length), then fixing it with and without `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:44
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:45
+msgid "Hint: the tests only use even lengths."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:46
+msgid ""
+"Bigger hint: `&[1, 0, 2]`: at `i = 2`, `i < 3` passes, and "
+"`get_unchecked(3)` reads past the end. A debug build stops with \"unsafe "
+"precondition(s) violated\". A release build returns a garbage sum."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:49
+msgid "The empty slice is fine: the loop doesn't run. Try it anyway."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:50
+msgid ""
+"Usual wrong answer: \"`sum` can overflow.\" It panics in debug and wraps in "
+"release. That's a bug, not UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:52
+msgid "\"`i + 1` is the other half\" is reassurance, not evidence."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/02-sum-of-u16s.md:53
+msgid ""
+"If they add `debug_assert!(b.len() % 2 == 0)`: what's left of it in a "
+"release build? And what would a plain `assert!` do to \"A trailing odd byte "
+"is ignored\"?"
+msgstr ""

@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:1
+msgid "Where Each Line Goes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:3
+msgid "Two rows are UB: `# Safety`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:4
+msgid "One is a bug: `# Errors`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:6
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:6
+msgid "From the header"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:6
+msgid "If the caller gets it wrong"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:6
+msgid "Goes in"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:8
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:8
+msgid "`buf` is at least `len` bytes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:8
+msgid "C writes past the buffer: UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:8
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:10
+msgid "`# Safety`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:9
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:9
+msgid "Returns `-1` on error"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:9
+msgid "The error is ignored: a bug"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:9
+msgid "`# Errors`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:10
+msgid "3"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:10
+msgid "Leaves `*out` unwritten"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:10
+msgid "Reading an uninitialized `*out`: UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:14
+msgid ""
+"**Answer:** the buffer size and the unwritten `*out` are UB and go in `# "
+"Safety`, while `-1` goes in `# Errors`, then the takeaway: only UB belongs "
+"in `# Safety`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:18
+msgid "Answer to the question on [UB or Just a Bug?](03-ub-or-bug.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:19
+msgid ""
+"Ignoring `-1` on its own is a logic bug. It only becomes UB through row 3: "
+"reading `*out` when nothing wrote it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:21
+msgid ""
+"If the caller initialized `out` first, row 3 is just a wrong number, not UB. "
+"Being precise about the cause keeps `# Safety` short."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/04-where-each-line-goes.md:23
+msgid "Panics are never UB. A wrapper that can panic says so under `# Panics`."
+msgstr ""

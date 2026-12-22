@@ -1,0 +1,164 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:1
+msgid "Fix 2: Make `Handler::new` `unsafe`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:3
+msgid ""
+"The other option is that `handler.rs` declare its init function as `unsafe`. "
+"Add `Safety`/`SAFETY` docs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:6
+msgid "`handler.rs`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:19
+msgid ""
+"/// Creates a handler that logs to `*logger`.\n"
+"    ///\n"
+"    /// # Safety\n"
+"    ///\n"
+"    /// - `logger` must point to a live `Logger` for as long as the "
+"`Handler`\n"
+"    ///   exists.\n"
+"    /// - Nothing else may use `*logger` while a `Handler` method runs.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:27
+msgid ""
+"// SAFETY: The caller promised `logger` points to a live `Logger`,\n"
+"        // and nothing else uses it during this call.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:30
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:63
+msgid "\"handler started\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:36
+msgid ""
+"// SAFETY: The caller of `new` promised `*self.logger` is live while\n"
+"        // `self` exists, and unused by others while we run.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:44
+msgid "`main.rs`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:46
+msgid ""
+"The author of `main` must now write `unsafe` and document that they're "
+"upholding the memory safety requirements declared by `handler.rs`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:48
+msgid ""
+"If `main` gets its `unsafe` wrong it's the fault of `main`, not "
+"`Handler::new`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:75
+msgid ""
+"// The caller must write unsafe: it's now our responsibility to pass a\n"
+"    // valid pointer.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:79
+msgid ""
+"// SAFETY: `logger` outlives `handler`: both drop at the end of `main`,\n"
+"    // `handler` first. Nothing else uses `logger` while `handler` exists.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:82
+msgid "\"request 1\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:89
+msgid ""
+"**Walk through first:** \"`Handler` keeps its `*mut Logger`, but `new` is "
+"now an `unsafe fn` with a two-bullet `# Safety` section, and both `new` and "
+"`log` get `SAFETY:` comments. `main` makes a `Logger` and calls "
+"`Handler::new` inside `unsafe`, with its own `SAFETY:` comment.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:94
+msgid ""
+"**Point:** when a reference won't fit (C++ also uses the logger), make "
+"`Handler::new` an `unsafe fn` with a `# Safety` section; the caller's "
+"`SAFETY:` comment then carries the blame."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:98
+msgid "The title-case `Safety` says \"you must uphold these requirements\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:99
+msgid "The all-caps `SAFETY` says \"I am upholding these requirements\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:100
+msgid ""
+"Why would you do this? Raw pointers give more flexibility: I am able to hold "
+"onto a `logger` pointer after calling `Handler::new`, so long as I don't try "
+"to access it during the `log` fn."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:103
+msgid ""
+"That second `Safety` requirement for `Handler::new` can be pretty non-local! "
+"It's making a promise about whatever code is aliasing the `logger`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:105
+msgid ""
+"A fix may be to switch `log` to be `unsafe` as well, but that could be very "
+"noisy. If `fn log` were `unsafe` then `new`'s second requirement could move "
+"to it: it's now a safety responsibility of the caller to ensure nothing else "
+"uses the logger during `handler.log`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:109
+msgid "Best to stay safe and use references where needed."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:110
+msgid ""
+"In [Designing Sound Interfaces](../../day2-afternoon/02-designing-sound-"
+"interfaces.md) we'll go over in more detail how one designs a sound "
+"interface that uses `unsafe` internally."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:115
+msgid ""
+"Why choose this over [Fix 1](02-fix-1-stay-safe.md)? The C++ server logs "
+"too, between Rust calls. A `&mut Logger` held the whole time would be a lie."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:117
+msgid ""
+"The second requirement allows that: C++ may use the logger, just not while a "
+"`Handler` method runs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:119
+msgid ""
+"`log` stays safe. Its `SAFETY:` comment points back to `new`'s contract."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md:120
+msgid ""
+"`main`'s `SAFETY:` comment answers each line of `new`'s `# Safety` section."
+msgstr ""

@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:3
+msgid "`&'static str` lets safe code keep the message past the next call."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:4
+msgid "`&mut self` makes \"until the next call\" a borrow the compiler checks."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:13
+msgid "\"port {port}: refused\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:21
+msgid ""
+"// Safety invariant: until `drop`, `raw` is valid for aligned reads and\n"
+"    // writes of a `RawHandle`, may be passed to `Box::from_raw`, and "
+"nothing\n"
+"    // outside `Client` uses it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:33
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:37
+msgid "// SAFETY: `raw` is valid for reads and writes, by its invariant.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:39
+msgid ""
+"// SAFETY: `p` is a C string, valid until the next call on the handle.\n"
+"        // The result borrows `self` mutably, so no such call can happen, "
+"and\n"
+"        // `self` can't be dropped, while it's alive.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:42
+msgid "\"(not UTF-8)\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:48
+msgid ""
+"// SAFETY: `raw` may be passed to `Box::from_raw`, by its invariant,\n"
+"        // and this is its last use.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:57
+msgid "// Copy it out to keep it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:58
+msgid "// Before the fix, this could free a borrowed `&'static str`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:59
+msgid "\"{e}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:65
+msgid ""
+"**Answer:** `last_error(&mut self) -> &str`; with `&self`, `connect` can "
+"still run while the result is borrowed."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:68
+msgid ""
+"First fix students try: `-> &str` with `&self`. That stops the drop-in-a-"
+"block caller (`e` returned from a block that drops `c`), but "
+"`connect(&self)` can still run while `e` is borrowed."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:71
+msgid ""
+"`&mut self` works: while the result is borrowed, no other method on `c` can "
+"be called."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:73
+msgid "Also a fix: return a `String`. One copy, and no lifetime at all."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:74
+msgid ""
+"What isn't a fix: a doc comment saying \"don't keep the result\". It's a "
+"safe function."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/01-the-last-error/01-solution.md:76
+msgid ""
+"with `&mut self`, `c.last_error()` followed by `c.connect(443)` while the "
+"result is alive is a borrow error, even though `connect` takes `&self`."
+msgstr ""

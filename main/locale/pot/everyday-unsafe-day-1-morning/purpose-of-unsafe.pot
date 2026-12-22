@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:1
+msgid "Purpose of `unsafe`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:3
+msgid ""
+"So, why does `unsafe` code exist? Unsafe exists to highlight: hey this line "
+"can hurt!"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:6
+msgid ""
+"Safe Rust never causes memory-safety bugs on its own, but assumes that all "
+"`unsafe` code is sound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:8
+msgid ""
+"Sound code with respect to memory safety always ensures preconditions and "
+"invariants are upheld."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:10
+msgid "Some checks are compile time, like the borrow checker."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:11
+msgid "Some checks are run time, like slice indices."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:17
+msgid "// Error: `push` may reallocate while `first` points into `v`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:18
+msgid "\"{first}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:25
+msgid ""
+"**Goal:** students can say what `unsafe` marks (where a person, not the "
+"compiler, proves memory safety) and tell its two roles apart: asking for a "
+"proof, and providing one. **Arc:** safe Rust's promise → what the compiler "
+"can't check → `unsafe` is paperwork → two roles → `unsafe` in a trait → who "
+"has the homework → what `unsafe` doesn't do."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:31
+msgid ""
+"As developers of resilient software, we have a responsibility to design it "
+"efficiently."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:34
+msgid ""
+"Start from something students already trust. In C++ this is iterator "
+"invalidation: `push_back` may reallocate, and `first` dangles."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:36
+msgid ""
+"Ask: what does C++ do here? (Compiles, and maybe works.) Rust rejects it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:37
+msgid ""
+"`v[10]` would panic instead of reading past the end. A panic is a bug, but "
+"not a memory-safety bug."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:39
+msgid ""
+"The \"but\": safe Rust trusts every `unsafe` block under it. Unsound code "
+"breaks safe Rust's contract, the way UB breaks the language's. The rest of "
+"Day 1 morning is about that contract."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe.md:42
+msgid ""
+"Next: the code the compiler can't check this way, in [What the Compiler "
+"Can't Check](01-purpose-of-unsafe/01-cant-check.md)."
+msgstr ""

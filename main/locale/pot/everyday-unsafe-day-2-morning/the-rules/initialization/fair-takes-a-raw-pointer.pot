@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:1
+msgid "Fair: Takes a Raw Pointer"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:3
+msgid ""
+"**Fair** (and common in FFI): `fn(*mut Foo)`. `unsafe` to call, `unsafe` to "
+"get an init `Foo`. The API user must trust the implementation."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:9
+msgid "// Swap the stub for a body that Run and Miri can execute.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:10
+msgid "/* ... */"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:15
+msgid "// SAFETY: `fill_in` always initializes its input\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:17
+msgid "// or `assume_init` but that moves `x`\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:22
+msgid ""
+"**Point:** a `*mut Foo` API is `unsafe` to call and `unsafe` to trust "
+"afterward: two `unsafe` blocks at every call site."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:25
+msgid ""
+"Something you'll see often is a function which just takes a mut raw pointer, "
+"and it doesn't have to be init."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:28
+msgid "`unsafe fn fill_in(*mut Foo)` is the shape C gives you."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:29
+msgid ""
+"Unsafe to call: the caller must pass a pointer valid for writes. Unsafe to "
+"trust afterward: nothing in the type says `fill_in` initialized everything."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/08-fair-shape.md:31
+msgid ""
+"Ask: \"How many `unsafe` blocks does each caller need?\" Two, at every call "
+"site."
+msgstr ""

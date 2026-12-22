@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises.md:1
+msgid "Exercises: Write the `# Safety` Section"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises.md:3
+msgid "Strong Enough, Not Too Strong"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises.md:4
+msgid "A Line Reader from C"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises.md:5
+msgid "Each exercise is followed by its solution."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises.md:9
+msgid ""
+"**Goal:** writing a `# Safety` section that's neither too weak nor too "
+"strong, and turning a C header comment into one."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises.md:12
+msgid ""
+"[Strong Enough, Not Too Strong](07-exercises/01-strong-enough-not-too-"
+"strong.md) is the warm-up; [A Line Reader from C](07-exercises/02-a-line-"
+"reader-from-c.md) is the one that matters. Short on time: skip \"Strong "
+"Enough, Not Too Strong\" and go straight to \"A Line Reader from C\"."
+msgstr ""

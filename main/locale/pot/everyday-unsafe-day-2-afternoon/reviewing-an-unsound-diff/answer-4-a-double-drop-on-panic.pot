@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:1
+msgid "Answer 4: A Double Drop on Panic"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:3
+msgid "Safe caller: `f` panics, on a `Vec<String>`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:4
+msgid "Unwinding drops `item`. Then the `Vec` drops slot `i` again."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:5
+msgid "Fix: length 0 during the loop, so a panic leaks instead."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:8
+msgid ""
+"/// Replaces every element `x` of `v` with `f(x)`, without reallocating.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:11
+msgid ""
+"// SAFETY: 0 is at most the capacity. If `f` panics, the `Vec` owns no\n"
+"    // elements, so the rest leak instead of dropping twice.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:16
+msgid "// SAFETY: `i < len`, so slot `i` still holds an initialized `T`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:19
+msgid "// SAFETY: `i < len`, and slot `i` was moved out above.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:22
+msgid ""
+"// SAFETY: `len` was the old length, and every slot below it holds a `T`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:30
+msgid ""
+"**Answer:** `f` panics on a `Vec<String>`, a double drop, then the takeaway: "
+"set the length to 0 during the loop, so a panic leaks instead."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:33
+msgid ""
+"The fix: `set_len(0)` before the loop and restore the length after it. A "
+"panic leaks the elements, which is safe, as in [Fix: Leak Instead](../../"
+"day2-morning/05-panics-leaks-and-drop-guarantees/04-leak-instead.md). Or a "
+"[`DropGuard`](../../day2-morning/05-panics-leaks-and-drop-guarantees/05-"
+"guard.md) whose closure drops the remaining elements and sets the length."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/08-double-drop-on-panic-answer.md:39
+msgid "Not a fix: \"`f` must not panic\" in a doc comment. `f` is safe code."
+msgstr ""

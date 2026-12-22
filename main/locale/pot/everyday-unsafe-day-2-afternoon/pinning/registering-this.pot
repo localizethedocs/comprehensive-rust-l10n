@@ -1,0 +1,80 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:1
+msgid "Registering `this`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:3
+msgid "The object stores its own address."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:4
+msgid "A Rust move copies the bytes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:5
+msgid "Nothing updates the stored address."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:6
+msgid "It now points at the old location."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:11
+msgid "// Points into `data`. C++ would fix this up in a move constructor.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:16
+msgid "b\"abcd\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:19
+msgid "// A `memcpy`. `b.ptr` still points to where `a.data` was.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:20
+msgid "\"{:p} vs {:p}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:27
+msgid ""
+"**Point:** a Rust move copies the bytes and runs no code, so an address the "
+"object stored of itself now points at the old location."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:30
+msgid ""
+"Run it. In a debug build the two addresses differ: `b.ptr` points at `a`'s "
+"old location, which the compiler may reuse for something else. An optimized "
+"build may happen to keep them equal. Don't count on either."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:33
+msgid ""
+"`SelfRef` is the smallest version of [`Widget`](../04-pinning.md): instead "
+"of a registry holding `this`, the object holds a pointer to itself. Same "
+"failure."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:35
+msgid ""
+"Dereferencing `b.ptr` now would be a use of a stale pointer. Nothing here is "
+"UB yet, because nobody reads through it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/01-registers-this.md:37
+msgid ""
+"Story: a C++ object registers `this` with an observer list. Rust moves it, "
+"and the observer list calls into the old address."
+msgstr ""

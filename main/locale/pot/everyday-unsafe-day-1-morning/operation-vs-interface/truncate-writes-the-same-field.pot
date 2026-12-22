@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:1
+msgid "`truncate` Writes the Same Field"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:3
+msgid "A safe `set_len` lets safe code break `get`, which trusts `len`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:4
+msgid "`truncate` also writes `len`, and it's safe."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:5
+msgid "What's the difference from `set_len`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:15
+msgid "// The safe `set_len` from the last slide: unsound.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:25
+msgid "// The same field write as `set_len`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:27
+msgid ""
+"// SAFETY: `i < old_len`, so the value is initialized, and it's no\n"
+"            // longer counted by `len`, so nothing else will drop it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:38
+msgid ""
+"**Walk through first:** \"The safe `set_len` from the last slide, then "
+"`truncate`: it returns early unless `len` is shrinking, sets `self.len`, "
+"then drops each removed value with `drop_in_place`.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:41
+msgid ""
+"**Answer is on the next slide** ([Delete Half of `truncate`](04-delete-"
+"half.md)): not the operation, the interface: `truncate` only shrinks, so no "
+"caller can break `len`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:45
+msgid ""
+"**Answer:** a safe `set_len` lets `v.set_len(100)` break `get`. "
+"**Question:** `truncate` writes the same field and is safe: what's "
+"different? The answer is on [Delete Half of `truncate`](04-delete-half.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:49
+msgid ""
+"Answer to the question on [`set_len` Is Just a Field Write](02-set-len.md): "
+"`set_len` is `unsafe` because a safe one lets `v.set_len(100)` break `get`, "
+"with no `unsafe` in the caller."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:52
+msgid ""
+"Shrinking can't break the `len` invariant: the first `len` values were "
+"already initialized."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:54
+msgid ""
+"Dropping the removed values keeps their destructors running, and `len` stops "
+"covering them, so each is dropped exactly once."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:56
+msgid ""
+"`len` is updated before the drops, like in the standard library. Why that "
+"order matters comes on Day 2, with panics, in [Fix: Leak Instead](../../day2-"
+"morning/05-panics-leaks-and-drop-guarantees/04-leak-instead.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/03-truncate.md:59
+msgid ""
+"Ask: what's the difference between `set_len` and `truncate`? Usual wrong "
+"answer: \"`truncate` does something safer\". Expected answer: not the "
+"operation. The interface. [Delete Half of `truncate`](04-delete-half.md) "
+"opens with that."
+msgstr ""

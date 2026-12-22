@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:1
+msgid "Can Any Safe Caller Cause UB?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:3
+msgid "Can any safe caller cause UB?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:4
+msgid "\"Any\" includes hostile, panicking, and lying callers."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:5
+msgid "If yes, the safe function is unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:7
+msgid "The hostile caller tries"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:7
+msgid "It breaks code that trusts"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:7
+msgid "More on Day 2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:9
+msgid "`usize::MAX`, empty"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:9
+msgid "Arithmetic that \"can't\" overflow"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:9
+msgid ""
+"[In-Bounds Access](../../day2-morning/07-the-raw-pointer-checklist/04-in-"
+"bounds.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:10
+msgid "A panicking closure"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:10
+msgid "Code that finishes what it began"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:10
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:12
+msgid ""
+"[Panics, Leaks, and Drop](../../day2-morning/05-panics-leaks-and-drop-"
+"guarantees.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:11
+msgid "A lying trait impl"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:11
+msgid ""
+"[A safe trait's documentation](https://doc.rust-lang.org/std/iter/"
+"trait.ExactSizeIterator.html)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:11
+msgid ""
+"[Library vs Language](../../day2-morning/06-library-vs-language-"
+"invariants.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:12
+msgid "A surprising `T`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:12
+msgid "Assumptions about size and drop"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:17
+msgid ""
+"**Point:** the question for every review: can any safe caller, however "
+"hostile, cause UB? If yes, the safe function is unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:20
+msgid ""
+"This is the question to take home, especially for students who only attend "
+"Day 1. Ask it of every safe function with `unsafe` inside."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:22
+msgid ""
+"Sound means no safe caller, however hostile, can cause UB. \"Nobody would "
+"call it like that\" is not an argument."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:24
+msgid ""
+"For an `unsafe fn`, sound means no caller that meets its `# Safety` section "
+"can cause UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:26
+msgid ""
+"When you can't answer it, make the function `unsafe` with a `# Safety` "
+"section, or escalate to someone who can."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/06-every-review.md:28
+msgid "Day 2 turns each row of this table into a rule."
+msgstr ""

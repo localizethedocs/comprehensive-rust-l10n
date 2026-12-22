@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:1
+msgid "Time Travel"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:3
+msgid "The check runs first."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:4
+msgid "The compiler deletes it anyway."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:5
+msgid "UB affects code before it, too."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:10
+msgid "b'0'"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:12
+msgid "// SAFETY: (wrong) \"callers only ever pass digits\".\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:15
+msgid ""
+"// The compiler may delete the `is_ascii_digit` check entirely, so\n"
+"// `digit_value(b'x')` silently returns garbage instead of reaching the\n"
+"// \"impossible\" branch.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:24
+msgid ""
+"**Walk through first:** \"`digit_value` is a safe `fn` that takes any byte. "
+"If it's an ASCII digit, it returns `c - b'0'`. Otherwise it calls "
+"`unreachable_unchecked`, with a `SAFETY:` comment saying callers only pass "
+"digits.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:29
+msgid ""
+"**Point:** UB affects code before it too: an `unreachable_unchecked` branch "
+"lets the compiler delete the check that guards it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:32
+msgid ""
+"The compiler's reasoning: the `else` branch is UB, so it never runs, so the "
+"`if` is always true, so the check is dead code."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:34
+msgid ""
+"C++ developers may know this from Raymond Chen's [\"Undefined behavior can "
+"result in time travel\"](https://devblogs.microsoft.com/oldnewthing/"
+"20140627-00/?p=633)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:36
+msgid ""
+"Usual wrong answer: \"at least it hits the `unreachable` and crashes\". "
+"There's nothing to hit: the branch may not exist in the binary."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/03-time-travel.md:38
+msgid ""
+"`digit_value` is also unsound: it's a safe `fn`, and `digit_value(b'x')` is "
+"safe code. More on that in [Unsafe vs Unsound](../05-unsafe-vs-unsound.md)."
+msgstr ""

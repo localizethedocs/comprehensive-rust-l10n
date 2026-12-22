@@ -1,0 +1,381 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:1
+msgid "Exercise: A Line Reader from C"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:3
+msgid "Turn the header comment into a `# Safety` section for `next_line`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:4
+msgid ""
+"The caller picks `'a`. Your `# Safety` section must say how long the slice "
+"may be used."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:6
+msgid ""
+"`'a` isn't tied to any input: the caller picks it, so only `# Safety` limits "
+"it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:8
+msgid ""
+"Write both `SAFETY:` comments. Your `# Safety` is done when they're true."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:9
+msgid "Sort each item in the header:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:11
+msgid "Header item"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:11
+msgid "UB, just a bug, or handled by a type?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:13
+msgid "writes the length to `*len`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:14
+msgid "valid until the next call"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:15
+msgid "NULL at end of input"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:16
+msgid "leaves `*len` unwritten"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:17
+msgid "lines over 4096 bytes split"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:18
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:8
+msgid "`r` must be open"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:22
+msgid "// Opaque C type, as bindgen generates; only used by pointer.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:29
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:23
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:30
+msgid ""
+"/* Returns the next line from r, without the newline, and writes its\n"
+"    length to *len. The returned pointer points into r's internal buffer\n"
+"    and is valid until the next call on r. Returns NULL at end of input\n"
+"    and leaves *len unwritten. Lines longer than 4096 bytes are split.\n"
+"    r must be open (see reader_open). */"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:37
+msgid ""
+"/// Returns the next line from `r`, or `None` at end of input.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// TODO\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:45
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:50
+msgid "// SAFETY: TODO\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:57
+msgid ""
+"**Walk through first:** `RawReader` is an opaque C handle, and the comment "
+"on `reader_next` is the header to sort. `next_line` calls `reader_next` with "
+"`&mut len`, returns `None` on null, and otherwise makes a slice of `len` "
+"bytes. Its `# Safety` and both `SAFETY:` comments are TODO."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:62
+msgid ""
+"**Goal:** sorting a C header comment into UB, just a bug, or handled by a "
+"type, and saying in `# Safety` how long the returned slice may be used."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:65
+msgid ""
+"For students without C: `RawReader` is an opaque C handle you only ever hold "
+"by pointer, and `c_char` is C's byte type."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:67
+msgid ""
+"`'a` isn't tied to any input, so nothing but the `# Safety` section limits "
+"it. That's the point here. Day 2's [Picking the Lifetime of a Raw Borrow]"
+"(../../../day2-morning/10-picking-the-lifetime-of-a-raw-borrow.md) shows the "
+"safe fix: a `Reader` wrapper whose `next_line(&mut self)` ties the slice to "
+"the borrow."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:72
+msgid ""
+"The header's \"slight ambiguity\": it doesn't say whether a line of exactly "
+"4096 bytes is split, or whether the returned line is NUL-terminated. Neither "
+"is UB here: `next_line` uses `*len`, never a terminator, and a split line is "
+"just a bug."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:76
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:77
+msgid "Hint: expect six items in the header."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:78
+msgid ""
+"Hint: for each item, what goes wrong if it's false? Is that UB, or just "
+"wrong output?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:80
+msgid ""
+"Hint: for each item, does the caller have to do anything, or does "
+"`next_line`'s body already handle it?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:82
+msgid ""
+"If they write \"for the duration of the call\" for the slice: does the slice "
+"outlive the call? Until when is it valid?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c.md:84
+msgid ""
+"If they write \"`r` must be a valid reader\": valid how, and until when?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:3
+msgid "Two bullets: who, what, and until when."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:4
+msgid "The rest is handled inside, or goes in the normal docs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:6
+msgid "From the header"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:6
+msgid "If it's wrong"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:6
+msgid "Goes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:8
+msgid "Use after free: UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:8
+msgid "`# Safety`; later, a type"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:9
+msgid "Writes its length to `*len`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:9
+msgid "Write to anywhere: UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:9
+msgid "Handled: `&mut len`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:10
+msgid "Pointer valid until the next call"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:10
+msgid "Dangling slice: UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:10
+msgid "`# Safety`; later, a borrow"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:11
+msgid "Returns NULL at end of input"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:11
+msgid "Null slice: UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:11
+msgid "Handled: `is_null`, `Option`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:12
+msgid "Leaves `*len` unwritten"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:12
+msgid "Uninitialized read: UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:12
+msgid "Handled: `len` starts at `0`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:13
+msgid "Lines longer than 4096 bytes split"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:13
+msgid "Wrong output: a bug"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:13
+msgid "Normal docs"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:26
+msgid ""
+"/// Returns the next line from `r`, or `None` at end of input. Lines longer\n"
+"/// than 4096 bytes are split into several lines.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that:\n"
+"///\n"
+"/// 1. `r` is open (from `reader_open`, and not closed) for the duration of "
+"the\n"
+"///    call;\n"
+"/// 2. the returned slice is not used after the next call on `r`, or after "
+"`r`\n"
+"///    is closed.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:40
+msgid ""
+"// SAFETY: `r` is open, by this function's `# Safety`. `len` is a live\n"
+"    // `usize`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:46
+msgid ""
+"// SAFETY: `p` is non-null, checked above. `reader_next` returned `len`\n"
+"    // bytes at `p`, and they stay valid for `'a` by this function's `# "
+"Safety`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:50
+msgid ""
+"/// Later, a safe wrapper: an owned handle, and a borrow of `&mut self`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:52
+msgid "// Invariant: open until `Drop`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:56
+msgid ""
+"// SAFETY: `self.0` is open until `Drop`. The result borrows\n"
+"        // `&mut self`, so it ends before the next call or `Drop`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:65
+msgid ""
+"**Walk through first:** The table sorts the six header items. Then the same "
+"`next_line`, with a two-bullet `# Safety` and both `SAFETY:` comments, and "
+"below it a `Reader` wrapper whose safe `next_line(&mut self)` calls it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:69
+msgid ""
+"**Answer:** two bullets: `r` is open for the call, and the slice isn't used "
+"after the next call on `r`. The rest is handled inside `next_line` or goes "
+"in the normal docs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:73
+msgid ""
+"the `Reader` wrapper is [Move It into a Type](../../05-move-it-into-a-"
+"type.md) again. A field invariant replaces bullet 1 (`r` is open), and "
+"borrowing `&mut self` replaces bullet 2 (the slice dies before the next "
+"call). Its `Drop` (not shown) would call `reader_close`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:77
+msgid ""
+"the unbounded `'a` on `next_line` is a Day 2 topic ([Picking the Lifetime of "
+"a Raw Borrow](../../../../day2-morning/10-picking-the-lifetime-of-a-raw-"
+"borrow.md)). Today, notice that the `# Safety` bullet is what limits it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:80
+msgid ""
+"Expect six items. Two stay in `# Safety`: `r` is open, and the returned "
+"slice isn't used after the next call on `r`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:82
+msgid ""
+"Usual wrong answer: \"for the duration of the call\" for the slice. It "
+"outlives the call, so \"until when\" is \"until the next call on `r`\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:84
+msgid ""
+"\"Lines longer than 4096 bytes are split\" is just a bug if you forget it. "
+"It goes in the normal docs, not `# Safety`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:86
+msgid ""
+"\"Returns NULL\" and \"leaves `*len` unwritten\" are handled inside "
+"`next_line`: the `is_null` check, and `len` starting at `0`. The caller has "
+"nothing to do, so they don't belong in `# Safety`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:89
+msgid "Not a fix: \"`r` must be a valid reader\". Valid how, and until when?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:90
+msgid ""
+"The solution shows the next step: a `Reader` type that makes both bullets "
+"true, so its `next_line` is safe."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/07-exercises/02-a-line-reader-from-c/01-solution.md:92
+msgid ""
+"**Bridge to next:** Your contract is right today; what about after the next "
+"edit, target, or dependency update?"
+msgstr ""

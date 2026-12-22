@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:3
+msgid "`#[repr(C)]` on `img_opts`, and `Option` for the nullable callback."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:4
+msgid "`c_int` for `int`, and `usize` for `size_t`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:5
+msgid ""
+"Most of these pass tests on x86-64. Only the layout bug is likely to fail "
+"one."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:12
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:21
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:14
+msgid "// Fix 1: C's field order and padding.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:17
+msgid "// Fix 2: C may store NULL here.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:23
+msgid "// Fix 3\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:24
+msgid "// Fix 4\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:36
+msgid ""
+"// SAFETY: `opts` is valid for writes of one `img_opts`, and\n"
+"    // `img_default_opts` initializes every field.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:45
+msgid "// SAFETY: `buf` is valid for reads of `buf.len()` bytes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:58
+msgid ""
+"**Answer:** `#[repr(C)]` on `img_opts`, `Option` for the nullable callback, "
+"`c_int` not `bool`, `usize` not `u32`. Only the layout bug is likely to fail "
+"a test."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:62
+msgid ""
+"read the compiler's warnings first. `improper_ctypes` reports the missing "
+"`#[repr(C)]` on `img_opts`, and nothing else. The other three mistakes "
+"compile silently."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:65
+msgid ""
+"`-> u32` for `size_t`: passes every test with images under 4 GiB on x86-64. "
+"Usual wrong fix: `u64`, which is wrong on 32-bit targets. Use `usize`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:67
+msgid ""
+"`-> bool` for `int`: UB the first time C returns -1. Not a fix: checking the "
+"`bool` after the call. The invalid `bool` already exists. Bind `c_int`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:69
+msgid ""
+"`progress: img_progress_fn`: `img_default_opts` writes NULL into it, and a "
+"null `fn` pointer is an invalid value. Usual wrong answer: \"only if we call "
+"it\". Use `Option<img_progress_fn>`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:72
+msgid ""
+"Missing `#[repr(C)]`: Rust may put `max_width` last. A test that reads a "
+"field probably catches this one, but only on the targets it runs on."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:74
+msgid ""
+"`default_opts` shows why the `Option` matters. `assume_init` on a struct "
+"holding a null `fn` pointer would be UB right there."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/06-exercises/01-spot-the-binding-bugs/01-solution.md:76
+msgid ""
+"`is_valid` is the `has_data` pattern from [The Wrong Return Type](../../02-"
+"wrong-return-type.md): bind `c_int`, then `match` 0 and 1. Ask: \"Is "
+"`img_decoded_size` safe to call with any `buf`?\" No: C reads `len` bytes, "
+"so a wrapper takes `&[u8]`."
+msgstr ""

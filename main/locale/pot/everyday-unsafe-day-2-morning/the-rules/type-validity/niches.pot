@@ -1,0 +1,94 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:1
+msgid "Niches"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:3
+msgid "An invalid bit pattern for a type is called a \"niche\"."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:4
+msgid "Rust uses niches for optimization (like `Option<&T>`)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:26
+msgid ""
+"// SAFETY:\n"
+"// - `NonZero`'s docs (under \"Layout\") promise `Option<NonZero<u8>>` is "
+"compatible with `u8`.\n"
+"// - So `zero` is one initialized byte, and every such byte is a valid "
+"`u8`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:39
+msgid ""
+"// Immediate UB!\n"
+"// unsafe { mem::transmute::<u8, bool>(2) }\n"
+"// unsafe { mem::transmute::<u8, Foo>(1) }\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:43
+msgid ""
+"// Immediate UB for even more reasons!\n"
+"// unsafe { mem::transmute::<*const u8, &u8>(ptr::null()) }\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:50
+msgid ""
+"**Point:** the compiler reuses invalid values (niches) to store other data, "
+"like `None`, which is why an invalid value is UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:53
+msgid "Invalid bit patterns are niches."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:54
+msgid "Niches are used for optimization to represent other data."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:55
+msgid ""
+"Most types have zero or one niche. The most common niche is zero / null."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:57
+msgid ""
+"Calls back to [Why UB Exists: `&mut`](../../day1-morning/03-undefined-"
+"behavior/07-mut-references.md): `Option<&T>` is pointer-sized because null "
+"is never a valid `&T`, so null means `None`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:61
+msgid ""
+"`NonZero::new(0)` returns `None`, and `None` is stored as the byte 0. The "
+"code's `SAFETY:` comment cites [`NonZero`'s layout guarantee](https://"
+"doc.rust-lang.org/std/num/struct.NonZero.html#layout-1)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:64
+msgid ""
+"This is why invalid values are UB: the optimizer has already given those bit "
+"patterns another meaning."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/04-niches.md:66
+msgid ""
+"In the diagram, `Option<bool>` reuses byte 2 for `None`. That's rustc's "
+"choice today, not a promise: don't transmute into `Option<bool>`. The "
+"[`Option` docs](https://doc.rust-lang.org/std/option/"
+"index.html#representation) list the types whose `None` is guaranteed to be "
+"all zeros, like `&T`, `NonZero*`, and `NonNull<T>`."
+msgstr ""

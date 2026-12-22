@@ -1,0 +1,130 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:3
+msgid ""
+"A closure that removes one element and then panics causes a double drop."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:4
+msgid "Fix: `set_len(0)` before the loop. A panic now leaks."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:8
+msgid ""
+"/// Removes every element for which `remove` returns `true`, keeping order.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:12
+msgid ""
+"// SAFETY: There are no elements in `0..0`. From here on, a panic in\n"
+"    // `remove` leaks the elements instead of dropping any of them twice.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:18
+msgid ""
+"// SAFETY: `i < len`, and slot `i` holds an initialized `T` that\n"
+"        // hasn't been dropped or moved yet.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:21
+msgid "// SAFETY: Slot `i` is initialized, and nothing reads it again.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:24
+msgid ""
+"// SAFETY: `kept <= i`, and slot `kept` was dropped or moved out.\n"
+"            // After this, slot `i` counts as moved out.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:30
+msgid ""
+"// SAFETY: Slots `0..kept` are initialized, and `kept <= len <= capacity`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:35
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:38
+msgid "\"a\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:35
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:38
+msgid "\"b\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:35
+msgid "\"c\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:36
+msgid ""
+"// Before the fix: removes \"a\", panics on \"b\", and the `Vec` drops "
+"\"a\"\n"
+"    // again during unwinding. Now it leaks \"b\" and \"c\" instead.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:38
+msgid "\"bad input\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:44
+msgid ""
+"**Answer:** a closure that removes one element and then panics causes a "
+"double drop; fix it with `set_len(0)` before the loop."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:47
+msgid ""
+"A panic on element `i` leaves the `Vec`'s length at `len`. Slots that were "
+"dropped get dropped again, and slots that were copied down exist twice."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:49
+msgid ""
+"Usual wrong answer: \"the caller's closure is at fault.\" Panicking is safe, "
+"so `remove_where`, a safe function, must handle it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:51
+msgid ""
+"What isn't a fix: a doc comment saying \"`remove` must not panic\". Safe "
+"callers don't have to read it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:53
+msgid ""
+"What isn't a fix: moving the final `set_len` earlier in the loop body. The "
+"length must be correct at _every_ call to `remove`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:55
+msgid "`T: Copy` is sound but changes the API. Ask whether that's acceptable."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:56
+msgid ""
+"The guard: the same `DropGuard` as [Fix: A Guard](../../05-panics-leaks-and-"
+"drop-guarantees/05-guard.md), holding `(v, kept)`, whose closure calls "
+"`set_len(kept)`. On a panic, it keeps slots `0..kept` and leaks the unread "
+"tail."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/02-a-panicking-predicate/01-solution.md:60
+msgid ""
+"The `SAFETY:` comment on the line before the panic point should say what "
+"state a panic leaves behind."
+msgstr ""

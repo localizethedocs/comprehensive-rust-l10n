@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:1
+msgid "Exercise: UB Now or Later?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:3
+msgid ""
+"Label each numbered line: _fine_, _breaks a library rule_, _breaks a "
+"language rule_, or _may be UB because of an earlier line_."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:5
+msgid "If it crashes, which line shows up in the stack trace?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:6
+msgid "Replace both `unsafe` blocks with safe code."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:10
+msgid ""
+"// Level 2, and a Latin-1 \"é\" (0xE9), which isn't UTF-8.\n"
+"    b\"2 GET /caf\\xE9\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:16
+msgid "b'0'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:16
+msgid "// 1\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:17
+msgid "// 2\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:18
+msgid "// 3\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:19
+msgid "' '"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:19
+msgid "// 4\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:20
+msgid "// 5\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:21
+msgid "\"{verbose} {words} {chars} {}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:21
+msgid "// 6\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:27
+msgid ""
+"**Goal:** labeling each line as breaking a language rule (UB now) or a "
+"library rule (UB later, in safe code)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:30
+msgid ""
+"Do this exercise first. Short on time: skip [Audit the Ring Buffer](02-audit-"
+"the-ring-buffer.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:33
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:34
+msgid ""
+"Hint: for each line, ask: is it UB right now, or does it break a promise "
+"that later code relies on?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:36
+msgid ""
+"If stuck on the stack trace: which code actually reads the bytes of `line`?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:37
+msgid ""
+"If they say \"line 4 is fine, `split(' ')` only looks for spaces\": what do "
+"the [`str` docs](https://doc.rust-lang.org/std/primitive.str.html#invariant) "
+"promise for bytes that aren't UTF-8?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later.md:40
+msgid "If stuck on the fix: look for a checked version of each conversion."
+msgstr ""

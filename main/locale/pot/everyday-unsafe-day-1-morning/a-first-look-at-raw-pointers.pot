@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:1
+msgid "A First Look at Raw Pointers"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:3
+msgid "Making a raw pointer is safe."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:4
+msgid "Even a null one. Why?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:11
+msgid "\"{p:?} {null:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:11
+msgid "// Prints two addresses.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:18
+msgid ""
+"**Opens with:** What happens when the human is wrong? Before that, the "
+"simplest place a human vouches for something: a raw pointer."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:20
+msgid ""
+"**Answer is on the next slide** ([Dereferencing Needs `unsafe`](02-a-first-"
+"look-at-raw-pointers/01-using-one.md)): making a pointer reads nothing, so "
+"it's safe even when null; `unsafe` comes at the dereference."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:25
+msgid ""
+"**Goal:** making a raw pointer is safe, reading through one needs `unsafe` "
+"and a \"valid\" pointer, and non-null is only part of validity. **Arc:** "
+"making one is safe, even null → dereferencing needs `unsafe` → non-null "
+"isn't valid; more on Day 2."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:30
+msgid "Today's examples need just enough raw-pointer vocabulary. This is it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:31
+msgid ""
+"`*const T` and `*mut T` are like C pointers: no lifetime, no borrow checking."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:32
+msgid "Creating, copying, comparing, and printing them is safe, even for null."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:33
+msgid ""
+"Ask: \"Why is making a null pointer safe?\" Because nothing reads through it "
+"yet. The `unsafe` comes at the use. [Dereferencing Needs `unsafe`](02-a-"
+"first-look-at-raw-pointers/01-using-one.md) opens with this."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/02-a-first-look-at-raw-pointers.md:37
+msgid ""
+"Usual wrong answer from C: \"It isn't safe: a null pointer is already a bug."
+"\" Only reading through it is."
+msgstr ""

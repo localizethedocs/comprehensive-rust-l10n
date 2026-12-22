@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:3
+msgid ""
+"With `n = 5`, the third clone panics, and the `Vec` drops three "
+"uninitialized slots."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:5
+msgid "Fix: bump the length after each write."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:9
+msgid "/// Appends `n` clones of `value` to `v`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:15
+msgid ""
+"// SAFETY: `len < capacity` because of `reserve(n)`, so slot `len` is\n"
+"        // valid for writes. If `clone` panics, nothing was written.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:18
+msgid ""
+"// SAFETY: Slot `len` was just initialized, and `len + 1 <= capacity`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:29
+msgid "\"third clone\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:36
+msgid "\"a\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:37
+msgid ""
+"// Still panics. Before the fix, unwinding dropped uninitialized slots.\n"
+"    // Now it drops \"a\", \"x\", \"x\": the only initialized ones.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:39
+msgid "\"x\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:40
+msgid "\"{v:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:46
+msgid ""
+"**Answer:** `set_len` before the writes lets unwinding drop uninitialized "
+"slots; bump the length after each write, or use `extend`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:49
+msgid ""
+"Unwinding drops all `len + n` slots, but only slots up to the panicking "
+"clone hold values. The rest are uninitialized, so `Drop` frees garbage "
+"pointers."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:51
+msgid ""
+"Usual wrong answer: \"the `set_len` is fine because we write those slots "
+"next.\" The `# Safety` section of [`set_len`](https://doc.rust-lang.org/std/"
+"vec/struct.Vec.html#method.set_len) says the slots must _already_ be "
+"initialized."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:55
+msgid ""
+"Moving `set_len(len + n)` after the loop _is_ a fix: a panic leaks the "
+"clones. Bumping the length after each write is better."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:57
+msgid ""
+"What isn't a fix: requiring a `Clone` that doesn't panic. `Clone` is a safe "
+"trait."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:59
+msgid "With no `unsafe`: `v.extend(std::iter::repeat_n(value, n).cloned())`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:60
+msgid ""
+"This is `std`'s own pattern: `Vec::extend_with` uses a local `SetLenOnDrop` "
+"guard that bumps the length as it goes. Since Rust 1.100, write it as a "
+"`DropGuard` whose closure calls `set_len` with the count so far, like [Fix: "
+"A Guard](../../05-guard.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/07-exercises/01-clones-that-panic/01-solution.md:64
+msgid ""
+"The `SAFETY:` comment on the line before the panic point should say what "
+"state a panic leaves behind."
+msgstr ""

@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:1
+msgid "What `from_raw_parts` Asks For"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:3
+msgid "Every row is a `# Safety` bullet."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:4
+msgid "Non-null even for `len == 0`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:5
+msgid "A pointer is more than its address."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:7
+msgid "Property"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:7
+msgid "Seen in"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:7
+msgid ""
+"[`slice::from_raw_parts`](https://doc.rust-lang.org/std/slice/"
+"fn.from_raw_parts.html#safety) asks for"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:9
+msgid "Non-null"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:9
+msgid "[The logger](../../day1-morning/06-fixing-an-unsound-logger.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:9
+msgid "`data` non-null, even if `len == 0`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:10
+msgid "Live"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:10
+msgid "[Dangling `String`](01-non-null-and-live.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:10
+msgid "valid for reads, for all of `'a`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:11
+msgid "Aligned"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:11
+msgid "[Packed header](02-aligned.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:11
+msgid "`data` properly aligned"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:12
+msgid "Initialized"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:12
+msgid "[`MaybeUninit`](03-initialized.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:12
+msgid "`len` initialized values of `T`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:13
+msgid "In bounds"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:13
+msgid ""
+"[Bump](04-in-bounds/01-check-before-compute.md), [provenance](04-in-bounds/"
+"04-provenance.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:13
+msgid "all `len` values in one allocation"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:25
+msgid ""
+"**Answer:** each row is one of its `# Safety` bullets, non-null even for "
+"`len == 0`, then: every `# Safety` section picks from this list."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:28
+msgid ""
+"Answer to the question on [The Checklist](05-checklist.md). Compare with "
+"what the class wrote."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:30
+msgid ""
+"The table paraphrases [the docs](https://doc.rust-lang.org/std/slice/"
+"fn.from_raw_parts.html#safety). Its remaining bullets, \"not mutated for "
+"`'a`\" and \"total size at most `isize::MAX`\", lead into [From Raw Pointer "
+"to Reference](../08-from-raw-pointer-to-reference.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:35
+msgid ""
+"\"One allocation\" is provenance, from [Provenance](04-in-bounds/04-"
+"provenance.md): `data` must be allowed to access all `len` values, not just "
+"point at their address."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/06-from-raw-parts.md:38
+msgid ""
+"Thread: _\"valid\" is a list_. Every later `# Safety` section is a selection "
+"from this table, plus the reference rules in [From Raw Pointer to Reference]"
+"(../08-from-raw-pointer-to-reference.md)."
+msgstr ""

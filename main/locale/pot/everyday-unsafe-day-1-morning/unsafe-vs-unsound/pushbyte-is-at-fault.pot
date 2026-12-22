@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:1
+msgid "`push_byte` Is at Fault"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:3
+msgid "`push_byte(0xFF)` breaks the invariant from safe code."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:4
+msgid "`as_str` didn't change, and it's now unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:5
+msgid "Review the whole module."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:9
+msgid "// Safety invariant: every byte is an ASCII digit.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:15
+msgid "// SAFETY: ASCII digits are valid UTF-8, by the invariant on `bytes`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:20
+msgid "\"not an ASCII digit\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:29
+msgid ""
+"**Skip if behind.** It's the answer to the skippable [The Renovation](06-"
+"renovation.md), and Day 2's ring buffer goes deeper; if skipping, say: the "
+"whole module is the unit of review."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:32
+msgid ""
+"**Walk through first:** \"The same `Digits`, but `push_byte` now asserts "
+"`b.is_ascii_digit()` before pushing.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:35
+msgid ""
+"**Answer:** `push_byte`, because safe code can use it to break the safety "
+"invariant `as_str` relies on, then the whole module is the unit of review."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:38
+msgid ""
+"Answer to the question on [The Renovation](06-renovation.md): `push_byte`. "
+"It's safe, and it lets a caller break the invariant that `as_str`'s "
+"`SAFETY:` comment relies on."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:41
+msgid "Fix: check `b.is_ascii_digit()`, and panic or return an error."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:42
+msgid ""
+"`bytes` is private, so only code in this module can break the invariant. "
+"That's what makes the `SAFETY:` comment checkable, and why the module is the "
+"unit of review."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/07-new-method.md:45
+msgid "Unsoundness is about wrong labels, not about the line that crashes."
+msgstr ""

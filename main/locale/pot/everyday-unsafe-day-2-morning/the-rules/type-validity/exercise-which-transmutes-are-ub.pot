@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:1
+msgid "Exercise: Which Transmutes Are UB?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:3
+msgid "Label each numbered line: fine, or UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:4
+msgid "For each UB line, write the safe conversion."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:5
+msgid "Don't run it: some lines are UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:13
+msgid "// Values a parser might read from a file.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:16
+msgid "// 1\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:17
+msgid "// 2\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:18
+msgid "// 3\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:19
+msgid "// 4\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:20
+msgid "// 5\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:21
+msgid "// 6\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:22
+msgid "// 7\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:29
+msgid ""
+"**Goal:** validity belongs to the type, not the bits: the same zero byte is "
+"fine as `Option<NonZeroU8>` and UB as `NonZeroU8`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:32
+msgid ""
+"This exercise is the warm-up; [Parse the Header](02-parse-the-header.md) is "
+"the one that matters. Short on time: skip this one."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:35
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:36
+msgid ""
+"Hint: Bad bit patterns are UB the moment the value exists, not when it's "
+"used."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:38
+msgid "Hint: for each line, which bit patterns are valid for the target type?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:39
+msgid ""
+"Hint for 5 and 7: what do the [`Option` docs](https://doc.rust-lang.org/std/"
+"option/index.html#representation) say about the all-zero bit pattern for "
+"these types?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:42
+msgid ""
+"If they say a line is \"fine, as long as nobody reads it\": see the first "
+"hint."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:44
+msgid ""
+"Ask: the compiler warns about one line. Does that mean the others are fine?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/07-exercises/01-which-transmutes-are-ub.md:45
+msgid ""
+"If stuck on the safe conversions: most of the target types have a `std` "
+"constructor that checks."
+msgstr ""

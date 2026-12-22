@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/04-initialization/02-padding-bytes.md:1
+msgid "Padding Bytes Can Be Uninitialized"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/02-padding-bytes.md:3
+msgid "Type validity includes \"are my bits initialized\"."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/02-padding-bytes.md:4
+msgid "Padding bytes don't have to be initialized."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/02-padding-bytes.md:5
+msgid "Moving a value may or may not move the padding bytes!"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/02-padding-bytes.md:11
+msgid "// 1 padding byte here, so that `y` is aligned.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/02-padding-bytes.md:14
+msgid ""
+"// UNSOUND: the padding byte is uninitialized, but `&[u8]` lets safe "
+"callers\n"
+"// read every byte as an initialized `u8`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/02-padding-bytes.md:25
+msgid ""
+"**Point:** padding bytes can be uninitialized, so exposing a struct's raw "
+"bytes as `&[u8]` is unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/02-padding-bytes.md:28
+msgid ""
+"`Foo` has a valid `x` and a valid `y`, and still one byte that is "
+"uninitialized: the padding between them."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/02-padding-bytes.md:30
+msgid ""
+"`&[u8]` promises every byte is an initialized `u8` (see "
+"[`slice::from_raw_parts`](https://doc.rust-lang.org/std/slice/"
+"fn.from_raw_parts.html#safety)), so `as_bytes` hands safe callers the uninit "
+"reads from [Uninitialized Isn't \"Some Value\"](01-uninit-reads.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/02-padding-bytes.md:34
+msgid ""
+"C programmers do this with `memcpy` and `fwrite` all the time. In Rust, zero "
+"the padding (or have none) before exposing the bytes; crates like `zerocopy` "
+"check this at compile time."
+msgstr ""

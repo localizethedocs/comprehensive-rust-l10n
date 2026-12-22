@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:1
+msgid "A Trait That Lies"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:3
+msgid "Safe traits can be implemented wrong."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:4
+msgid "Unsafe code can't trust them for memory safety."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:5
+msgid ""
+"`ExactSizeIterator` is a safe trait whose `len()` should equal the items "
+"left."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:8
+msgid "/// UNSOUND: trusts a caller-provided `ExactSizeIterator::len`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:14
+msgid "// Writes past the capacity if `len()` lied.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:16
+msgid "// Exposes uninitialized `T`s if `len()` lied.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:19
+msgid "/// Safe code that lies.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:39
+msgid "// UB, with only safe code at the call site.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:46
+msgid ""
+"**Walk through first:** `collect_bad` asks the iterator for `len()`, "
+"reserves that much, writes each item through a raw pointer, then calls "
+"`set_len(n)`. `Liar` yields 1 to 10, but its `len()` says 1."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:50
+msgid ""
+"**Point:** unsafe code can't trust a safe trait like [`ExactSizeIterator`]"
+"(https://doc.rust-lang.org/std/iter/trait.ExactSizeIterator.html) for memory "
+"safety. A lying `len()` is a logic bug in the impl, but the UB, and the "
+"fault, is in `collect_bad`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:55
+msgid ""
+"This is [`Eq` Can Lie](../../day1-morning/08-soundness-assigns-"
+"responsibility/02-eq-can-lie.md), with an iterator. `ExactSizeIterator` is a "
+"safe trait, and [its docs](https://doc.rust-lang.org/std/iter/"
+"trait.ExactSizeIterator.html) say unsafe code must not rely on it, so a "
+"wrong `len()` is a logic bug in `Liar`, not UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:61
+msgid "The UB happens in `collect_bad`, so the fault is in `collect_bad`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:62
+msgid ""
+"`Liar` claims 1 item and yields 10. `collect_bad` only asked for room for 1, "
+"so it writes past the end of its buffer."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:64
+msgid ""
+"Fixes: use `Vec::push` (it checks capacity), or count the items actually "
+"written and stop at `n`. A trait that unsafe code may trust has to be an "
+"`unsafe trait`, like [`Size32`](../../day1-morning/08-soundness-assigns-"
+"responsibility/03-size32.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:68
+msgid ""
+"`Iterator` itself has no `len()`, only `size_hint`, which is also just a "
+"hint."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/03-trait-that-lies.md:69
+msgid ""
+"`std`'s trusted version is [`TrustedLen`](https://doc.rust-lang.org/std/iter/"
+"trait.TrustedLen.html): `unsafe trait TrustedLen: Iterator`, nightly-only. "
+"Its supertrait is `Iterator`, not `ExactSizeIterator`, and what it makes "
+"trustworthy is `size_hint`."
+msgstr ""

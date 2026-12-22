@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:1
+msgid "Welcome to Everyday Unsafe!"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:3
+msgid "NOTE: This course is under ongoing development."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:5
+msgid ""
+"This course is for engineers who know safe Rust and are new to `unsafe`. C "
+"or C++ experience helps, but you only need it for the FFI sections."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:8
+msgid "By lunch, you'll be able to:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:10
+msgid "Say what `unsafe` marks, and its two roles."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:11
+msgid "Explain undefined behavior, and why passing tests prove nothing."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:12
+msgid "Tell unsafe from unsound, and find the code at fault."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:13
+msgid "Keep a safe interface safe for every caller."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:14
+msgid "Explain why non-null doesn't mean \"valid\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:16
+msgid "Schedule"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:18
+msgid ""
+"Including 10 minute breaks, this session should take about 3 hours and 40 "
+"minutes. It contains:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:20
+msgid "Segment"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:20
+msgid "Duration"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:22
+msgid "Purpose of unsafe"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:22
+msgid "25 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:23
+msgid "A First Look at Raw Pointers"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:23
+#: src/everyday-unsafe/day1-morning/00-welcome.md:25
+msgid "10 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:24
+msgid "Undefined Behavior"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:24
+#: src/everyday-unsafe/day1-morning/00-welcome.md:28
+msgid "20 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:25
+msgid "Contracts Between Engineers"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:26
+msgid "Unsafe vs Unsound"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:26
+msgid "45 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:27
+msgid "Fixing an Unsound Logger"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:27
+#: src/everyday-unsafe/day1-morning/00-welcome.md:29
+msgid "15 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:28
+msgid "Operation vs Interface"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:29
+msgid "Soundness Assigns Responsibility"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:32
+msgid "Course Credit"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:34
+msgid ""
+"This Course has been developed by Alyssa Haroldsen at [explain.rs](https://"
+"explain.rs) in collaboration with Google."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:39
+msgid ""
+"**Goal:** what Day 1 morning is for: by lunch, students can say what "
+"`unsafe` marks, explain UB, tell unsafe from unsound, find the code at "
+"fault, and keep a safe interface sound for every caller, and explain why non-"
+"null isn't \"valid\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:44
+msgid "Ask: who has written `unsafe` Rust? Who has reviewed it?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:45
+msgid ""
+"The goal is a confident \"yes\" on simple `unsafe` reviews, and knowing when "
+"to escalate the rest."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:47
+msgid ""
+"One running example (`Vec`) and one exercise (the logger) carry this session."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/00-welcome.md:48
+msgid ""
+"No threads in this session. `Send` and `Sync` come in [`Send`, `Sync`, and "
+"Data Races](../day2-morning/09-send-sync-and-data-races.md)."
+msgstr ""

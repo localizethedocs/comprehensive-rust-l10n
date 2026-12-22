@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/05-stale-comment.md:1
+msgid "A Stale `SAFETY:` Comment"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/05-stale-comment.md:3
+msgid "A refactor moved the check."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/05-stale-comment.md:4
+msgid "The comment still says \"checked above\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/05-stale-comment.md:5
+msgid "Reviewers trust it anyway."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/05-stale-comment.md:9
+msgid ""
+"// An `assert!(i < v.len())` used to be here, until a refactor moved it\n"
+"    // into the caller.\n"
+"    // SAFETY: index checked above.   <- Now false, and reviewers still "
+"trust it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/05-stale-comment.md:18
+msgid ""
+"**Point:** a check is only evidence if it's still there and nothing since "
+"could undo it. After the refactor, \"checked above\" is false and the safe "
+"`pick` is unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/05-stale-comment.md:22
+msgid ""
+"Same `pick` as [Evidence, Not Reassurance](04-evidence-not-reassurance.md) "
+"(`assert!(i < v.len())`, then `get_unchecked(i)`), after a refactor. `pick` "
+"is safe, so now any caller can pass any `i`: it's unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/05-stale-comment.md:25
+msgid ""
+"A check is only evidence if nothing since then could undo it, and if it's "
+"still there."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/05-stale-comment.md:27
+msgid ""
+"Fixes: move the `assert!` back next to the block, or make `pick` an `unsafe "
+"fn` whose `# Safety` says `i < v.len()`, or use `v[i]`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/05-stale-comment.md:29
+msgid ""
+"The comment in [Evidence, Not Reassurance](04-evidence-not-reassurance.md) "
+"named the `assert!` and the property: \"`get_unchecked` requires `i < "
+"v.len()`. The `assert!` above checks it, and neither `i` nor `v` changes in "
+"between.\" A reviewer of the refactor would have seen it go stale."
+msgstr ""

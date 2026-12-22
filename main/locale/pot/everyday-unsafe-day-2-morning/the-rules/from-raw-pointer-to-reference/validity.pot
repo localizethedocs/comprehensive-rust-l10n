@@ -1,0 +1,64 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/03-validity.md:1
+msgid "Reference Validity"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/03-validity.md:3
+msgid "C's `offsetof` trick: `&((struct packet *)0)->len`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/03-validity.md:4
+msgid "It never reads memory."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/03-validity.md:5
+msgid "Is the Rust port sound?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/03-validity.md:13
+msgid ""
+"// C: `offsetof(struct packet, len)`, or `&((struct packet *)0)->len`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/03-validity.md:23
+msgid ""
+"**Question:** students decide whether the `offsetof` port is sound (no: the "
+"`&` makes a reference through null). The answer is on [Valid at Creation](04-"
+"valid-at-creation.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/03-validity.md:27
+msgid ""
+"Ask: \"Is this port sound?\" [Valid at Creation](04-valid-at-creation.md) "
+"has the answer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/03-validity.md:29
+msgid ""
+"Expected: no. The `&` creates a reference through a null pointer, which is "
+"UB even though nothing reads through it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/03-validity.md:31
+msgid ""
+"Usual wrong answer: \"fine, it never touches memory.\" The C trick never "
+"reads memory, so C developers expect it to be harmless."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/03-validity.md:33
+msgid ""
+"With `ptr::null()` written inline, the compiler rejects it outright "
+"(`deref_nullptr`). Through a variable, it compiles."
+msgstr ""

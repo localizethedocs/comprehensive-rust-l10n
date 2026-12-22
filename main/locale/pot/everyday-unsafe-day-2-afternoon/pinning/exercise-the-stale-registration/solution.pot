@@ -1,0 +1,205 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:3
+msgid "`return w` moved the `Widget` after it registered its address."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:4
+msgid "Pin it on the heap first, then register: the address can't change."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:5
+msgid "Keep `Drop`: it deregisters before the box is freed."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:11
+msgid ""
+"/// An observer list that keeps raw addresses, like a C++ one keeps `this`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:15
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:85
+msgid ""
+"// Safety invariant: each pointer points to the `hits` of a live, pinned\n"
+"    // `Widget`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:23
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:93
+msgid "// SAFETY: By the invariant on `hits`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:33
+msgid "// Not `Unpin`: `Pin` never hands out `&mut Widget`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:39
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:114
+msgid ""
+"// Maintains the invariant on `hits`: `w` is pinned, so it stays at\n"
+"        // this address until `drop` removes it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:61
+msgid "// Moves the `Box`, not the `Widget`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:65
+msgid "// A leak: the address stays valid.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:71
+msgid "Stretch Goal: On the Stack"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:73
+msgid ""
+"`new` can't return a value pinned in its own frame, so the caller provides "
+"the place: a pinned `Option` slot, made with `pin!`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:75
+msgid ""
+"`new_in` fills the slot, then registers it. The `Option` drops the `Widget`, "
+"so `Drop` still deregisters."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:107
+msgid "/// Makes a `Widget` in a pinned `slot`, and registers it there.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:135
+msgid "// A pinned stack slot.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:139
+msgid "// The `Widget` drops here, and deregisters.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:146
+msgid ""
+"**Answer:** `return w` moved the `Widget` after it registered. Return "
+"`Pin<Box<Widget>>` with `PhantomPinned`, pin before registering, and keep "
+"`Drop`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:150
+msgid ""
+"every way to get a `Widget` now goes through `new`, which pins it before "
+"registering it. That's what makes the invariant on `hits` hold."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:152
+msgid "`main` moves `a` freely. Moving a `Pin<Box<_>>` moves the pointer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:153
+msgid ""
+"the UB line is `reg.notify_all();`: it writes through the address of `new`'s "
+"dead local. `vec.push(Widget::new(&reg))` is another move."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:155
+msgid ""
+"Usual wrong answer: \"`Drop` removes it.\" `Drop` runs once, at the new "
+"address, and removes the new address. The stale one stays forever. A moved-"
+"from value has no destructor."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:158
+msgid ""
+"Not a fix: `Box<Widget>`. It hands out `&mut Widget`, so `*b` or "
+"`mem::replace` moves it again. Not a fix either: registering before "
+"`Box::pin`, which moves the value into the box."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:161
+msgid ""
+"`PhantomPinned` is required: without it, `Widget` is `Unpin`, and "
+"`Pin<Box<Widget>>` hands out `&mut Widget` too."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:163
+msgid ""
+"[`Pin::into_inner`](https://doc.rust-lang.org/std/pin/"
+"struct.Pin.html#method.into_inner), [`Pin::get_mut`](https://doc.rust-"
+"lang.org/std/pin/struct.Pin.html#method.get_mut), and `DerefMut` need `T: "
+"Unpin`; it's the missing `Unpin`, not `Pin` itself, that stops the move."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:167
+msgid ""
+"Counterexample: delete `_pin` (the field and its initializer in `new`), then "
+"paste this at the top of `main`:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:172
+msgid "// Moves out; frees the box.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:173
+msgid "// UB: the old address is still registered.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:176
+msgid ""
+"Miri reports a use-after-free in `notify_all`. With `_pin`, the `into_inner` "
+"line doesn't compile: \"`PhantomPinned` cannot be unpinned\"."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:178
+msgid ""
+"Paste it at the top: Stacked Borrows (Miri's default) flags the original "
+"`main`'s first `notify_all` once `_pin` is gone, since it treats a `Box` of "
+"an `Unpin` type as unique."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:181
+msgid ""
+"`Drop` is still needed: `Pin` keeps the memory in place until `drop` runs, "
+"and `drop` must deregister before the box is freed. `mem::forget` leaks the "
+"box, so the address stays valid: a leak, not UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:184
+msgid ""
+"`Widget` can't move to another thread: `&Registry` isn't `Send`, because "
+"`RefCell` isn't `Sync`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:186
+msgid ""
+"Stretch goal: `pin!` owns the slot, so nobody can name it and move it. When "
+"the slot goes out of scope, the `Option` drops the `Widget`, and `Drop` "
+"deregisters it. That's the [pin drop guarantee](https://doc.rust-lang.org/"
+"std/pin/index.html#drop-guarantee) doing the work."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:191
+msgid ""
+"Not a fix: a `MaybeUninit<Widget>` slot. It never drops its contents, so "
+"nothing deregisters the `Widget`, and the registry keeps a dangling pointer: "
+"UB from safe code. That's why `pin-init` and `moveit` use slot types that do "
+"drop."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration/01-solution.md:195
+msgid ""
+"Calling `new_in` twice on one slot is fine: `set` drops the old `Widget`, "
+"which deregisters it first."
+msgstr ""

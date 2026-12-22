@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:3
+msgid ""
+"`loop_emit` re-enters `on_event`, so two `&mut State` were live at once."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:4
+msgid "Fix: end the borrow before calling out, and make a fresh one after."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:9
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:28
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:30
+msgid ""
+"// SAFETY: `p` is the pointer registered in `main`: non-null, aligned, and\n"
+"    // pointing to a live, initialized `State`. Nothing else accesses it "
+"while\n"
+"    // `state` is live, because `state` ends before we call back into the "
+"loop.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:34
+msgid "\"event {event}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:38
+msgid ""
+"// Last use of `state`.\n"
+"    // SAFETY: `lp` is the loop that called us.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:41
+msgid ""
+"// SAFETY: As above. The nested call's `&mut State` ended when it returned.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:43
+msgid "\"resized {} times\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:49
+msgid "// SAFETY: `lp` is a live `Loop`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:51
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:57
+msgid ""
+"**Answer:** `loop_emit` re-enters `on_event` and makes a second live `&mut "
+"State`; end the borrow before calling out, and make a fresh one after."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:60
+msgid ""
+"the `SAFETY:` comment should list non-null, aligned, a live initialized "
+"`State` (validity), and \"nothing else accesses it while `state` is live\" "
+"(aliasing)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:63
+msgid ""
+"The break: `loop_emit` calls `on_event` again, which makes a second `&mut "
+"State` while the first is live. One thread, still UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:65
+msgid ""
+"Usual wrong answer: \"the inner call only touches `log`, not `resizes`.\" "
+"Each `&mut State` covers the whole `State`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:67
+msgid ""
+"Usual wrong answer: \"fine, it's single-threaded.\" Aliasing is about what "
+"the optimizer assumes, not about threads."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:69
+msgid ""
+"What isn't a fix: `user_data.cast::<State>().as_mut()`. It checks null, and "
+"nothing else."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:71
+msgid ""
+"Another fix: make the callback take `&State`, with `Cell` or `RefCell` "
+"fields. A `RefCell` turns the bug into a panic."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:73
+msgid ""
+"the `SAFETY:` comment now names the line it depends on: \"`state` ends "
+"before we call back\". A reviewer can check that, and re-check it when "
+"someone adds a line after `loop_emit`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/02-the-event-loop-calls-back/01-solution.md:76
+msgid ""
+"the `p` raw pointer is reused for both borrows. Each `&mut` is made fresh "
+"from it, and neither outlives a call back into the loop."
+msgstr ""

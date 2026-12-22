@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:1
+msgid "A Closure That Panics"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:3
+msgid "The caller's closure can panic."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:4
+msgid "Unwinding leaves your state half-done."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:7
+msgid "/// Replaces each element `x` with `f(x)`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:11
+msgid ""
+"// SAFETY: `p` comes from a `&mut T`, so it's valid for reads and writes.\n"
+"        // `p.read()` copies: until `p.write`, two owners.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:18
+msgid "\"a\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:19
+msgid ""
+"// `f` owns the `String` and drops it while unwinding. Then `v` drops the\n"
+"    // same `String` again: a double free, from safe code.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:21
+msgid "\"oops\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:28
+msgid ""
+"**Walk through first:** `map_in_place` loops over `v`, reads each element "
+"out through a raw pointer, passes it to `f`, and writes the result back. "
+"`main` passes a closure that panics."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:32
+msgid ""
+"**Point:** the caller's closure can panic mid-function. Unwinding then drops "
+"a bitwise-copied `String` twice, so a true `SAFETY:` comment still leaves "
+"the function unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:36
+msgid ""
+"`p.read()` makes a bitwise copy. Until `p.write` runs, two places think they "
+"own the same `String`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:38
+msgid ""
+"If `f` returns, `p.write` overwrites the old copy without dropping it, and "
+"all is well. If `f` panics, `p.write` never runs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:40
+msgid ""
+"The `SAFETY:` comment is true, and the function is still unsound. The proof "
+"forgot that `f` might not return."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/02-closure-that-panics.md:42
+msgid ""
+"Fixes need Day 2's [Panics, Leaks, and Drop Guarantees](../../day2-morning/"
+"05-panics-leaks-and-drop-guarantees.md): for example, abort on panic, "
+"require `T: Default` and use `mem::take`, or require `T: Copy` (a `Copy` "
+"type has no `Drop`, so two copies are harmless)."
+msgstr ""

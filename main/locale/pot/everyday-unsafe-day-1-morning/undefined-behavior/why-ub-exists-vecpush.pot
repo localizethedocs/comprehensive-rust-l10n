@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:1
+msgid "Why UB Exists: `Vec::push`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:3
+msgid "`push` writes through `ptr`, unchecked."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:4
+msgid "Java checks for null on every store."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:5
+msgid "Rust doesn't: it's UB, not an exception."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:10
+msgid "// Afterward, `len < cap`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:12
+msgid "// SAFETY: `len < cap`, so slot `len` is inside the allocation.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:21
+msgid ""
+"**Walk through first:** \"`push` grows the buffer when `len == cap`. Then, "
+"in an `unsafe` block, it writes `value` at slot `len` through `ptr`, and "
+"bumps `len`.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:25
+msgid ""
+"**Point:** UB is what lets Rust skip checks: `push` writes through its "
+"pointer with no null check, where Java has to check every store."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:28
+msgid ""
+"Introduce `Vec` as the running example. We'll open it up in [Operation vs "
+"Interface](../07-operation-vs-interface.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:30
+msgid ""
+"Java defines what happens on a null or out-of-bounds store: an exception. So "
+"the runtime has to check, every time."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:32
+msgid ""
+"Rust says those cases are UB, so it doesn't have to check. `push` keeps `len "
+"< cap` itself, and pays for nothing else."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:34
+msgid ""
+"If asked: [`ptr.add`](https://doc.rust-lang.org/std/"
+"primitive.pointer.html#method.add) is itself `unsafe`, not just the `write`. "
+"The result must stay in bounds of the same allocation, and the offset can't "
+"wrap around. [`wrapping_add`](https://doc.rust-lang.org/std/"
+"primitive.pointer.html#method.wrapping_add) is the safe version: computing "
+"the pointer is always safe, but using it outside its allocation is still UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/06-vec-push.md:41
+msgid "The rules behind UB are what pay for zero-cost code like this."
+msgstr ""

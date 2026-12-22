@@ -1,0 +1,111 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:1
+msgid "The Logger, With Threads"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:3
+msgid "A logger owned by C++, now a global shared across threads."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:4
+msgid "Now the `Mutex` guards the `Logger` itself."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:5
+msgid "`# Safety` gains a concurrency bullet."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:15
+msgid "// Was `dyn fmt::Write`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:19
+msgid ""
+"// SAFETY: Only the thread holding `LOGGER`'s lock uses the pointer, and a\n"
+"// `Logger` (sinks included) is `Send`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:25
+msgid ""
+"/// # Safety\n"
+"/// - `logger` must point to an initialized `Logger`, valid for reads and "
+"writes\n"
+"///   for the remaining lifetime of the program.\n"
+"/// - From the start of this call, `*logger` must not be accessed by any "
+"thread\n"
+"///   except through this module.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:33
+msgid ""
+"// SAFETY:\n"
+"    // - Caller promises that `*logger` is a live, initialized `Logger`.\n"
+"    // - Caller promises that only this module accesses it, and this module "
+"only\n"
+"    //   does so while holding the lock, which we hold. So this `&mut` to "
+"`sinks` is\n"
+"    //   unique.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:43
+msgid ""
+"// Held until `log` returns.\n"
+"    // SAFETY: Non-null means `init_logger` stored a valid pointer that "
+"only\n"
+"    // this module uses, and holding the lock means only this thread does.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:47
+msgid "\"`init_logger` must be called before `log`\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:53
+msgid "\"{value}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:64
+msgid ""
+"**Point:** the logger as a global shared across threads: hold the lock for "
+"all of `log`, require `Send` sinks, and add a concurrency bullet to `# "
+"Safety`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:67
+msgid ""
+"Day 1's single-threaded [`unsafe fn Handler::new(*mut Logger)`](../../day1-"
+"morning/06-fixing-an-unsound-logger/03-fix-2-make-handler-new-unsafe.md) "
+"became a global `init_logger`. Three changes: a lock held for all of `log`, "
+"`Send` sinks, and the second `# Safety` bullet."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:71
+msgid ""
+"The obvious `static LOGGER: Mutex<*mut Logger>` doesn't compile: a `static` "
+"must be `Sync`, and a [`Mutex<T>` is only `Sync` if `T: Send`](https://"
+"doc.rust-lang.org/std/sync/struct.Mutex.html#impl-Sync-for-Mutex%3CT%3E). "
+"`*mut Logger` isn't. Hence `LoggerPtr` and its `unsafe impl Send`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:75
+msgid ""
+"Dropping the lock at the end of the `let`, before using the logger, would "
+"let two threads hold two `&mut Logger` at once."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/07-logger-threads.md:77
+msgid ""
+"The best fix is still the safe one: `static LOGGER: Mutex<Option<Logger>>`, "
+"with no `unsafe` at all."
+msgstr ""

@@ -1,0 +1,136 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:1
+msgid "Exercise: Write the Fourth Test"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:3
+msgid "All three tests pass. Replace the `todo!` in `causes_ub`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:4
+msgid "Who's at fault: your test, or `payload`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:5
+msgid "Fix the bug - there are two main ways"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:6
+msgid ""
+"A debug build may abort with \"unsafe precondition(s) violated\". Use `cargo "
+"miri test` to see the UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:10
+msgid ""
+"/// Returns the payload of a message: one length byte, then the payload.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:13
+msgid "// SAFETY: The length byte says how long the payload is.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:19
+msgid "b\"\\x05hello\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:19
+msgid "b\"hello\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:24
+msgid "b\"\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:35
+msgid "\"call `payload` so that it causes UB\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:41
+msgid ""
+"**Skip if behind.** `read_and_double` already made this point, and the "
+"logger covers both fixes next; if skipping, say: a safe `fn` that trusts a "
+"length from its input is unsound, however green the tests. The bridge "
+"question is at the bottom of its Solution."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:45
+msgid ""
+"**Walk through first:** \"`payload` reads a length byte from `msg[0]`, and "
+"returns that many bytes after it with `get_unchecked`. Below it, three "
+"passing tests: `hello`, an empty payload, and an empty message that should "
+"panic. The fourth test, `causes_ub`, is a `todo!`.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:49
+msgid ""
+"**Answer is on the next slide** ([Solution](02-write-the-fourth-test/01-"
+"solution.md)): `payload(b\"\\x05hi\")` reads 3 bytes past the end; `payload` "
+"is at fault; fix it by returning `Option`, or as an `unsafe fn` with `# "
+"Safety`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:54
+msgid ""
+"**Goal:** green tests don't prove soundness: a safe `fn` that trusts a "
+"length from its input is unsound, and it has two fixes: stay safe, or make "
+"it an `unsafe fn`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:58
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:59
+msgid ""
+"Hint: the length comes from the message. Who checks it? Think Heartbleed."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:60
+msgid "Bigger hint: `payload(b\"\\x05hi\")`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:61
+msgid ""
+"Ask: does your new test fail? In a debug build, `std`'s optional checks may "
+"abort with \"unsafe precondition(s) violated\". In a release build, it can "
+"return `hi` plus 3 bytes of whatever comes next, and pass. Green tests don't "
+"prove there's no UB. `cargo miri test` reports it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:65
+msgid ""
+"If they say \"the test sent a bad message\": what does a safe `fn` promise "
+"about its inputs?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:67
+msgid ""
+"Hint for the fixes: either `payload` checks the length byte, or its caller "
+"does. How would the signature say which?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:69
+msgid ""
+"If they add `assert!(!msg.is_empty())`: what does `msg[0]` already do on an "
+"empty message? What does [`get_unchecked`](https://doc.rust-lang.org/std/"
+"primitive.slice.html#method.get_unchecked) actually require?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test.md:73
+msgid ""
+"If this runs before [Fixing an Unsound Logger](../../06-fixing-an-unsound-"
+"logger.md), keep the two fixes short: the logger covers them."
+msgstr ""

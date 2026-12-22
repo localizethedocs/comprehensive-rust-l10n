@@ -1,0 +1,126 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:1
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:11
+msgid "The Rules"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:3
+msgid ""
+"[Yesterday](../day1-afternoon/02-reading-a-safety-section/06-a-long-"
+"list.md): \"the pointer must be valid\"."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:5
+msgid "Today: what does \"valid\" actually mean?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:7
+msgid "This segment should take about 4 hours and 30 minutes. It contains:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:9
+msgid "Slide"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:9
+msgid "Duration"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:11
+msgid "1 minute"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:12
+msgid "Type Validity"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:12
+msgid "30 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:13
+msgid "Initialization"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:13
+msgid "55 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:14
+msgid "Panics, Leaks, and Drop Guarantees"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:14
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:18
+msgid "25 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:15
+msgid "Library vs Language Invariants"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:15
+msgid "45 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:16
+msgid "The Raw Pointer Checklist"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:16
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:17
+msgid "40 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:17
+msgid "From Raw Pointer to Reference"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:18
+msgid "Send, Sync, and Data Races"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:19
+msgid "Picking the Lifetime of a Raw Borrow"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:19
+msgid "35 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:25
+msgid ""
+"**Goal:** the rules behind \"valid\", in dependency order, each one ending "
+"in a \"who's at fault?\" exercise."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:28
+msgid ""
+"The rules come in dependency order, and each opens with the Day 1 bullet it "
+"explains."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:30
+msgid ""
+"Ask: \"What did we say 'valid' means?\" Collect answers on the board. By "
+"[The Raw Pointer Checklist](07-the-raw-pointer-checklist.md), every item on "
+"the list has its own section."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/02-the-rules.md:33
+msgid ""
+"Each rule ends with a \"who's at fault?\" exercise. That's what keeps this "
+"from being a list."
+msgstr ""

@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/06-add-the-bound.md:1
+msgid "Add the Bound"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/06-add-the-bound.md:3
+msgid "`LeakyBox<Rc<u8>>` could cross threads."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/06-add-the-bound.md:4
+msgid "Two threads, one `Rc` count: a data race."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/06-add-the-bound.md:5
+msgid "Fix: `T: Send`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/06-add-the-bound.md:16
+msgid ""
+"// SAFETY:\n"
+"        // - `*self.0` is never mutated.\n"
+"        // - `self.0` is valid for aligned reads of initialized `T` for the "
+"entire\n"
+"        //   `&self` borrow, because it came from `Box::into_raw`, is never "
+"freed,\n"
+"        //   and is only accessed as `&T`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/06-add-the-bound.md:24
+msgid ""
+"// SAFETY: `LeakyBox` owns its `T`, like `Box<T>`, so sending a "
+"`LeakyBox<T>`\n"
+"// sends a `T`, which `T: Send` allows.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/06-add-the-bound.md:32
+msgid ""
+"**Answer:** `LeakyBox<Rc<u8>>` allows a data race on the count, then: add "
+"`T: Send`, and check every `unsafe impl` against every `T`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/06-add-the-bound.md:35
+msgid ""
+"Answer to the question on [An `unsafe impl` for Every `T`](05-every-t.md): "
+"the `unsafe impl` is at fault. A safe caller can keep one `Rc` clone and "
+"send a `LeakyBox` holding another to a second thread. Both threads then "
+"update the same reference count without synchronization: a data race."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/06-add-the-bound.md:39
+msgid "`Rc`, `Cell`, and raw pointers are all `T`s the old impl allowed."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/06-add-the-bound.md:40
+msgid ""
+"Auto traits are part of a type's safe API. A reviewer checks every `unsafe "
+"impl` against every possible `T`."
+msgstr ""

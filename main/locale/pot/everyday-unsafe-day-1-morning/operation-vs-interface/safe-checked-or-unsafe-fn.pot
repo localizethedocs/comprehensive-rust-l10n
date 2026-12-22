@@ -1,0 +1,200 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:1
+msgid "Safe, Checked, or `unsafe fn`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:3
+msgid ""
+"[Soundly reading a slice](05-soundly-reading-a-slice.md): only "
+"`first_unchecked_safe` is unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:5
+msgid ""
+"When there's no good way to handle out-of-bounds, just use `slice[index]`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:6
+msgid ""
+"Better than all four: return an `Option` or `Result`. [`x.get(0)`](https://"
+"doc.rust-lang.org/std/primitive.slice.html#method.get) returns `None` for an "
+"empty slice, so the caller must handle it. Whether to panic or UB if non-"
+"empty is up to the caller."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:10
+msgid "`unsafe fn` only when callers must prove something."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:11
+msgid ""
+"Don't cry wolf: use `unsafe` only when needed and only for memory safety."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:13
+msgid "How was `x[0]` read?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:13
+msgid "How"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:13
+msgid "Sound?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:15
+msgid "`pub fn first_index`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:15
+msgid "`x[0]`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:15
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:16
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:18
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:24
+msgid "Yes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:16
+msgid "`pub fn first_or_assert`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:16
+msgid "`assert!(!x.is_empty())`, then `get_unchecked`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:17
+msgid "`pub fn first_unchecked_safe`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:17
+msgid "`get_unchecked`; doc comment says \"non-empty\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:17
+msgid "**No**"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:18
+msgid "`pub unsafe fn first_unchecked`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:18
+msgid "`get_unchecked`; `# Safety` says \"non-empty\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:20
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:20
+msgid "Where the `unsafe` goes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:20
+msgid "Examples"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:20
+msgid "Caller writes `unsafe`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:22
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:22
+msgid "Safe code only"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:22
+msgid ""
+"`first_index`, the logger's `Handler<'a>` holding a `&'a mut Logger` ([Fix 1]"
+"(../06-fixing-an-unsound-logger/02-fix-1-stay-safe.md))"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:22
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:23
+msgid "No"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:23
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:23
+msgid "`unsafe` inside, fully checked"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:23
+msgid "`Vec::push`, `first_or_assert`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:24
+msgid "3"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:24
+msgid "`unsafe fn` with `# Safety`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:24
+msgid "`Vec::set_len`, `first_unchecked`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:29
+msgid ""
+"**Answer:** only `first_unchecked_safe` is unsound, because a doc comment on "
+"a safe `fn` binds nobody, then prefer safe interfaces, and use `unsafe fn` "
+"only when callers must prove something."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:33
+msgid ""
+"Answer to the question on [Soundly reading a slice](05-soundly-reading-a-"
+"slice.md): `first_index`, `first_or_assert`, and `first_unchecked` are "
+"sound. `first_unchecked_safe` is unsound: a doc comment on a safe `fn` binds "
+"nobody. Only `first_unchecked` is `unsafe` to call."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:38
+msgid ""
+"Rows 1 and 2 are both safe interfaces. Callers can't tell them apart, and "
+"shouldn't need to."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:40
+msgid ""
+"An `unsafe fn` is right when the caller knows something the callee can't "
+"check, or can't afford to check."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:42
+msgid ""
+"Crying wolf: an `unsafe fn` with no real requirement. Callers write `unsafe` "
+"and a `SAFETY:` comment for nothing, and reviewers learn to skim them."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/06-safe-checked-or-unsafe-fn.md:44
+msgid ""
+"Ask: which row is the logger's [Fix 2](../06-fixing-an-unsound-logger/03-"
+"fix-2-make-handler-new-unsafe.md), `unsafe fn new(logger: *mut Logger)` with "
+"a two-bullet `# Safety`? (Row 3.) And [`read_and_double`](../05-unsafe-vs-"
+"unsound/02-lamp.md), a safe `pub fn read_and_double(x: *mut u32)` that "
+"dereferences `x`? (None: it's unsound.)"
+msgstr ""

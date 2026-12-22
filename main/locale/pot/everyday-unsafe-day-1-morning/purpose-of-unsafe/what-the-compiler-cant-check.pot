@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:1
+msgid "What the Compiler Can't Check"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:3
+msgid "Some correct code can't be proven safe."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:4
+msgid "`unsafe` is for that code."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:6
+msgid "Code"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:6
+msgid "What the compiler can't see"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:8
+msgid "Calling C's `strlen(s)`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:8
+msgid "Whether `s` ends with a NUL byte"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:9
+msgid "A buffer for `read()`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:9
+msgid "Which bytes have been written yet"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:10
+msgid "The inside of `Vec`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:10
+msgid "That `len` counts initialized values"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:15
+msgid ""
+"**Point:** some correct code (calling C, partly written buffers, the inside "
+"of `Vec`) can't be proven safe by the compiler, and `unsafe` is what lets it "
+"be written in Rust at all."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:19
+msgid ""
+"The compiler can't see inside C code, can't track which bytes of a buffer "
+"are initialized, and can't know what `Vec`'s fields mean."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:21
+msgid ""
+"Ask: what else belongs in this table? (Hardware registers, system calls, "
+"memory-mapped files.)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/01-cant-check.md:23
+msgid ""
+"Without `unsafe`, none of these could be written in Rust at all, including "
+"`Vec` itself."
+msgstr ""

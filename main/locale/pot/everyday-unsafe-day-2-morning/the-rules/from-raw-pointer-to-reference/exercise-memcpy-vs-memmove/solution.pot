@@ -1,0 +1,75 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:3
+msgid ""
+"`dst: &mut [u8]` and `src: &[u8]` overlap, which breaks `&mut`'s \"nothing "
+"else accesses it\"."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:5
+msgid "`copy_within` is `memmove` for slices."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:8
+msgid ""
+"/// Drops the first `n` bytes of `buf`, moving the rest to the front.\n"
+"/// Returns the new length.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:17
+msgid "b\"GET /index.html\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:19
+msgid "b\"/index.html\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:25
+msgid ""
+"**Answer:** `dst` and `src` overlap, which `&mut` forbids; use `copy_within`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:27
+msgid ""
+"`dst` is a `&mut [u8]`, so nothing else may access those bytes while it's "
+"live. `src` reads some of them. That's C's `restrict`, built in."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:29
+msgid ""
+"Usual wrong answer: \"`copy_from_slice` copies front to back, so it works.\" "
+"It's `memcpy` underneath, and the overlapping references are UB anyway."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:31
+msgid ""
+"What isn't a fix: a byte-by-byte loop in `copy`. The two slices still "
+"overlap."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:33
+msgid ""
+"No overlap only when `n >= len - n`. `n == 0` makes them the same bytes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/07-exercises/01-memcpy-vs-memmove/01-solution.md:34
+msgid ""
+"with raw pointers, `ptr::copy(p.add(n), p, len - n)` is the literal "
+"`memmove` port. `ptr::copy_nonoverlapping` is `memcpy`, and would be UB here "
+"too."
+msgstr ""

@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:1
+msgid "Safe/Sound Operation vs Interface"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:3
+msgid "Three fields: `ptr`, `cap`, `len`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:4
+msgid "Each has a safety invariant."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:5
+msgid "`Vec`'s `unsafe` code trusts them."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:9
+msgid ""
+"/// Roughly how `std::vec::Vec` is laid out (the real one adds an allocator\n"
+"/// parameter and a `RawVec` layer).\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:13
+msgid ""
+"// Safety invariant: aligned for `T`. If `cap > 0` and `T` isn't zero-"
+"sized,\n"
+"    // `ptr` points to an allocation for `cap` values of `T` from the "
+"global\n"
+"    // allocator.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:17
+msgid "// Safety invariant: the number of `T`s the allocation has room for.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:19
+msgid ""
+"// Safety invariant: `len <= cap`, and the first `len` values are\n"
+"    // initialized.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:28
+msgid ""
+"**Opens with:** What if the promise is about a type's fields? `Vec` is the "
+"example: its `unsafe` code trusts its own fields."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:30
+msgid ""
+"**Walk through first:** \"A simplified `Vec<T>`: three private fields, "
+"`ptr`, `cap`, and `len`, each with a comment giving its safety invariant.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:33
+msgid ""
+"**Goal:** students see that unsafe and unsound describe interfaces, not "
+"operations: the same field write is sound behind one interface and unsound "
+"behind another. **Arc:** what's inside a `Vec` → `push`: safe, with `unsafe` "
+"inside → `set_len` → `truncate` → delete half of `truncate` → four ways to "
+"read `x[0]` → three shapes of sound code → exercise."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:39
+msgid ""
+"The running example, opened up. The real [`Vec`](https://doc.rust-lang.org/"
+"std/vec/struct.Vec.html#guarantees) adds `RawVec` and an allocator "
+"parameter, but the invariants are the same."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:42
+msgid ""
+"The fields are private, so only `Vec`'s own module can break these "
+"invariants. Every `unsafe` block in `Vec` relies on them."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:44
+msgid ""
+"When `cap` is 0, `ptr` is `NonNull::dangling()`: non-null and aligned, but "
+"pointing at nothing. [Null Checks Don't Make It Sound](06-fixing-an-unsound-"
+"logger/01-null-checks-dont-make-it-sound.md) showed that's not \"valid\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface.md:48
+msgid ""
+"Ask: which field would you least want a caller to write? (Hold the answer "
+"for [`set_len`](07-operation-vs-interface/02-set-len.md).)"
+msgstr ""

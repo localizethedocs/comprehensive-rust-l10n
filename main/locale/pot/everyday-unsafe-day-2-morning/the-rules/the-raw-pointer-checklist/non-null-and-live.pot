@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:1
+msgid "Non-Null and Live"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:3
+msgid "Null is never valid."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:4
+msgid "Non-null isn't enough: the memory must be live."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:5
+msgid "Freed or out of scope means dangling."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:11
+msgid "\"hi\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:12
+msgid "// Safe: creating a raw pointer.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:13
+msgid "// `s` is dropped here, and `p` now dangles.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:14
+msgid ""
+"// Passes, and proves nothing.\n"
+"    // println!(\"{}\", unsafe { (&*p).len() }); // UB: use after free.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:21
+msgid ""
+"**Point:** a non-null pointer can still dangle, and no runtime check tells "
+"live from dangling."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:24
+msgid ""
+"[What Can This Print?](../../day1-morning/03-undefined-behavior/04-not-a-"
+"crash.md) already showed use-after-free. This is the same rule, with a name."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:26
+msgid ""
+"The UB: `&*p` makes a `&String` to `s`'s slot, which is dead after the "
+"block. Miri: \"constructing invalid value of type &std::string::String: "
+"encountered a dangling reference (use-after-free)\". Plain Run may just "
+"print `2`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:29
+msgid ""
+"Why `(&*p)` and not `(*p).len()`: the method call would make that reference "
+"implicitly, and rustc's deny-by-default [`dangerous_implicit_autorefs`]"
+"(https://doc.rust-lang.org/rustc/lints/listing/deny-by-"
+"default.html#dangerous-implicit-autorefs) lint rejects it before Miri runs."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:33
+msgid ""
+"\"Live\" has an end: when the value goes out of scope, is dropped, or its "
+"allocation is freed. Thread: _until when?_"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:35
+msgid "C++ parallel: returning the address of a local."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/01-non-null-and-live.md:36
+msgid ""
+"No runtime check can tell live from dangling. That's why \"valid\" goes in a "
+"`# Safety` section instead of an `assert!`."
+msgstr ""

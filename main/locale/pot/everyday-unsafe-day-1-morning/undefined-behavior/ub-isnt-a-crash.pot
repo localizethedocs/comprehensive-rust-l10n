@@ -1,0 +1,99 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:1
+msgid "UB Isn't a Crash"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:3
+msgid "Wrong values, leaked data, or \"works\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:4
+msgid "Fine at `opt-level=0`, broken at `opt-level=3`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:5
+msgid "Passing tests prove nothing."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:15
+msgid "// The memory is freed.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:20
+msgid "\"{is_admin}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:24
+msgid "It printed..."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:24
+msgid "Because"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:26
+msgid "`false`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:26
+msgid "The freed memory wasn't reused. Still UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:27
+msgid "`true`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:27
+msgid "The attacker's bytes reused the memory."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:28
+msgid "Nothing"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:28
+msgid "It crashed: one of the luckier outcomes."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:33
+msgid ""
+"**Walk through first:** \"The same program as the last slide. The table "
+"below it lists what it can print.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:36
+msgid ""
+"**Answer:** no, `false` isn't fine: a use after free is UB, and it may print "
+"`false`, print `true`, or crash, then passing tests prove nothing, since "
+"tests mostly run unoptimized."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:40
+msgid ""
+"Answer to the question on [What Can This Print?](04-not-a-crash.md): no, "
+"`false` isn't fine. Reading `session` after `drop` is a use after free: UB. "
+"The program may print `false`, print `true`, or do something else entirely."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:43
+msgid ""
+"`true` here is the exploit: the attacker's byte now decides who's an admin."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/05-not-a-crash.md:44
+msgid ""
+"`cargo test` builds without optimizations by default, so tests mostly see "
+"the unoptimized program. The optimizer's assumptions show up in release."
+msgstr ""

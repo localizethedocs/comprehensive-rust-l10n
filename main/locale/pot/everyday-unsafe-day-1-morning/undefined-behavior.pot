@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:1
+msgid "Undefined Behavior"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:3
+msgid ""
+"Fundamentally, Undefined Behavior occurs when the rules of the language have "
+"been broken. The compiler is only obligated to consider cases where the "
+"behavior is defined."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:7
+msgid "Undefined Behavior is a state at compile time and at runtime."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:9
+msgid "Rule the compiler relies on"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:9
+msgid "So it may..."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:11
+msgid "A reference is never null"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:11
+msgid "Delete null checks on it"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:12
+msgid "A `&mut` is never aliased"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:12
+msgid "Keep its value in a register"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:13
+msgid "`unreachable_unchecked()` is never reached"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:13
+msgid "Delete the branch that calls it"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:18
+msgid ""
+"**Opens with:** What does \"wrong\" actually do? This section's answer: UB, "
+"where the optimizer assumes the rules hold."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:21
+msgid ""
+"**Goal:** students can explain UB as breaking a rule the compiler relies on, "
+"and why \"it didn't crash\" and \"the tests pass\" prove nothing. **Arc:** "
+"rules the compiler relies on → the null check that vanished (C) → the same "
+"in Rust → time travel → what can this print? → UB isn't a crash → why UB "
+"exists: `Vec::push`, `&mut` → not every rule is settled."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:27
+msgid ""
+"The optimizer doesn't check these rules. It assumes them, and transforms the "
+"code as if they always hold."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:29
+msgid ""
+"Break one, and the program's behavior is no longer described by its source "
+"code. Not \"it crashes\": anything."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:31
+msgid ""
+"Each row comes back in this section: null checks in [The Null Check That "
+"Vanished](03-undefined-behavior/01-null-check-c.md), the `unreachable` "
+"branch in [Time Travel](03-undefined-behavior/03-time-travel.md), and `&mut` "
+"in [Why UB Exists: `&mut`](03-undefined-behavior/07-mut-references.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior.md:36
+msgid "C and C++ have the same idea, with different rules."
+msgstr ""

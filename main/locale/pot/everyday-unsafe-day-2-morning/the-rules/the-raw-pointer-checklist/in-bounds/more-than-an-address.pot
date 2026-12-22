@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/03-more-than-an-address.md:1
+msgid "More Than an Address"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/03-more-than-an-address.md:3
+msgid "`q` and `r` hold the same address."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/03-more-than-an-address.md:4
+msgid "`*q` is fine. Is `*r`?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/03-more-than-an-address.md:12
+msgid ""
+"// Same address.\n"
+"    // SAFETY: `r` has the address of `b[0]`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/03-more-than-an-address.md:14
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/03-more-than-an-address.md:20
+msgid ""
+"**Question:** students decide whether a pointer with the right address is "
+"enough to read through. It isn't. The answer is on [Provenance](04-"
+"provenance.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/03-more-than-an-address.md:23
+msgid "Ask: \"The `assert_eq!` passes. Is the `SAFETY:` comment true?\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/03-more-than-an-address.md:24
+msgid ""
+"Usual wrong answer: \"Same address, same pointer.\" That's how C programmers "
+"usually think about pointers, and it's what the comment assumes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/03-more-than-an-address.md:26
+msgid "Hint if stuck: where did `r` come from? Did it ever point into `b`?"
+msgstr ""

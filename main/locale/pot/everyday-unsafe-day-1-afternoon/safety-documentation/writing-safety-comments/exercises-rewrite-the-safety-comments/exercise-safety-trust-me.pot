@@ -1,0 +1,220 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:1
+msgid "Exercise: \"SAFETY: Trust Me\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:3
+msgid "Rewrite each `SAFETY:` comment so a reviewer can check it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:4
+msgid "Name the requirement. Point at the evidence."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:5
+msgid "If no true comment exists, fix the code."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:10
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:9
+msgid "b\"0123456789abcdef\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:18
+msgid "// SAFETY: this is fine.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:24
+msgid "// SAFETY: the pointer is valid.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:27
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:34
+msgid "/// Drops the trailing checksum word, then returns word `i`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:32
+msgid "// SAFETY: index checked above.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:35
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:43
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that `i < v.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:40
+msgid "// SAFETY: the caller guarantees it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:47
+msgid ""
+"**Walk through first:** Four small functions, each with a vague `SAFETY:` "
+"comment: `hex` builds a `String` from `DIGITS` bytes, `prefix` slices the "
+"first `n` elements, `word_without_checksum` drops the checksum word and "
+"returns word `i`, and `at` is an `unsafe fn` that indexes unchecked."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:52
+msgid ""
+"**Goal:** rewriting reassurance into evidence, and noticing when a check has "
+"been undone, so no true comment exists."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:55
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:56
+msgid ""
+"Hint for `hex`: what does [`from_utf8_unchecked`](https://doc.rust-lang.org/"
+"std/string/struct.String.html#method.from_utf8_unchecked) require, and where "
+"does every byte of `out` come from?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:59
+msgid ""
+"Hint for `prefix`: list every bullet of [`from_raw_parts`'s `# Safety` "
+"section](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html#safety), "
+"and answer each one."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:62
+msgid "Ask about `prefix`: \"What if it returned `&'static [u32]`?\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:63
+msgid ""
+"Hint for `word_without_checksum`: what is `v.len()` at the `assert!`, and "
+"what is it at `get_unchecked`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:65
+msgid ""
+"If they write \"SAFETY: checked above\": does anything between the check and "
+"the `unsafe` block undo it?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:67
+msgid "If they add a `debug_assert!`: what's left of it in a release build?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me.md:68
+msgid ""
+"Hint for `at`: which requirement did the caller promise, and where is it "
+"written?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:3
+msgid "Three comments only needed rewriting."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:4
+msgid "`word_without_checksum` needed a code fix: check after the `pop`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:17
+msgid ""
+"// SAFETY: `from_utf8_unchecked` requires valid UTF-8. Every byte of `out`\n"
+"    // comes from `DIGITS`, which is ASCII, and ASCII is valid UTF-8.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:24
+msgid ""
+"// SAFETY: The requirements of `slice::from_raw_parts`:\n"
+"    // 1. Non-null and aligned: `v.as_ptr()` of a slice always is.\n"
+"    // 2. Valid for reads of `n` `u32`s in one allocation: `n <= v.len()`, "
+"by the\n"
+"    //    `assert!`, and `v`'s elements are one allocation.\n"
+"    // 3. Initialized: they are elements of `v`.\n"
+"    // 4. Not mutated for `'a`: the result borrows `v`, so the borrow "
+"checker\n"
+"    //    forbids writes for as long as the result lives.\n"
+"    // 5. Size at most `isize::MAX`: no bigger than `v`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:39
+msgid ""
+"// SAFETY: `get_unchecked` requires `i < v.len()`. Nothing changes\n"
+"    // `v` or `i` between the `assert!` check and `get_unchecked`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:48
+msgid ""
+"// SAFETY: `get_unchecked` requires `i < v.len()`.\n"
+"    // This is promised by the caller.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:56
+msgid ""
+"**Walk through first:** Same four functions, in the same order. Read each "
+"new comment top to bottom; in `word_without_checksum`, watch where the "
+"`assert!` sits."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:60
+msgid ""
+"**Answer:** `hex`, `prefix`, and `at` only needed better comments. "
+"`word_without_checksum` needed the `assert!` moved after the `pop`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:63
+msgid ""
+"`hex` could also use `String::from_utf8(out).unwrap()`. Ask whether skipping "
+"one UTF-8 check is worth a `SAFETY:` comment to maintain."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:65
+msgid ""
+"`hex`: the evidence is that every byte comes from `DIGITS`, which is ASCII."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:66
+msgid ""
+"`prefix`: answer all five bullets (lines 1-5 of its `SAFETY:` comment). "
+"\"Not mutated for `'a`\" (line 4) holds because the result borrows `v`. Ask: "
+"\"What if it returned `&'static [u32]`?\" Then that line is false."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:69
+msgid ""
+"`word_without_checksum`: `i = v.len() - 1` passes the `assert!`, then `pop` "
+"removes that word. No true comment exists. Move the `assert!` after the "
+"`pop`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:71
+msgid ""
+"Usual wrong answer for it: \"SAFETY: checked above, before the `pop`.\" "
+"True, and still not evidence. A check only counts if nothing since then "
+"undoes it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:73
+msgid ""
+"Not a fix: `debug_assert!` after the `pop`. It's gone in release builds."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/01-safety-trust-me/01-solution.md:74
+msgid ""
+"`at`: which requirement did the caller promise, and where is it written? "
+"Here it's this function's `# Safety`, word for word. Say so."
+msgstr ""

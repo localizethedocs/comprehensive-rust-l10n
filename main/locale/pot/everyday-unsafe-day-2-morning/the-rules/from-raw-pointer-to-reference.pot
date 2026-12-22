@@ -1,0 +1,133 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:1
+msgid "From Raw Pointer to Reference"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:3
+msgid ""
+"[Convertibility to a reference](https://doc.rust-lang.org/std/ptr/"
+"index.html#pointer-to-reference-conversion):"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:5
+msgid "Aligned"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:6
+msgid "Dereferenceable (non-null, in one allocation)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:8
+msgid "A reference makes every pointer promise, from creation on."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:9
+msgid "Plus: aliasing, mutability, and a lifetime."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:11
+msgid "`*const T`, `*mut T`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:11
+msgid "`&T`, `&mut T`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:13
+msgid "Pointer list"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:13
+msgid "Needed only when used"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:13
+msgid "Always, from creation"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:14
+msgid "Aliasing"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:14
+msgid "No rule"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:14
+msgid "`&mut T`: nothing else accesses it"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:15
+msgid "Mutation"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:15
+msgid "Any"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:15
+msgid "None behind `&T`, except `UnsafeCell`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:16
+msgid "Lifetime"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:16
+msgid "None"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:16
+msgid "Must stay valid for it"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:21
+msgid ""
+"**Goal:** students can say what turning a raw pointer into `&T` or `&mut T` "
+"promises: validity from creation, no aliasing with `&mut`, and no mutation "
+"behind `&` except through `UnsafeCell`. **Arc:** a reference makes every "
+"pointer promise, and more → `void* user_data`: list the promises → what that "
+"line promises → `offsetof`: sound? → valid at creation → aliasing → the "
+"plugin calls back → mutability → `Cell`/`RefCell` → `UnsafeCell` → exercises."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:28
+msgid ""
+"\"Pointer list\" is [The Raw Pointer Checklist](07-the-raw-pointer-checklist/"
+"05-checklist.md): non-null, live, aligned, initialized, in bounds."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:31
+msgid ""
+"A raw pointer may be invalid while nobody uses it. A reference may not, even "
+"for a moment."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:33
+msgid "A raw pointer promises nothing at all, until you use it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:34
+msgid ""
+"Ask: \"Which C feature is closest to the aliasing row?\" Expected: "
+"`restrict`. [Aliasing](08-from-raw-pointer-to-reference/05-aliasing.md) "
+"makes the comparison."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference.md:37
+msgid ""
+"[The `void* user_data` Callback](08-from-raw-pointer-to-reference/01-void-"
+"user-data.md) puts all of this in one line of FFI code."
+msgstr ""

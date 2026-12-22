@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:1
+msgid "Exercise: The Aligned Bump Allocator"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:3
+msgid ""
+"Find the two pointer computations that can leave the arena before the check."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:4
+msgid "Write calls to `alloc` that hit each one."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:5
+msgid "Rewrite `alloc` to check first, with `usize` arithmetic."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:9
+msgid ""
+"// Safety invariant: `next` and `end` point into (or one past the end of)\n"
+"    // the same live allocation, and `next <= end`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:21
+msgid ""
+"/// Returns `size` bytes aligned to `align`, or `None` if the arena is\n"
+"    /// full. Panics if `align` isn't a power of two.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:24
+msgid "// SAFETY: The padding is less than `align`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:26
+msgid "// SAFETY: Checked right below.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:38
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:39
+msgid "// Your calls here.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:45
+msgid ""
+"**Goal:** check sizes in `usize` before computing a pointer, since an out-of-"
+"bounds `add` is UB before any check runs."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:48
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:49
+msgid ""
+"Bigger hint: the padding `add` fails for a big `align` when the arena is "
+"nearly full, for example `alloc(60, 1)` then `alloc(1, 4096)`. The `size` "
+"`add` fails for any big `size`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:52
+msgid ""
+"If they say \"the `if` catches it\": what may the compiler assume about the "
+"result of `add`?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:54
+msgid ""
+"Hint: read the docs of [`align_offset`](https://doc.rust-lang.org/std/"
+"primitive.pointer.html#method.align_offset). What may it return?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator.md:57
+msgid ""
+"If they switch both computations to `wrapping_add` and keep the `if`: what "
+"does a huge `size` do?"
+msgstr ""

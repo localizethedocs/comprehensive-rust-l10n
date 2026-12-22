@@ -1,0 +1,109 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:1
+msgid "UB Later, in Safe Code"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:3
+msgid "`from_utf8_unchecked`: rule broken, nothing happens yet."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:4
+msgid ""
+"`chars()` [trusts UTF-8](https://doc.rust-lang.org/std/"
+"primitive.str.html#invariant): UB there, in safe code."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:7
+msgid "At fault: the `unsafe` block. \"Always ASCII\" isn't a proof."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:11
+msgid "b\"caf\\xE9\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:11
+msgid "// Latin-1, not UTF-8.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:17
+msgid ""
+"// Library invariant broken: nothing goes wrong yet.\n"
+"    // SAFETY: Our logs are always ASCII.\n"
+"    // let s = unsafe { std::str::from_utf8_unchecked(&line) };\n"
+"    // UB later, inside safe code: `chars()` assumes valid UTF-8.\n"
+"    // for c in s.chars() { println!(\"{c}\"); }\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:23
+msgid ""
+"// Language invariant broken: UB immediately.\n"
+"    // let b: bool = unsafe { std::mem::transmute(2u8) };\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:26
+msgid "// The fix: check, and handle the error.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:28
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:29
+msgid "\"not UTF-8: {e}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:36
+msgid ""
+"**Answer:** the `unsafe` block is at fault, though UB shows up later in safe "
+"`chars()`, then: a broken library rule is UB later, somewhere else."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:39
+msgid ""
+"Answer to the question on [Breaking a Library Rule](01-breaking-library-"
+"rule.md): the `unsafe` line breaks a library rule, and nothing happens yet. "
+"In UTF-8, `0xE9` starts a three-byte sequence. Iterating `chars()` trusts "
+"that, and may read past the end of the buffer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:44
+msgid ""
+"Uncomment the `let s` and the `for` loop and run Miri: it prints `c`, `a`, "
+"`f`, then reports \"entering unreachable code\" inside `core`'s UTF-8 "
+"decoder. `s.chars().count()` wouldn't show it: `count` only counts the bytes "
+"that start a character, without decoding."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:48
+msgid ""
+"Where does it crash? In safe code, possibly far from the `unsafe` block."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:49
+msgid ""
+"Who's at fault? The `unsafe` block, which had no proof the log was UTF-8. "
+"\"It's always ASCII\" isn't a proof."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:51
+msgid ""
+"Compare the commented-out `bool`: breaking a language rule is UB right there."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/02-ub-later.md:52
+msgid ""
+"Fixes: `str::from_utf8`, which returns an error, or "
+"`String::from_utf8_lossy`."
+msgstr ""

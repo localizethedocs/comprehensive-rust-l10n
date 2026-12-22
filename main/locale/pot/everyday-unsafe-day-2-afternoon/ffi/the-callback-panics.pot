@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:1
+msgid "The Callback Panics"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:3
+msgid ""
+"A panic escaping `extern \"C\"` [aborts the process](https://doc.rust-"
+"lang.org/reference/panic.html#unwinding-across-ffi-boundaries)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:5
+msgid ""
+"[`extern \"C-unwind\"`](https://doc.rust-lang.org/nomicon/ffi.html#ffi-and-"
+"unwinding) lets it unwind instead."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:7
+msgid ""
+"Or [catch it](https://doc.rust-lang.org/std/panic/"
+"fn.catch_unwind.html#notes), and resume after C returns."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:21
+msgid "// The user's code. It may panic.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:25
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:26
+msgid ""
+"// SAFETY: `user` is the pinned `State` that `Parser::new` registered, and\n"
+"    // C only calls us while the parser is alive.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:31
+msgid ""
+"// Without `catch_unwind`, a panic in `handler` aborts the process here.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:33
+msgid "// `Parser::feed` resumes it after C returns.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:41
+msgid ""
+"**Point:** a panic can't leave an `extern \"C\"` callback without aborting, "
+"so catch it at the boundary and resume it after C returns."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:44
+msgid ""
+"Since Rust 1.81, a panic that reaches an `extern \"C\"` function aborts. "
+"Before that, unwinding into C was UB. An abort is safe, but it's still a "
+"crash."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:46
+msgid ""
+"[`extern \"C-unwind\"`](https://doc.rust-lang.org/reference/items/"
+"functions.html#unwinding) allows the panic to unwind through the foreign "
+"frames. Only use it when the code in between is built to be unwound through "
+"and stays consistent. A C library like `logparse` usually isn't."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:50
+msgid ""
+"So catch the panic at the boundary, return to C normally, and call "
+"`panic::resume_unwind(payload)` in `feed` once `lp_feed` has returned."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi/01-panics.md:52
+msgid ""
+"Recall [Code You Don't Control Can Panic](../../day2-morning/05-panics-leaks-"
+"and-drop-guarantees/02-code-can-panic.md): any call to code you don't "
+"control may panic. Here that's the user's `handler`, and it can't be a "
+"promise, because handler code is safe."
+msgstr ""

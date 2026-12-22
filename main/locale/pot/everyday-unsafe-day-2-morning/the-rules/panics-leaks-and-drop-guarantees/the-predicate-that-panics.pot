@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:1
+msgid "The Predicate That Panics"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:3
+msgid "`ptr::read` moves out; the slot keeps its bits."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:4
+msgid "`keep` panics on the second element. What happens?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:5
+msgid "Who's at fault: `retain_in_place`, or the closure?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:13
+msgid "// SAFETY: `i < len`, so slot `i` holds an initialized `T`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:16
+msgid "// SAFETY: `kept <= i`, and slot `kept` was already moved out.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:21
+msgid ""
+"// SAFETY: slots `0..kept` are initialized, and `kept <= len <= capacity`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:28
+msgid ""
+"**Question:** students work out what a panic in `keep` does (a double drop) "
+"and who's at fault (`retain_in_place`, not the closure). The answer is on "
+"[Fix: Leak Instead](04-leak-instead.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:32
+msgid ""
+"Ask: \"What happens when `keep` panics on the second element?\" Then: "
+"\"Who's at fault?\" [Fix: Leak Instead](04-leak-instead.md) opens with the "
+"answers."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:34
+msgid ""
+"Walk through a panic on the second element. Unwinding drops `item`, but slot "
+"1 still holds its bits and `v.len()` still says `len`. The caller's `Vec` "
+"then drops slot 1 a second time: a double drop. With `T = String` (say, a "
+"`Vec<String>`), that frees the same `String` twice."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:38
+msgid ""
+"C++ developers know this as exception safety. Unsafe Rust needs at least C+"
+"+'s basic guarantee at every panic point, except that leaking is an "
+"acceptable fallback."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:41
+msgid ""
+"The first `SAFETY:` comment is true but incomplete: it doesn't say what "
+"state the `read` leaves behind."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:43
+msgid ""
+"Who's at fault? `retain_in_place`, not the closure. Panicking is safe. Usual "
+"wrong answer: \"the closure shouldn't panic.\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/03-predicate-panics.md:45
+msgid ""
+"Closes [A Closure That Panics](../../day1-afternoon/06-sound-for-every-safe-"
+"caller/02-closure-that-panics.md), where `map_in_place`'s `p.read()` and a "
+"panicking `f` freed a `String` twice."
+msgstr ""

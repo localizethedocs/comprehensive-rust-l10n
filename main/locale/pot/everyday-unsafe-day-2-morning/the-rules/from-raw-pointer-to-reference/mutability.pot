@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability.md:1
+msgid "Mutability"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability.md:3
+msgid ""
+"Behind `&T`, the bytes [don't change](https://doc.rust-lang.org/std/cell/"
+"struct.UnsafeCell.html)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability.md:5
+msgid "Casting away `const` to write: UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability.md:6
+msgid "Like writing to a string literal in C."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability.md:15
+msgid ""
+"// C++: `const_cast`.\n"
+"        // UB: mutation through a shared reference. This is common enough "
+"that\n"
+"        // the deny-by-default `invalid_reference_casting` lint rejects it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability.md:25
+msgid ""
+"**Point:** behind `&T` nothing changes; casting away `const` to write is UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability.md:27
+msgid ""
+"C++ instinct: `const_cast` is fine if the object wasn't defined `const`. In "
+"Rust, writing through a pointer that came from a `&T` is UB, wherever the "
+"object came from."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability.md:30
+msgid "The lint only catches obvious cases. Most of these compile."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability.md:31
+msgid ""
+"The compiler may keep `n` in a register, or assume it didn't change across a "
+"call, just like with `&mut` aliasing."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability.md:33
+msgid ""
+"The one exception is `UnsafeCell`, in [`UnsafeCell` Underneath](06-"
+"mutability/02-unsafecell.md). First, the safe tools."
+msgstr ""

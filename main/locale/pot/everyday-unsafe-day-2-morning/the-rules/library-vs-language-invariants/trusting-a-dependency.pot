@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:1
+msgid "Trusting a Dependency"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:3
+msgid "Rely only on what an interface documents."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:4
+msgid "Write such promises under `# Safety-usable invariant`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:5
+msgid "Undocumented behavior can change in a patch release."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:11
+msgid ""
+"/// Rounds `n` up to a multiple of `PAGE`.\n"
+"///\n"
+"/// # Safety-usable invariant\n"
+"///\n"
+"/// If this returns `Some(r)`, then `r % PAGE == 0` and `r >= n`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:26
+msgid ""
+"// SAFETY: `PAGE` is a nonzero power of two. `size <= isize::MAX` was\n"
+"    // checked above, and the safety-usable invariant of `round_up_to_page`\n"
+"    // says `size` is already a multiple of `PAGE`, so rounding it up to\n"
+"    // `PAGE` doesn't change it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:36
+msgid ""
+"**Point:** `unsafe` code may rely only on what a dependency documents; write "
+"such promises under `# Safety-usable invariant`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:39
+msgid ""
+"The story: your `unsafe` block relied on a dependency's function always "
+"returning a non-empty `Vec`. Its docs never promised that, and a patch "
+"release changed it. Your code, not theirs, was unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:42
+msgid ""
+"`round_up_to_page` is safe, but `unsafe` code relies on its result. The `# "
+"Safety-usable invariant` section makes that a promise its maintainers know "
+"they must keep."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:45
+msgid "It's a convention for doc comments, not a rustdoc feature."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:46
+msgid ""
+"The `SAFETY:` comment answers [`Layout::from_size_align_unchecked`](https://"
+"doc.rust-lang.org/std/alloc/"
+"struct.Layout.html#method.from_size_align_unchecked)'s `# Safety` section."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/06-trusting-far-code.md:49
+msgid ""
+"Closes the lying `Ord` from [A Sentinel Search](../../day1-morning/09-bonus-"
+"exercises/02-a-sentinel-search.md), where `lower_bound` skipped the bounds "
+"check because `key <= last`, and an `Ord` that lies on NaN let it read out "
+"of bounds. `unsafe` code can't rely on a safe trait impl being correct, "
+"because nothing promised it."
+msgstr ""

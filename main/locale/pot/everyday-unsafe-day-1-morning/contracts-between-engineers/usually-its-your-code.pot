@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:1
+msgid "Usually, It's Your Code"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:3
+msgid "\"Only at `-O3`\" points at the top layer."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:4
+msgid "Check your own contract first."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:6
+msgid "Layer"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:6
+msgid "How often?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:8
+msgid "Your code"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:8
+msgid "Usually"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:9
+msgid "rustc + LLVM"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:9
+msgid "Rarely"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:10
+msgid "The chip"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:10
+msgid "Almost never"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:15
+msgid ""
+"**Answer:** usually your code broke a language rule, then check your own "
+"contract before blaming the compiler, since optimizations rely on those "
+"rules."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:18
+msgid ""
+"Answer to the question on [Which Contract Broke?](03-compiler-bug.md): "
+"usually your code broke a language rule."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:20
+msgid ""
+"Optimizations rely on the language rules. If code breaks a rule, the "
+"optimizer exposes it, so \"only at `-O3`\" points at the top layer."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/04-usually-your-code.md:22
+msgid ""
+"Compiler bugs exist, but check your own contract first. The [`tun` driver "
+"bug](../03-undefined-behavior/01-null-check-c.md), where GCC deleted a null "
+"check that came after the dereference, looked like a compiler bug too."
+msgstr ""
