@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:1
+msgid "What That Line Promises"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:3
+msgid "Validity: non-null, aligned, a live, initialized `State`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:4
+msgid "Aliasing: nothing else accesses it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:5
+msgid "For how long: while `state` is live."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:13
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// `user_data` must be the pointer registered with the event library: a "
+"live\n"
+"/// `State` that nothing else accesses during this call.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:18
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:19
+msgid ""
+"// SAFETY: Creating this `&mut State` asserts that `user_data` is\n"
+"    // non-null, aligned, points to a live initialized `State` (validity), "
+"and\n"
+"    // isn't accessed any other way while `state` is live (aliasing,\n"
+"    // mutability). The `# Safety` section requires all of these.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:30
+msgid ""
+"**Answer:** validity, aliasing, and for how long, then: the rest of the "
+"section takes one promise each."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:33
+msgid ""
+"Answer to the question on [The `void* user_data` Callback](01-void-user-"
+"data.md). Check the board's list against it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:36
+msgid ""
+"The `# Safety` section grew, too: it now says what the caller must make true."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/02-what-it-promises.md:37
+msgid ""
+"Which promise breaks? The rest of the section takes one each: [validity at "
+"creation](04-valid-at-creation.md), [aliasing](05-aliasing.md), and "
+"[mutability](06-mutability.md)."
+msgstr ""

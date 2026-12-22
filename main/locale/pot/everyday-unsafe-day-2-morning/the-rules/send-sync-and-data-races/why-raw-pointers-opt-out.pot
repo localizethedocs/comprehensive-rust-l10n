@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:1
+msgid "Why Raw Pointers Opt Out"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:3
+msgid ""
+"Raw pointers are [neither `Send`](https://doc.rust-lang.org/std/marker/"
+"trait.Send.html#impl-Send-for-*const+T) nor `Sync`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:6
+msgid "So C wrappers start out `!Send` and `!Sync`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:7
+msgid "The compiler can't read the C docs."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:12
+msgid ""
+"/// C docs: \"A parser may be used from any thread, but by one thread at a "
+"time.\"\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:15
+msgid "// Raw pointers make `Parser` `!Send` and `!Sync`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:19
+msgid "/* C call using `self.raw` */"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:25
+msgid "// Error: `*mut c_void` cannot be sent between threads safely.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:26
+msgid "\"GET / HTTP/1.1\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:32
+msgid ""
+"**Point:** raw pointers make a C wrapper `!Send` and `!Sync`, and only you "
+"can read the C docs to opt in."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:35
+msgid "Your wrapper around a C parser won't compile inside a thread pool."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:36
+msgid ""
+"The compiler doesn't know what a raw pointer points to, or who else holds "
+"it. `!Send` and `!Sync` is the conservative default."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/02-raw-pointers-opt-out.md:38
+msgid ""
+"The thread-safety facts live in the C library's docs. Only you can read "
+"them, so opting in takes `unsafe impl`."
+msgstr ""

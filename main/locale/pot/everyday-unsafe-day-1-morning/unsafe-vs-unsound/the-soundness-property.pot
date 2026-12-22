@@ -1,0 +1,75 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:1
+msgid "The Soundness Property"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:3
+msgid ""
+"Undefined Behavior is when you violate the contract of Rust's abstract state "
+"machine."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:5
+msgid ""
+"Unsafety helps Rust programmers achieve goals that they couldn't otherwise."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:6
+msgid "`unsafe` operations may be wrapped in safe abstractions."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:7
+msgid ""
+"Unsoundness describes _incorrect_ code that violates Rust's **soundness "
+"property**:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:10
+msgid "**No matter what, Safe Rust clients can’t cause Undefined Behavior.**"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:12
+msgid ""
+"([The Rustonomicon](https://doc.rust-lang.org/nomicon/safe-unsafe-"
+"meaning.html))"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:14
+msgid "This is the contract between safe and unsafe Rust."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:19
+msgid ""
+"**Point:** the soundness property, \"safe Rust callers can't cause UB, no "
+"matter what\", is the contract between safe and unsafe code, and unsound "
+"code breaks it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:23
+msgid ""
+"The soundness property is the promise every safe API makes. Starting with [A "
+"Lamp That Works](02-lamp.md), the slides in this section break it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:26
+msgid ""
+"Each bullet is one of the three words from [Unsafe vs Unsound](../05-unsafe-"
+"vs-unsound.md), one step further: what UB violates, what `unsafe` is for, "
+"and what makes code unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/01-the-soundness-property.md:29
+msgid "Write the quote on the board next to the three words."
+msgstr ""

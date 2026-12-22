@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/09-what-to-keep.md:1
+msgid "What to Keep"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/09-what-to-keep.md:3
+msgid "The core loop: find, justify, wrap."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/09-what-to-keep.md:4
+msgid "One question: which safe caller can trigger UB?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/09-what-to-keep.md:5
+msgid "Approve the boring cases. Escalate the rest."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/09-what-to-keep.md:23
+msgid ""
+"**Point:** what to keep from the course: find the `# Safety` section, answer "
+"it in a `SAFETY:` comment, wrap it, and ask which safe caller can trigger UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/09-what-to-keep.md:26
+msgid ""
+"If students forget everything else, this loop is what should stay. Every "
+"section of the course ran it on a new rule."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/09-what-to-keep.md:28
+msgid ""
+"The question works on every bug from today: the wrong pointer, another "
+"thread, a reference kept too long, a panic. Each one is a safe caller doing "
+"something legal."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/09-what-to-keep.md:31
+msgid ""
+"\"Boring\" `unsafe` follows a documented pattern with a complete `SAFETY:` "
+"comment. Anything relying on unsettled rules, or that you can't finish the "
+"proof for, goes to an `unsafe` reviewer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/09-what-to-keep.md:34
+msgid "Close: ask each student for one change they'll make to code they own."
+msgstr ""

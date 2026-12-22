@@ -1,0 +1,109 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:3
+msgid "Holes: `from_vec` with an empty `Vec`, and `shrink` below `head`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:4
+msgid "Fix both with a check. Neither needs to be `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:9
+msgid "// Safety invariant: `head < buf.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:15
+msgid "// Keeps the invariant: `0 < buf.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:19
+msgid "// SAFETY: `head < buf.len()`, by the invariant on `head`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:28
+msgid "// Keeps the invariant.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:30
+msgid "// `new`, `push`, and `clear` are unchanged: they already keep it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:36
+msgid "// Before the fix: `head` stayed 7.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:37
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:37
+msgid ""
+"// Before the fix: UB, reads `buf[7]` of 2.\n"
+"    // RingBuffer::from_vec(Vec::new()); // Before: UB in `current`. Now: "
+"panic.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:44
+msgid ""
+"**Answer:** the holes are `from_vec(Vec::new())` and `shrink` below `head`; "
+"fix both with a check."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:47
+msgid ""
+"to trust `current`, read every function that writes `buf` or `head`: all of "
+"them except `current`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:49
+msgid ""
+"Usual wrong answer: `set_head`. It looks like the setter in [A Safe "
+"`set_head`](../../04-harmless-setter.md) (`self.head = head`, unchecked), "
+"but `%` keeps it in range. With an empty `buf` it panics, which is safe."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:53
+msgid ""
+"Usual wrong answer: \"`current` is at fault, it has the `unsafe`.\" Its "
+"proof is correct. The methods that break the invariant are at fault."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:55
+msgid ""
+"What isn't a fix: a `debug_assert!` in `current`. Release builds still read "
+"out of bounds."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:57
+msgid ""
+"Fixes: `assert!` in `from_vec`, and `self.head %= self.buf.len()` in "
+"`shrink`. Or replace `get_unchecked` with indexing and measure first."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:59
+msgid ""
+"a privacy note. Both holes are safe `pub` methods, so privacy didn't help "
+"here: the module is the audit boundary, and every method in it counts."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/02-audit-the-ring-buffer/01-solution.md:61
+msgid ""
+"making `shrink` an `unsafe fn` would also be sound, but callers can't easily "
+"check \"`cap > head`\" without a getter. A check is cheaper than that `# "
+"Safety` section."
+msgstr ""

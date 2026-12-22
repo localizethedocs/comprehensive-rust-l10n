@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:3
+msgid "`unsafe impl<T>` promises `Send` for every `T`, including `Rc`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:4
+msgid "Fix: `unsafe impl<T: Send> Send for Job<T>`, and say so in the comment."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:13
+msgid "// Always points to a static C string.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:18
+msgid "\"job\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:21
+msgid ""
+"// SAFETY: `name` points to immutable static data, so any thread may read "
+"it,\n"
+"// and `T: Send` means the payload may move to another thread.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:25
+msgid ""
+"// Needs `T: Send` now: the compiler asks for the bound the `unsafe impl`\n"
+"// forgot.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:40
+msgid "// Updates the count, with no synchronization.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:46
+msgid ""
+"// Before the fix this compiled, and both threads raced on the count.\n"
+"    // Now: error, `Rc<u32>` cannot be sent between threads safely.\n"
+"    // let worker = run_on_worker(Job::new(rc.clone()), churn);\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:50
+msgid "// worker.join().unwrap();\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:56
+msgid ""
+"**Answer:** add `T: Send` to the `unsafe impl`, and say so in the `SAFETY:` "
+"comment."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:59
+msgid ""
+"the comment only covers `name`. The `impl` covers `Job<T>` for every `T`, so "
+"it also says a `Job<Rc<u32>>` may cross threads."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:61
+msgid "Usual wrong answer: `T: Sync`. Sending a `T` needs `T: Send`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:62
+msgid ""
+"What isn't a fix: adding `T: Send` to `run_on_worker` only. `Job<Rc<u32>>` "
+"is still `Send`, so `thread::spawn` can move it anyway."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:64
+msgid ""
+"Better: store `name: &'static CStr`. Then the compiler derives `Send`, and "
+"the `unsafe impl` goes away."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:66
+msgid ""
+"the commented-out lines are the hostile caller. Uncomment them to see the "
+"compile error: [_compile error > panic > UB_](../../../day1-afternoon/05-"
+"resilient-code/06-ladder.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/03-a-job-for-the-pool/01-solution.md:69
+msgid ""
+"after the fix, `run_on_worker` stops compiling until it says `T: Send`. The "
+"bug was visible to the compiler all along; the `unsafe impl` hid it."
+msgstr ""

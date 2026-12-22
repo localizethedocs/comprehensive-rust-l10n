@@ -1,0 +1,96 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:1
+msgid "A Buffer for `read()`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:3
+msgid "The C habit: allocate, then `read()`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:4
+msgid "Check it against the two bullets."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:6
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:6
+msgid "`Vec::set_len(new_len)` requires"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:8
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:8
+msgid "`new_len` must be less than or equal to `capacity()`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:9
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:9
+msgid "The elements at `old_len..new_len` must be initialized"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:13
+msgid "// C: `char *buf = malloc(n); read(fd, buf, n);`\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:17
+msgid "// Does this meet both bullets?\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:25
+msgid ""
+"**Walk through first:** `read_n` is the C habit in Rust: "
+"`Vec::with_capacity(n)`, then `set_len(n)`, then `read_exact` into `v`, then "
+"return it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:28
+msgid ""
+"**Answer is on the next slide** ([Broken at `set_len`](03-the-bullet-you-"
+"broke.md)): bullet 2 (initialized) is false at the `set_len` call, before "
+"`read` runs; \"it gets overwritten soon\" doesn't count."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:33
+msgid ""
+"**Question:** students check the C `malloc`\\-then-`read()` habit against "
+"both bullets and find bullet 2 (initialized) false at the `set_len` call. "
+"The answer is on [Broken at `set_len`](03-the-bullet-you-broke.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:37
+msgid "Give the class a minute. Go bullet by bullet."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:38
+msgid ""
+"Bullet 1: `with_capacity(n)` gives a capacity of at least `n`. It holds."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:39
+msgid "Bullet 2: what are elements `0..n` right now? Nothing has written them."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/02-a-buffer-for-read.md:40
+msgid ""
+"The usual wrong answer: \"`read_exact` fills them before anyone looks.\" "
+"[Broken at `set_len`](03-the-bullet-you-broke.md) says why that doesn't help."
+msgstr ""

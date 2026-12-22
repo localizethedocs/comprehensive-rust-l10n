@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:1
+msgid "The Plugin Calls Back"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:3
+msgid ""
+"[Aliasing](../05-aliasing.md): the optimizer may assume no alias. `f` may "
+"return the old `*x`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:5
+msgid "Your callback calls into a C plugin."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:6
+msgid "The plugin calls your callback again."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:7
+msgid "Two live `&mut State`: UB, on one thread."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:16
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:21
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:17
+msgid "// A C plugin's hook. Sometimes it calls `on_click(user_data)` again.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:22
+msgid ""
+"// SAFETY: (wrong) \"Nothing else accesses the `State` during this call.\"\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:25
+msgid ""
+"// If the plugin calls `on_click` again, the inner call creates a second\n"
+"    // `&mut State` while `state` is still live: UB, on a single thread.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:34
+msgid ""
+"**Answer:** aliasing is about what the optimizer assumes, not threads, then: "
+"a reentrant C callback can make two live `&mut State` on one thread."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:37
+msgid ""
+"Answer to the question on [Aliasing](../05-aliasing.md): aliasing is about "
+"what the optimizer may assume, not about threads. With `x` and `y` both "
+"live, `f` may print 0 or 1."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:40
+msgid ""
+"[The `void* user_data` Callback](../01-void-user-data.md), with one change: "
+"it calls a plugin while `state` is live."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:42
+msgid ""
+"The plugin got the same pointer when it was registered, and nothing stops it "
+"from calling back. The `# Safety` promise, \"nothing else accesses the "
+"`State`\", was never true."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:45
+msgid ""
+"Fix: end the borrow before calling out. Use `state` last before "
+"`plugin_notify`, and create a fresh `&mut` after it returns."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing/01-plugin-callback.md:47
+msgid ""
+"Or make `State` shareable: `&State` with `Cell` fields, coming up in [`Cell` "
+"and `RefCell`](../06-mutability/01-cell-refcell.md)."
+msgstr ""

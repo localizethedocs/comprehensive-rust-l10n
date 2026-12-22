@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:1
+msgid "Exercise: The Stale Registration"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:3
+msgid "`notify_all` relies on the invariant on `hits`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:4
+msgid ""
+"Add one line to `main` that makes it UB. Which line broke the invariant?  \n"
+"**Need a hint**? see the speaker notes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:6
+msgid "Fix it: make `Widget::new` return `Pin<Box<Widget>>`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:7
+msgid "Do you still need `Drop`? Is `mem::forget` a problem?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:8
+msgid ""
+"**Stretch goal**: Soundly initialize `Widget` on the stack without spelling "
+"`unsafe` in `main`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:13
+msgid ""
+"/// An observer list that keeps raw addresses, like a C++ one keeps `this`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:17
+msgid ""
+"// Safety invariant: each pointer points to the `hits` of a live `Widget`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:24
+msgid "// SAFETY: By the invariant on `hits`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:58
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:65
+msgid ""
+"**Goal:** see that a safe move breaks a safety invariant that holds raw "
+"addresses, and that pinning before registering restores it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:68
+msgid ""
+"[The Self-Referential Tokenizer](../../07-bonus-exercises/01-the-self-"
+"referential-tokenizer.md) is in [Bonus Exercises](../../07-bonus-"
+"exercises.md), for students who want more."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:72
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:73
+msgid ""
+"Hint: `return w` moves `w` out of `new`. What does the registry still point "
+"at? Which `Registry` method reads that pointer?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:75
+msgid ""
+"Bigger hint: add `reg.notify_all();` to `main`. It writes to `new`'s dead "
+"stack slot."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:77
+msgid ""
+"If they say \"`Drop` removes it\": how many times does `drop` run, and at "
+"which address?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:79
+msgid ""
+"If they reach for `Box<Widget>`: can safe code still move the `Widget` out "
+"of the box?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/09-exercises/01-the-stale-registration.md:81
+msgid ""
+"Stretch goal: `std::pin::pin!` pins on the stack without `unsafe`, but `new` "
+"can't return a value pinned in its own stack frame. What if the caller "
+"passes in the place to build it?"
+msgstr ""

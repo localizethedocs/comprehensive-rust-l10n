@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:1
+msgid "Exercise: A Safe `ColorId::new`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:3
+msgid ""
+"**Demonstrate the unsoundness**: `ColorId::new` just stores an integer. From "
+"`main`, make `get` read out of bounds without writing `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:5
+msgid ""
+"**Fix the unsound interface**: Change `new` to return `Option<ColorId>`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:6
+msgid ""
+"**Add `unsafe fn new_unchecked(i: u8) -> ColorId`** to `ColorId` and its `# "
+"Safety` section."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:8
+msgid "Why can't `main` write `palette::ColorId(200)`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:18
+msgid "/// An index into a `Palette`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:20
+msgid "// Safety invariant: `self.0 < 16`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:23
+msgid "// TODO: Return `Option<ColorId>`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:31
+msgid "// SAFETY: `id.0 < 16`, by the invariant on `ColorId`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:41
+msgid "// TODO: Make `get` read out of bounds, without writing `unsafe`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:42
+msgid "\"{:06x}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:48
+msgid ""
+"**Walk through first:** \"A `palette` module with a `Palette` of 16 colors "
+"and a `ColorId(u8)` whose private field has the invariant `self.0 < 16`. "
+"`ColorId::new` just wraps the byte, and `Palette::get` reads the color with "
+"`get_unchecked`. `main` makes a palette and prints color 3.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:52
+msgid ""
+"**Answer is on the next slide** ([Solution](01-a-safe-colorid-new/01-"
+"solution.md)): `ColorId::new(200)` reads out of bounds; `new` returns "
+"`Option`, and `new_unchecked` asks the caller for `i < 16`; the field is "
+"private."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:57
+msgid ""
+"**Goal:** a constructor is where a type's safety invariant is set up, so a "
+"safe `new` must check, and an `unsafe fn new_unchecked` hands that check to "
+"the caller."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:61
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:62
+msgid "Hint: what does `new` check before it builds a `ColorId`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:63
+msgid ""
+"Bigger hint: `ColorId::new(200)` makes `get` read out of bounds. The UB is "
+"in `get`; the fault is in `new`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:65
+msgid ""
+"The same lesson as [`set_len`](../07-operation-vs-interface/02-set-len.md): "
+"building a struct is a safe operation, but other code trusts the value. The "
+"constructor is where the promise is made."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:68
+msgid ""
+"Hint for the last question: try it. What does the compiler say about the "
+"field?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:70
+msgid "If they say \"make `get` `unsafe`\": then who has to prove `id.0 < 16`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:71
+msgid ""
+"If they reach for `debug_assert!(i < 16)` in `new`: what's left of it in a "
+"release build?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:73
+msgid ""
+"Real-world version: [`File::from_raw_fd`](https://doc.rust-lang.org/std/os/"
+"fd/trait.FromRawFd.html#tymethod.from_raw_fd) just stores an integer, but "
+"it's `unsafe`. The `File` will `close()` that fd when dropped, so a safe "
+"version could close another component's fd: the C double-close bug. `std` "
+"calls this [I/O safety](https://doc.rust-lang.org/std/io/index.html#io-"
+"safety) (`OwnedFd`, `BorrowedFd`)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises/01-a-safe-colorid-new.md:80
+msgid ""
+"Other pairs like `new`/`new_unchecked`: [`NonZeroU32::new`](https://doc.rust-"
+"lang.org/std/num/struct.NonZero.html#method.new) and [`char::from_u32`]"
+"(https://doc.rust-lang.org/std/primitive.char.html#method.from_u32)."
+msgstr ""

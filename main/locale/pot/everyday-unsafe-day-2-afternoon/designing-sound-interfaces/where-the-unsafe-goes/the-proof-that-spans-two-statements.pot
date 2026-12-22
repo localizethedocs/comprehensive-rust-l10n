@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:1
+msgid "The Proof That Spans Two Statements"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:3
+msgid ""
+"[`as_bytes_mut`](https://doc.rust-lang.org/std/"
+"primitive.str.html#method.as_bytes_mut) hands out the bytes of a `str`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:5
+msgid "The `str` must be UTF-8 again when the borrow ends."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:6
+msgid "Which line does the proof depend on?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:9
+msgid "/// Uppercases the ASCII letters in `s`, in place.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:11
+msgid ""
+"// SAFETY: The loop below only turns ASCII bytes into ASCII bytes, so `s`\n"
+"    // is still valid UTF-8 when `bytes` goes away.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:24
+msgid ""
+"**Question:** students find the line the `SAFETY:` comment depends on: the "
+"safe `*b -= 32`, not the `as_bytes_mut` call. The answer is on [How Big "
+"Should an `unsafe` Block Be?](05-unsafe-block-size.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:28
+msgid ""
+"Ask: \"Which line does the `SAFETY:` comment depend on?\" The `*b -= 32`, a "
+"line of safe code with no `unsafe` near it. [How Big Should an `unsafe` "
+"Block Be?](05-unsafe-block-size.md) opens with it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:31
+msgid ""
+"Usual wrong answer: the `as_bytes_mut` line, because that's where the "
+"`unsafe` is. That line only hands out the bytes. What makes them UTF-8 again "
+"is the safe line that writes them."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:34
+msgid ""
+"Change that line to `*b = 0xFF` and it still compiles. The UB shows up "
+"later, in safe code that trusts `str` to be UTF-8."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:36
+msgid ""
+"The same thing happens with [`Vec::set_len`](https://doc.rust-lang.org/std/"
+"vec/struct.Vec.html#method.set_len) ([`set_len`'s Two Bullets](../../day1-"
+"afternoon/02-reading-a-safety-section/01-two-bullets.md)), in the other "
+"direction: its proof depends on the code that filled the elements before it. "
+"The usual wrong answer is to call `set_len` first and fill afterward. Its "
+"docs require the elements to be initialized already."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/04-proof-spans-statements.md:42
+msgid ""
+"In real code, call `str::make_ascii_uppercase`. The point is the shape of "
+"the proof."
+msgstr ""

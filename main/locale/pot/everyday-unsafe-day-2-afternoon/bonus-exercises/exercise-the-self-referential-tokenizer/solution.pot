@@ -1,0 +1,109 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:3
+msgid "`push_str` reallocated `text`. Moving `Tokens` was never the problem."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:4
+msgid "Store byte ranges, and slice `text` when asked."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:12
+msgid "// Byte ranges into `text`. No `unsafe`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:22
+msgid "/// Appends `line`, and tokenizes only the new part.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:28
+msgid "// `tok` is in `text`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:39
+msgid "\"let x = 1;\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:40
+msgid "\" y\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:40
+msgid "// Reallocates `text`: still fine.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:41
+msgid "\"let\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:41
+msgid "\"x\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:41
+msgid "\"=\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:47
+msgid ""
+"**Answer:** `push_str` reallocates `text`. Store byte ranges, and slice "
+"`text` when asked."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:50
+msgid ""
+"moving is fine. A `String` move copies the pointer, not the heap buffer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:51
+msgid ""
+"Trigger it: `t.push_line(&\" y\".repeat(100))`, then print `t.tokens()`. "
+"Every older token points into the freed buffer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:53
+msgid ""
+"The `SAFETY:` comment answers the wrong question: it rules out moves, not "
+"reallocation."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:55
+msgid ""
+"Not a fix: `Pin<Box<Tokens>>`. It keeps `Tokens` in place, but the bytes "
+"live in `text`'s buffer. Not a fix: `String::with_capacity`. It holds until "
+"one line is longer than you guessed."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:58
+msgid ""
+"Byte ranges into `text` need no `unsafe`, and survive both moves and "
+"reallocation. Often you don't need `Pin` at all."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:60
+msgid ""
+"the address subtraction is plain integer math on two addresses in the same "
+"`String`, so it needs no `unsafe`. Slicing `text` is bounds-checked."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/01-the-self-referential-tokenizer/01-solution.md:62
+msgid ""
+"the old `tokens()` returned `&[&str]`, tied to `&self`. Returning "
+"`&[&'static str]` would have been a second bug: a token that outlives "
+"`Tokens`."
+msgstr ""

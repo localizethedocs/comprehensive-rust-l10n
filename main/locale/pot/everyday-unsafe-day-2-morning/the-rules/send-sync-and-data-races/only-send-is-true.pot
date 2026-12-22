@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:1
+msgid "Only `Send` Is True"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:3
+msgid "The C docs allow one thread at a time."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:4
+msgid "`Sync` lets two threads call `line(&self)` at once."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:5
+msgid ""
+"Keep `Send`. Need sharing? [`Mutex<Parser>`](https://doc.rust-lang.org/std/"
+"sync/struct.Mutex.html#impl-Sync-for-Mutex%3CT%3E)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:10
+msgid ""
+"/// C docs: \"A parser may be used from any thread, but by one thread at a "
+"time.\"\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:17
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:20
+msgid "/* C call using `self.raw` */"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:24
+msgid ""
+"// SAFETY: The C library permits use from any thread, one thread at a time.\n"
+"// `Parser` exclusively owns `raw`, so sending a `Parser` sends the only "
+"path\n"
+"// to the C object.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:29
+msgid ""
+"// UNSOUND: two threads could then call `line(&self)` at the same time.\n"
+"// unsafe impl Sync for Parser {}\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:36
+msgid ""
+"**Answer:** only `Send`, because `Sync` lets two threads call `line(&self)` "
+"at once, then: need sharing? Use `Mutex<Parser>`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:39
+msgid ""
+"Answer to the question on [Making the Compiler Happy](03-compiler-happy.md): "
+"only `Send`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:41
+msgid "The C library's docs are what the `SAFETY:` comment rests on."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:42
+msgid ""
+"Why not `Sync`: with `Arc<Parser>`, `line(&self)` becomes callable from two "
+"threads at once. If every method that calls into C took `&mut self`, `Sync` "
+"would be sound, because a `&Parser` couldn't do anything."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/04-only-send.md:45
+msgid ""
+"Need sharing? `Mutex<Parser>` is [`Sync` as long as `Parser` is `Send`]"
+"(https://doc.rust-lang.org/std/sync/struct.Mutex.html#impl-Sync-for-"
+"Mutex%3CT%3E)."
+msgstr ""

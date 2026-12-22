@@ -1,0 +1,134 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:1
+msgid "Exercise: A Buffer for `read()`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:3
+msgid ""
+"Which `# Safety` bullet of [`Vec::set_len`](https://doc.rust-lang.org/std/"
+"vec/struct.Vec.html#method.set_len) does `read_up_to` break?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:6
+msgid "Fix `read_up_to` with no `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:7
+msgid "Implement `fill_up_to` with `spare_capacity_mut`, and no zeroing."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:9
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:9
+msgid "`Vec::set_len(new_len)` requires"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:11
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:11
+msgid "`new_len` must be less than or equal to `capacity()`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:12
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:12
+msgid "The elements at `old_len..new_len` must be initialized"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:17
+msgid "// Ported from C: `malloc(n)`, then `read(fd, buf, n)`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:21
+msgid "// SAFETY: `read` writes the bytes before anyone looks at them.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:27
+msgid ""
+"/// Simulates a C function: writes the first `k <= len` bytes of `dst`, and\n"
+"/// returns `k`.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// `dst` must be valid for writes of `len` bytes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:37
+msgid "// SAFETY: `i < k <= len`, and the caller guarantees `len` bytes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:38
+msgid "b'x'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:44
+msgid "\"call `c_fill` on the `Vec`'s spare capacity\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:48
+msgid "b\"hello\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:49
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:50
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:49
+msgid "// UB before your fix.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:56
+msgid ""
+"**Goal:** `set_len` needs initialized bytes first and `read` needs a "
+"reference, so only a raw-pointer API can fill spare capacity without zeroing."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:59
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:60
+msgid ""
+"Hint: read each bullet of [`Vec::set_len`](https://doc.rust-lang.org/std/vec/"
+"struct.Vec.html#method.set_len)'s `# Safety` section. Which ones must "
+"already be true at the call?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:63
+msgid ""
+"If they say \"`read` writes the bytes before anyone looks at them\": `Read` "
+"is a safe trait. What may a safe impl do with the buffer it's given?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:65
+msgid "If they move `set_len` after `read`: what does `read` write into, then?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:66
+msgid "Hint for the fix: how expensive is zeroing `n` bytes next to a syscall?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read.md:67
+msgid ""
+"Hint for `fill_up_to`: what does `c_fill` take? Does calling it create a "
+"reference to uninitialized memory?"
+msgstr ""

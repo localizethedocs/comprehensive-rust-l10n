@@ -1,0 +1,76 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:1
+msgid "Hand-Written Bindings"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:3
+msgid "Rust can't read C headers."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:4
+msgid "You declare each function yourself."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:5
+msgid "`unsafe extern`: \"I promise this matches.\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:6
+msgid "The compiler can't check that promise."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:10
+msgid "/// Opaque: only C knows what's inside.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:16
+msgid "// You promise these match `logparse.h`. Nothing checks it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:18
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:28
+msgid ""
+"**Point:** an `unsafe extern` block is a promise that each declaration "
+"matches C, and nothing checks it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:31
+msgid ""
+"Since the 2024 edition, an `extern` block must be written `unsafe extern`. "
+"The `unsafe` is on the block because the block itself is the unchecked "
+"promise."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:33
+msgid ""
+"Every function in it is `unsafe` to call by default. You can mark one `safe "
+"fn` if calling it can never cause UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:35
+msgid ""
+"Ask: \"Could any of these be `safe fn`?\" `lp_new` takes no arguments, and "
+"leaking its result is safe, so yes, if its docs agree. The other two take "
+"pointers that must be live, so no."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/01-hand-written-bindings.md:38
+msgid ""
+"The zero-sized private field makes `lp_parser` a type that Rust code can't "
+"construct or look inside. It's only ever used behind a pointer."
+msgstr ""

@@ -1,0 +1,129 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:1
+msgid "Exercise: Is Each Function Sound?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:3
+msgid "Part 1 of 3: label each function."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:4
+msgid "Does a caller need an `unsafe` block to call it?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:5
+msgid "Is it sound or unsound?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:9
+msgid "/// Returns the middle element.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:12
+msgid "// SAFETY: `v.len() / 2` is less than `v.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:15
+msgid "/// Returns element `i`, wrapping around at the end.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:18
+msgid "// SAFETY: `i % v.len()` is less than `v.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:21
+msgid ""
+"/// Returns elements `i` and `i + 1`.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that `i < v.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:28
+msgid "// SAFETY: The caller guarantees that `i` is in bounds.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:31
+msgid ""
+"/// Returns the last element.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that `v` is non-empty.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:38
+msgid ""
+"// SAFETY: The caller guarantees `v.len() >= 1`, so `v.len() - 1` is in\n"
+"    // bounds.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:48
+msgid ""
+"**Walk through first:** \"Four small functions, each reading a slice with "
+"`get_unchecked`. Two are safe: `midpoint` returns the middle element, and "
+"`wrapping_get` reads index `i % v.len()`. Two are `unsafe fn`s with `# "
+"Safety` sections: `pair_at` returns elements `i` and `i + 1`, and "
+"`last_unchecked` returns the last one. `main` is empty.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:53
+msgid ""
+"**Answer is on the next slide** ([Part 2: Cause UB from `main`](01-is-each-"
+"function-sound/01-cause-ub.md)): `midpoint` safe and unsound, `wrapping_get` "
+"safe and sound, `pair_at` `unsafe` and unsound, `last_unchecked` `unsafe` "
+"and sound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:58
+msgid ""
+"**Goal:** reading each `SAFETY:` comment as a claim to check, and seeing "
+"that safe vs `unsafe` and sound vs unsound are separate questions."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:61
+msgid ""
+"One function per cell of the safe/unsafe × sound/unsound grid. Don't tell "
+"the class that."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:63
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:64
+msgid ""
+"Hint: read each `SAFETY:` comment as a claim to check. Is there an input "
+"that makes it false?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:66
+msgid ""
+"If they say \"`wrapping_get` is unsound, try an empty slice\": what does `i "
+"% 0` do, and does that happen before or after the read?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:68
+msgid ""
+"If they say \"`pair_at` is sound, it's `unsafe`\": can a caller follow its "
+"`# Safety` section and still get UB?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound.md:70
+msgid ""
+"If they say \"`last_unchecked` underflows on `&[]`\": what did the caller "
+"promise?"
+msgstr ""

@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:1
+msgid "The Null Check That Vanished"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:3
+msgid "Linux `tun` driver, 2009."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:4
+msgid "Dereference first, null check second."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:5
+msgid "GCC deleted the check."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:10
+msgid "// Dereference...\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:11
+msgid "// ...then check. GCC deleted this.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:13
+msgid "// ...\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:20
+msgid ""
+"**Answer is on the next slide** ([The Same Thing in Rust](02-null-check-"
+"rust.md)): not a compiler bug: dereferencing null is UB in C, and GCC relied "
+"on that rule."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:24
+msgid ""
+"**Question:** students decide whether GCC deleting the `tun` null check is a "
+"compiler bug. The answer is on [The Same Thing in Rust](02-null-check-"
+"rust.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:28
+msgid ""
+"GCC reasoned: `tun` was just dereferenced, so it can't be null, so `if (!"
+"tun)` is always false."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:30
+msgid ""
+"With page zero mapped, the null dereference didn't crash, and the bug became "
+"an exploitable privilege escalation."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:32
+msgid ""
+"Ask: is this a compiler bug? Usual answer: yes. It isn't: the code broke a "
+"rule, and the compiler relied on it. [The Same Thing in Rust](02-null-check-"
+"rust.md) opens with that."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/01-null-check-c.md:35
+msgid "The kernel now builds with `-fno-delete-null-pointer-checks`."
+msgstr ""

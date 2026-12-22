@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:1
+msgid "In-Bounds Access"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:3
+msgid ""
+"[`add`](https://doc.rust-lang.org/std/primitive.pointer.html#method.add) and "
+"[`sub`](https://doc.rust-lang.org/std/primitive.pointer.html#method.sub) "
+"must stay in the allocation."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:6
+msgid "One past the end is allowed."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:7
+msgid "Nothing reads before `begin`. Which line is UB?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:10
+msgid "// Ported from C: `for (p = end - 1; p >= begin; --p) sum += *p;`\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:16
+msgid "// SAFETY: `begin <= p < end`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:26
+msgid ""
+"**Question:** students find the UB line even though nothing reads `begin - "
+"1`: the `sub` that computes it. The answer is on [The Bump Allocator](04-in-"
+"bounds/01-check-before-compute.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:30
+msgid ""
+"This was UB in C too: only one-past-the-end is allowed. C compilers rarely "
+"punish it. Rust's can, since it may assume `p >= begin` is always true."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:32
+msgid ""
+"Ask: \"Which line is the bug, if nothing reads `begin - 1`?\" The `sub` "
+"itself. Computing the pointer is the UB. [The Bump Allocator](04-in-bounds/"
+"01-check-before-compute.md) opens with the answer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:36
+msgid ""
+"Expected: the `p.sub(1)` in the loop, on its last step. Also the first "
+"`sub(1)`, when `buf` is empty."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:38
+msgid ""
+"Usual wrong answer: \"no line, since `begin - 1` is never dereferenced.\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:39
+msgid ""
+"Fix: step before reading, `while p > begin { p = p.sub(1); sum += *p; }`. "
+"Better: `buf.iter().rev().sum()`, with no `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds.md:41
+msgid ""
+"[`wrapping_sub`](https://doc.rust-lang.org/std/"
+"primitive.pointer.html#method.wrapping_sub) and [`wrapping_add`](https://"
+"doc.rust-lang.org/std/primitive.pointer.html#method.wrapping_add) don't have "
+"the in-bounds rule, for address math that's never dereferenced."
+msgstr ""

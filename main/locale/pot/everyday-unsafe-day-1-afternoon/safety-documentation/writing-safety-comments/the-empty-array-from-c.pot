@@ -1,0 +1,175 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:1
+msgid "The Empty Array from C"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:3
+msgid "C returns `(NULL, 0)` for \"no items\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:4
+msgid "Is this `SAFETY:` comment true for `(NULL, 0)`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:5
+msgid "Answer `as_slice`'s bullets one by one: they're rows 1-5 below."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:7
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:7
+msgid "`std::slice::from_raw_parts(data, len)` requires"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:9
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:9
+msgid "`data` is non-null and aligned, even if `len == 0`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:10
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:10
+msgid ""
+"`data` is valid for reads of `len * size_of::<T>()` bytes, in one allocation"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:11
+msgid "3"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:11
+msgid "`data` points to `len` initialized values of type `T`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:12
+msgid "4"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:12
+msgid "The memory isn't mutated for `'a` (except inside an `UnsafeCell`)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:13
+msgid "5"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:13
+msgid ""
+"`len * size_of::<T>()` is at most `isize::MAX`, with no address wraparound"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:16
+msgid "/// # Safety\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:17
+msgid "///\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:18
+msgid ""
+"/// The `slice::from_raw_parts` requirements: `data` is non-null and "
+"aligned\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:19
+msgid ""
+"/// (even if `len == 0`) and points to `len` initialized `u16`s in one\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:20
+msgid ""
+"/// allocation, nothing mutates them for `'a`, and `len * 2 <= isize::MAX`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:24
+msgid "/// Stands in for the C function.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:28
+msgid ""
+"// C: `const uint16_t *get_items(size_t *len);`\n"
+"//    \"Returns NULL and sets *len to 0 if there are no items.\"\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:31
+msgid "// SAFETY: `len` is a live `usize`, valid for writes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:33
+msgid ""
+"// SAFETY: `get_items` returns `len` initialized `u16`s that never change.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:40
+msgid ""
+"**Walk through first:** The C function `get_items` returns a pointer and "
+"writes the length. We call it, then pass both to `as_slice` from the last "
+"slide; each call has a one-line `SAFETY:` comment."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:43
+msgid ""
+"**Answer is on the next slide** ([Non-Null, Even for Zero](03-non-null-even-"
+"for-zero.md)): `(NULL, 0)` breaks bullet 1: non-null applies even for `len "
+"== 0`. The fix returns `&[]` when `ptr` is null."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:48
+msgid ""
+"**Question:** students find which of `as_slice`'s bullets `(NULL, 0)` "
+"breaks: non-null, even for `len == 0`. The answer is on [Non-Null, Even for "
+"Zero](03-non-null-even-for-zero.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:52
+msgid ""
+"`as_slice` is the function from [Answer Every Bullet](01-answer-every-"
+"bullet.md): a bare `from_raw_parts` call inside an `unsafe fn`. Its `# "
+"Safety` passes the five bullets of [`slice::from_raw_parts`](https://"
+"doc.rust-lang.org/std/slice/fn.from_raw_parts.html#safety) (rows 1-5 of the "
+"table) up to its caller."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:57
+msgid ""
+"Ask: \"Which of `as_slice`'s requirements does `(NULL, 0)` break?\" Give the "
+"class a minute."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:59
+msgid ""
+"Expected answer: non-null. `from_raw_parts` needs a non-null, aligned "
+"pointer even when `len == 0`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:61
+msgid ""
+"The usual wrong answer: \"Length zero means nothing is read, so the pointer "
+"doesn't matter.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/02-empty-array-from-c.md:63
+msgid ""
+"The one-line comment hid the question. [Non-Null, Even for Zero](03-non-null-"
+"even-for-zero.md) answers it, one line per bullet."
+msgstr ""

@@ -1,0 +1,207 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:1
+msgid "Who Has the \"Homework\" to prove it's correct?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:3
+msgid "Where"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:3
+msgid "Requires or keeps"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:3
+msgid "`# Safety` homework"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:3
+msgid "`// SAFETY:` homework"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:5
+msgid "`unsafe trait Buffer`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:5
+msgid "Requires `len() == as_slice().len()`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:5
+msgid ""
+"The trait's author: declare everything `last` (and any `T: Buffer` code) "
+"needs"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:5
+msgid "Every implementor, on their `unsafe impl`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:6
+msgid "`unsafe fn get_unchecked` in the trait"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:6
+msgid "Requires `i < self.len()`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:6
+msgid "The trait's author: declare everything implementations need"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:6
+msgid "Every caller, on their `unsafe {}`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:7
+msgid "`unsafe impl Buffer for Packet`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:7
+msgid "Keeps `Buffer`'s requirement"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:7
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:8
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:9
+msgid "None"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:7
+msgid "`Packet`'s author"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:8
+msgid "`unsafe {}` in `last`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:8
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:9
+msgid "Keeps the slice `get_unchecked`'s requirement"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:8
+msgid "The trait's author, using the implementor's promise"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:9
+msgid "`unsafe {}` in `Packet::get_unchecked`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:9
+msgid "`Packet`'s author, using the caller's promise"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:12
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// `len` must return `as_slice().len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:18
+msgid ""
+"/// # Safety\n"
+"    ///\n"
+"    /// `i` must be less than `self.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:24
+msgid "// ...\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:29
+msgid ""
+"// SAFETY: `n - 1 < n`, and implementors promise `n == as_slice().len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:37
+msgid ""
+"// SAFETY: `len` returns `self.data.len()`, the length of `as_slice()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:49
+msgid ""
+"// SAFETY: The caller promised `i < self.len()`, which is\n"
+"        // `self.data.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:59
+msgid ""
+"**Skip if behind.** It's the answer to the skippable [`unsafe` in a Trait]"
+"(04-trait-positions.md); if skipping, say: `unsafe` on a trait is homework "
+"for implementors, on a method for callers."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:62
+msgid ""
+"**Walk through first:** \"This is the same `Buffer` code with the blanks "
+"filled in: a `SAFETY:` comment in `last`, one on the `unsafe impl`, and one "
+"in `Packet::get_unchecked`. Read each against its row in the table.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:66
+msgid ""
+"**Answer:** `unsafe` on a trait is homework for implementors, on a method "
+"for callers, and an `unsafe {}` block for whoever wrote that body, then the "
+"compiler enforces that shape."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:70
+msgid "Answer to the question on [`unsafe` in a Trait](04-trait-positions.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:71
+msgid ""
+"`unsafe` on a trait is homework for implementors. `unsafe` on a method is "
+"homework for callers. An `unsafe {}` block, in any body, is homework for "
+"whoever wrote that body."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:74
+msgid "The compiler enforces the shape:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:75
+msgid ""
+"A plain `impl` of an `unsafe trait` is an error ([E0200](https://doc.rust-"
+"lang.org/error_codes/E0200.html))."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:77
+msgid ""
+"`unsafe impl` of a safe trait is an error too ([E0199](https://doc.rust-"
+"lang.org/error_codes/E0199.html))."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:79
+msgid ""
+"An impl can't make `get_unchecked` safe. It must stay `unsafe fn` ([E0053]"
+"(https://doc.rust-lang.org/error_codes/E0053.html))."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:81
+msgid ""
+"Since the [2024 edition](https://doc.rust-lang.org/edition-guide/rust-2024/"
+"unsafe-op-in-unsafe-fn.html), the body of an `unsafe fn` isn't an `unsafe` "
+"block. `Packet::get_unchecked` needs its own block and its own `SAFETY:` "
+"comment."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/05-trait-homework.md:85
+msgid ""
+"A safe method in a safe trait gets no promises from anyone. Any `unsafe {}` "
+"inside it must hold for every safe caller."
+msgstr ""

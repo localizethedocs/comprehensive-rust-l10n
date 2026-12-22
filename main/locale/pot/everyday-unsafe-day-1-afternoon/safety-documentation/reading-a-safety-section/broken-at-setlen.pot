@@ -1,0 +1,86 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:1
+msgid "Broken at `set_len`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:3
+msgid "Bullet 2: elements must already be initialized."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:4
+msgid "Broken at `set_len`, before `read` runs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:5
+msgid "What happens next doesn't matter."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:7
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:7
+msgid "`Vec::set_len(new_len)` requires"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:9
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:9
+msgid "`new_len` must be less than or equal to `capacity()`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:10
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:10
+msgid "The elements at `old_len..new_len` must be initialized"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:17
+msgid ""
+"// UNSOUND: `set_len` requires the first `n` elements to be initialized.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:19
+msgid "// `f` is caller-provided code, and it's allowed to read `v` first.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:27
+msgid ""
+"**Answer:** bullet 2 is broken at the `set_len` call, before `read` runs, "
+"then the takeaway: a precondition must hold at the call, and \"it gets "
+"overwritten soon\" doesn't count."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:31
+msgid ""
+"The contract is checked at the line that calls `set_len`. It was false "
+"there, so the program is already wrong."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:33
+msgid ""
+"`f` is any `Read` impl. Safe code is allowed to read the `&mut [u8]` it's "
+"given before writing it, so it would see uninitialized bytes as `u8`s."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/03-the-bullet-you-broke.md:35
+msgid ""
+"Even if `f` only writes, `v` claimed to hold `n` real `u8`s that didn't "
+"exist. Don't reason about \"it gets overwritten soon\"."
+msgstr ""

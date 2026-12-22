@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:1
+msgid "Welcome to Day 2"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:3
+msgid ""
+"Yesterday: contracts. Today: the rules behind \"valid\". By lunch, you can:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:5
+msgid "Say which bit patterns a type allows."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:6
+msgid "Initialize memory in stages with `MaybeUninit`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:7
+msgid "Stay sound when called code panics."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:8
+msgid "Tell language rules from library rules."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:9
+msgid "Unpack \"valid pointer\" into its parts."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:10
+msgid "Say what `&T` and `&mut T` promise."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:11
+msgid "Say what `Send` and `Sync` promise."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:12
+msgid "Give a reference a lifetime that's true."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:14
+msgid ""
+"Including 10 minute breaks, this session should take about 4 hours and 45 "
+"minutes. It contains:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:16
+msgid "Segment"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:16
+msgid "Duration"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:18
+msgid "Miri"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:18
+msgid "10 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:19
+msgid "The Rules"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:19
+msgid "4 hours and 30 minutes"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:24
+msgid ""
+"**Goal:** turn Day 1's word \"valid\" into rules students can check and "
+"write in a `SAFETY:` comment: validity, initialization, panics, library "
+"rules, pointers, references, `Send`/`Sync`, and lifetimes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:28
+msgid ""
+"Each rule today runs [the core loop from Day 1](../day1-afternoon/01-safety-"
+"documentation.md): find the `# Safety` section, answer it in a `SAFETY:` "
+"comment, then wrap it so the next caller doesn't have to."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:32
+msgid ""
+"Ask: \"Yesterday, what did 'valid pointer' mean?\" Collect answers. [The Raw "
+"Pointer Checklist](07-the-raw-pointer-checklist.md) turns them into a "
+"checklist mid-morning."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/00-welcome.md:35
+msgid ""
+"Every section has a \"who's at fault?\" question. Threads show up for the "
+"first time near the end."
+msgstr ""

@@ -1,0 +1,93 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:1
+msgid "The Sound `parse_kind`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:3
+msgid "At fault: `parse_kind`. Kind 3 isn't a valid `Kind`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:4
+msgid "Not a fix: a `_ =>` arm in `handle`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:5
+msgid "Check the byte, then build the value."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:6
+msgid "An unknown kind is an error, not UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:7
+msgid "No `unsafe` left."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:17
+msgid "// Sound: an unknown kind is an error, not UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:39
+msgid ""
+"**Answer:** `parse_kind` is at fault, then check the byte with `TryFrom` so "
+"an unknown kind is an error, not UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:42
+msgid ""
+"Answer to the question on [Parsing a Wire Protocol](05-wire-protocol.md): "
+"`parse_kind`, a safe function that a safe caller can make UB. The peer can "
+"send anything, and a `_ =>` arm after the `transmute` is too late."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:45
+msgid ""
+"The check usually compiles to one comparison, about the cost of C's bounds "
+"check."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:47
+msgid ""
+"The caller now decides what an unknown kind means: skip the message, or "
+"reject the connection."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:49
+msgid ""
+"Crates can derive this conversion, so you don't write the `match` by hand. "
+"With `zerocopy` 0.8 (`features = [\"derive\"]`; it needs the crate, so run "
+"it in a local crate), [`try_transmute!`](https://docs.rs/zerocopy/0.8/"
+"zerocopy/macro.try_transmute.html) checks the byte, and [`into_src()`]"
+"(https://docs.rs/zerocopy/0.8/zerocopy/error/"
+"struct.ValidityError.html#method.into_src) hands back the rejected `u8`:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:68
+msgid "// Sound: the derive checks the byte against the discriminants.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:74
+msgid "// Prints `Ok(Data) Err(3)`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:75
+msgid "\"{:?} {:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/06-try-from.md:79
+msgid ""
+"Thread: [_compile error > panic > UB_](../../day1-afternoon/05-resilient-"
+"code/06-ladder.md). An error value is as early as this can fail."
+msgstr ""

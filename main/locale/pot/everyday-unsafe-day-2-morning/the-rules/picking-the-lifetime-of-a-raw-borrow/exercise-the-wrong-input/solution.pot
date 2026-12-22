@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:3
+msgid "The result points into `cfg`, so tie it to `cfg`, not `key`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:4
+msgid "Give `as_ref` an owner argument, so `'a` is always a real borrow."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:17
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// `p` must point to a live `T` that nothing mutates while `owner` is "
+"borrowed.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:22
+msgid "// SAFETY: The caller upholds this function's `# Safety` section.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:27
+msgid ""
+"// Safety invariant: `raw` came from `Box::into_raw`. Only `Drop` frees it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:33
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:58
+msgid "\"user\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:33
+msgid "\"ferris\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:40
+msgid "// SAFETY: By the invariant on `raw`, nothing else frees it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:46
+msgid "// SAFETY: `cfg.raw` is live, by the invariant on `raw`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:51
+msgid ""
+"// SAFETY: `p` points into the config `cfg` owns, which lives and isn't\n"
+"    // mutated while `cfg` is borrowed.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:58
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:59
+msgid ""
+"// Before the fix, this compiled and read freed memory:\n"
+"    // let v = { let cfg = Config::load(); lookup(&cfg, \"user\") };\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:66
+msgid ""
+"**Answer:** tie the result to `cfg`, not `key`, and give `as_ref` an owner "
+"argument so `'a` is a real borrow."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:69
+msgid ""
+"The fix: `fn lookup<'c>(cfg: &'c Config, key: &str) -> Option<&'c str>`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:70
+msgid ""
+"Usual wrong answer: \"`'a` came from an input, so it's tied.\" It's tied to "
+"the _wrong_ input. `as_ref` accepts any `'a`, so the compiler couldn't tell."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:72
+msgid ""
+"Making `as_ref` take `owner: &'a O` ties `'a` to a real borrow. Then the "
+"wrong signature is a compile error."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:74
+msgid ""
+"with the new `as_ref`, the old signature `fn lookup<'a>(cfg: &Config, key: "
+"&'a str) -> Option<&'a str>` fails with \"explicit lifetime required in the "
+"type of `cfg`\". Try it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input/01-solution.md:77
+msgid ""
+"[`ptr.as_ref()`](https://doc.rust-lang.org/std/"
+"primitive.pointer.html#method.as_ref) and [`CStr::from_ptr`](https://"
+"doc.rust-lang.org/std/ffi/struct.CStr.html#method.from_ptr) have the same "
+"unbounded lifetime as the old `as_ref`. Pin the lifetime down right where "
+"you call them."
+msgstr ""

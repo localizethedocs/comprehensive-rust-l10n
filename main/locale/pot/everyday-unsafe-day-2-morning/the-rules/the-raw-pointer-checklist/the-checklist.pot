@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:1
+msgid "The Checklist"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:3
+msgid "\"Valid\" is a list, not a check."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:4
+msgid "Each `# Safety` bullet names some of it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:5
+msgid "What does `slice::from_raw_parts` ask for?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:7
+msgid "Property"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:7
+msgid "Seen in"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:7
+msgid "`slice::from_raw_parts(data, len)`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:9
+msgid "Non-null"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:9
+msgid "[The logger](../../day1-morning/06-fixing-an-unsound-logger.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:9
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:10
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:11
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:12
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:13
+msgid "?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:10
+msgid "Live"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:10
+msgid "[Dangling `String`](01-non-null-and-live.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:11
+msgid "Aligned"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:11
+msgid "[Packed header](02-aligned.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:12
+msgid "Initialized"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:12
+msgid "[`MaybeUninit`](03-initialized.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:13
+msgid "In bounds"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:13
+msgid ""
+"[Bump](04-in-bounds/01-check-before-compute.md), [provenance](04-in-bounds/"
+"04-provenance.md)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:24
+msgid ""
+"**Question:** students fill in what `slice::from_raw_parts` requires for "
+"each row, including non-null when `len == 0`. The answer is on [What "
+"`from_raw_parts` Asks For](06-from-raw-parts.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:28
+msgid ""
+"Ask: \"Fill in the last column. What does `from_raw_parts` need for each row?"
+"\" [What `from_raw_parts` Asks For](06-from-raw-parts.md) has the [docs' "
+"answers](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html#safety)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/05-checklist.md:31
+msgid ""
+"The tricky row: non-null even if `len == 0`. Usual wrong answer: \"an empty "
+"slice can't read anything, so null is fine.\""
+msgstr ""

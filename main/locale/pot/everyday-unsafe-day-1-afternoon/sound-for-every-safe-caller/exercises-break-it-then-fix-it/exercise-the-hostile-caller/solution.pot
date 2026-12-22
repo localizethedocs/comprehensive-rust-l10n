@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:3
+msgid ""
+"A panicking `f` causes a double drop. With `n > len`, `set_len` also breaks "
+"its contract on every call."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:5
+msgid "Fix: `set_len(0)` first, and the real length last. A panic now leaks."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:9
+msgid ""
+"/// Inserts `n` new elements, made by calling `f`, at the front of `v`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:14
+msgid ""
+"// SAFETY: `0 <= capacity`, and there are no elements in `0..0`. From here\n"
+"    // on, a panic in `f` leaks the elements instead of dropping them "
+"twice.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:18
+msgid "// SAFETY: The capacity is at least `len + n`, so both ranges fit.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:21
+msgid "// SAFETY: `i < n <= capacity`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:24
+msgid ""
+"// SAFETY: `len + n <= capacity`. Slots `0..n` were written by the loop,\n"
+"    // and slots `n..len + n` hold the old elements.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:28
+msgid "/// The same, with no `unsafe`. `splice` handles a panicking `f`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:44
+msgid ""
+"**Walk through first:** `set_len(0)` moves to the top, and the real "
+"`set_len` to the end. Below, `prepend_with_splice` does the same job with no "
+"`unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:47
+msgid ""
+"**Answer:** a panicking `f` causes a double drop, and with `n > len` "
+"`set_len` breaks its contract anyway. Fix: `set_len(0)` first and the real "
+"length last, or use `splice`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:51
+msgid ""
+"with the fix, a panic in `f` leaks every element. Leaking is safe; Day 2's "
+"[Fix: A Guard](../../../../day2-morning/05-panics-leaks-and-drop-guarantees/"
+"05-guard.md) shows a guard, `std::mem::DropGuard`, that sets the length "
+"instead."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:54
+msgid ""
+"Miri reports the double drop in the original, and the leak in the fix. It "
+"doesn't report the early `set_len` when nothing panics. The contract still "
+"says it's wrong."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:57
+msgid ""
+"Empty `v`, `n = 0`, and `T = ()` are fine. `n = usize::MAX` panics in "
+"`reserve` (\"capacity overflow\") before any `unsafe` runs. A panic is not "
+"UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:59
+msgid ""
+"The false comment: \"Slots `0..n` are filled below.\" It cites a later write "
+"as evidence. With `n > len`, some of the new elements `len..len + n` are "
+"uninitialized at the call: the `read()` buffer bug from [Broken at `set_len`]"
+"(../../../02-reading-a-safety-section/03-the-bullet-you-broke.md) "
+"(`set_len(n)` before `read_exact` fills the buffer) again, even if nothing "
+"panics."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:65
+msgid ""
+"With `n <= len`, `set_len`'s bullets (1: `new_len <= capacity()`; 2: "
+"elements `old_len..new_len` initialized) hold, but slots `0..n` are copies "
+"of elements that also live further along. A panic exposes it: with `[\"a\", "
+"\"b\", \"c\"]` and `n = 1`, the slots are `[a, a, b, c]` when `f` panics, "
+"and unwinding drops `a` twice."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:70
+msgid ""
+"Not a fix: moving `set_len(len + n)` after the loop. A panic then leaves "
+"length 3 and slots `[a, a, b]`: still a double drop."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/07-exercises/01-the-hostile-caller/01-solution.md:72
+msgid ""
+"Not a fix: \"`f` must not panic\" in the docs. `f` is the caller's safe code."
+msgstr ""

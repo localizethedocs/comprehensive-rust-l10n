@@ -1,0 +1,109 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:1
+msgid "Fix: A Guard"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:3
+msgid ""
+"[`DropGuard`](https://doc.rust-lang.org/std/mem/struct.DropGuard.html) runs "
+"a closure on return _and_ during unwinding. Requires Rust 1.100."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:5
+msgid "Its closure sets the length right."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:6
+msgid "C++: RAII for exception safety."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:13
+msgid ""
+"// SAFETY: `0 <= capacity`, and there are no elements in `0..0`. If the\n"
+"    // guard never ran, we'd leak.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:16
+msgid ""
+"// `g.0` is the `Vec`, and `g.1` is `kept`: slots `0..kept` hold the kept\n"
+"    // elements.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:19
+msgid "// SAFETY: Slots `0..kept` are initialized, and `kept <= capacity`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:24
+msgid "// SAFETY: `i < len`, and slot `i` hasn't been read yet.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:27
+msgid "// SAFETY: `g.1 <= i`, and slot `g.1` was already moved out.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:32
+msgid "// `g` is dropped here, or during unwinding, and sets the length.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:37
+msgid ""
+"**Point:** a guard's closure sets the length right even during unwinding, "
+"but the `set_len(0)` fallback is what keeps it sound."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:40
+msgid ""
+"One change from [Fix: Leak Instead](04-leak-instead.md): the final `set_len` "
+"moved into a `DropGuard`'s closure, so it also runs when `keep` panics."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:42
+msgid ""
+"`DropGuard::new(value, closure)` derefs to `value`, so the loop uses `g.0` "
+"and `g.1` directly. When `g` drops, the closure gets `value` back."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:44
+msgid ""
+"On a panic, the kept elements stay in the `Vec`. Only the unread tail leaks."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:45
+msgid ""
+"`set_len(0)` stays as the fallback: the guard makes the result better, but "
+"soundness doesn't depend on it running. That's the point of [Don't Count on "
+"a Destructor](06-no-destructor.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:48
+msgid ""
+"It runs on a `?` early return too. [`DropGuard::dismiss`](https://doc.rust-"
+"lang.org/std/mem/struct.DropGuard.html) returns the value without running "
+"the closure, for all-or-nothing updates: the [Rust 1.100 announcement]"
+"(https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/) rolls back a `Vec` if "
+"any parse fails, and dismisses the guard on success."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:53
+msgid ""
+"Before Rust 1.100, write the guard by hand: a small struct holding `&mut "
+"Vec` and `kept`, whose `Drop` calls `set_len`. Or use the `scopeguard` crate."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees/05-guard.md:55
+msgid ""
+"`std`'s `retain` works this way. Its guard also moves the unread tail down, "
+"so nothing leaks at all."
+msgstr ""

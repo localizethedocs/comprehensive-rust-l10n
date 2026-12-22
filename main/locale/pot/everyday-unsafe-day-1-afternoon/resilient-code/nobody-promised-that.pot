@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:1
+msgid "Nobody Promised That"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:3
+msgid "Your code broke it. The docs never said \"non-empty\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:4
+msgid "The `SAFETY:` comment relied on today's behavior, not the interface."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:5
+msgid "Fix: check, or get the promise written down."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:10
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:27
+msgid "\"default\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:12
+msgid "// Check:\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:21
+msgid ""
+"/// Returns the configured names.\n"
+"    ///\n"
+"    /// # Safety-usable invariant\n"
+"    ///\n"
+"    /// The returned `Vec` is never empty.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:30
+msgid "// Or get the promise written down, and cite it:\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:34
+msgid ""
+"// SAFETY: Relies on the safety-usable invariant of `config::names`: the\n"
+"    // `Vec` is never empty, so index 0 is in bounds.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:43
+msgid ""
+"**Walk through first:** Two fixes. First, `primary_name` returns an `Option` "
+"from `.first().cloned()`. Second, `config::names` documents a `# Safety-"
+"usable invariant` (never empty), and the `SAFETY:` comment cites it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:47
+msgid ""
+"**Answer:** your code, because its `SAFETY:` comment relied on today's "
+"behavior, not a documented promise, then check it, or get the guarantee "
+"written into the docs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:51
+msgid ""
+"Answer to the question on [A Minor Version Bump?](04-minor-version-bump.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:52
+msgid ""
+"A patch release is just another future edit, like a new target. The "
+"`SAFETY:` comment was true on the day it was written."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:54
+msgid ""
+"If the check matters for performance, ask `config` to document the "
+"guarantee. One convention for this is a `# Safety-usable invariant` section "
+"on the safe function. Then a breaking change to it is a semver break, and "
+"the `SAFETY:` comment can cite it. The second block shows both halves."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/05-nobody-promised-that.md:58
+msgid ""
+"A proof that reads another function's body is fragile for the same reason: "
+"the body can change without its docs changing."
+msgstr ""

@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:1
+msgid "Delete Half of `truncate`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:3
+msgid "Same operation, different interface."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:4
+msgid "Delete the \"only shrinks\" check."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:5
+msgid "`truncate(100)` now grows `len`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:6
+msgid "`Vec`'s `get` and `Drop` trust `len`: unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:17
+msgid "// Deleted: `if len >= self.len { return; }`\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:19
+msgid "// Can now grow `len` past the initialized values.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:21
+msgid ""
+"// SAFETY: `i < old_len`, so the value is initialized, and it's no\n"
+"            // longer counted by `len`, so nothing else will drop it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:32
+msgid ""
+"**Walk through first:** \"The same `truncate`, with the early-return check "
+"deleted. Everything else is unchanged.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:35
+msgid ""
+"**Answer:** same operation, different interface: `truncate` only shrinks, so "
+"no caller can break `len`, then delete that check and it's an unsound safe "
+"`set_len`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:39
+msgid ""
+"Answer to the question on [`truncate` Writes the Same Field](03-"
+"truncate.md): the operation is the same field write. The interface differs: "
+"`truncate` only shrinks, so no caller can break `len`. Delete that check, "
+"and it's a safe `set_len`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:43
+msgid ""
+"Nothing in `truncate` itself goes wrong: the loop is empty when `len` grows. "
+"The UB happens later, in `get`, indexing, or `Drop`, which all trust `len`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:45
+msgid ""
+"This `truncate` is now the safe `set_len` (`self.len = new_len`, no check) "
+"from [`set_len` Is Just a Field Write](02-set-len.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:47
+msgid ""
+"Ask: what if we deleted the drop loop instead? Then removed values are "
+"leaked: never dropped. That's a bug, but leaking is safe. [Leaking Is Safe]"
+"(../../day2-morning/05-panics-leaks-and-drop-guarantees/01-leaking-is-"
+"safe.md) comes back to this."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/04-delete-half.md:51
+msgid "Other code trusts `len`, so every write to `len` is part of the proof."
+msgstr ""

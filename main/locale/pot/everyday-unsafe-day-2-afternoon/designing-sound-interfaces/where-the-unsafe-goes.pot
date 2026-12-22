@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:1
+msgid "Where the `unsafe` Goes"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:3
+msgid "C hands the callback seven pointers."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:4
+msgid "Every dereference needs an `unsafe` block."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:5
+msgid "Seven identical `SAFETY:` comments: crying wolf."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:21
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:22
+msgid "// SAFETY: C passes a valid record that lives until we return.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:24
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:26
+msgid ""
+"// SAFETY: Each field is a NUL-terminated string that lives until we "
+"return.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:28
+msgid "// ...five more like these.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:29
+msgid "\"{host:?} {app:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:36
+msgid ""
+"**Goal:** students discharge a precondition once, hand back the proof in a "
+"type, and keep an `unsafe` unchecked version only where it's needed. "
+"**Arc:** seven pointers, seven `SAFETY:` comments → one `unsafe` constructor "
+"→ a type that checks for itself → a checked/unchecked pair → a proof that "
+"rests on a safe line → how big a block → make preconditions checkable → "
+"exercises."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:42
+msgid ""
+"Each block is correct, and each comment is true. That's the problem: a "
+"reviewer reads the same proof seven times, and stops reading by the third."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:44
+msgid ""
+"Crying wolf: when `unsafe` is everywhere, the one block that needs attention "
+"doesn't stand out."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:46
+msgid ""
+"Ask: \"Where is the precondition actually stated?\" Once, in the C library's "
+"docs for the callback. The goal is to discharge it once, in one place."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:48
+msgid ""
+"`lp_record` now has its real fields, so it needs `#[repr(C)]` ([Struct "
+"Layout](01-abi/03-struct-layout.md))."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes.md:50
+msgid ""
+"Each `SAFETY:` comment answers [`CStr::from_ptr`'s requirements](https://"
+"doc.rust-lang.org/std/ffi/struct.CStr.html#method.from_ptr)."
+msgstr ""

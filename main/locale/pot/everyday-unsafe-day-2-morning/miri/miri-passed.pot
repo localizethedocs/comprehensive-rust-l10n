@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:1
+msgid "Miri Passed"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:3
+msgid "`third` has one test, and it passes under Miri."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:4
+msgid "Is `third` sound?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:7
+msgid "/// Returns the third element of `v`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:9
+msgid "// SAFETY: The tests pass under Miri.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:22
+msgid ""
+"**Question:** students work out that a clean Miri run doesn't make `third` "
+"sound. The answer is on [Miri Only Checks Your Tests](02-only-your-tests.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:25
+msgid "Press Miri: the test passes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:26
+msgid "Ask: \"Is `third` sound?\" Then: \"Is that `SAFETY:` comment a proof?\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:27
+msgid "Usual wrong answer: \"Miri would have caught it.\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:28
+msgid "Hint if needed: what does `third` need from `v`? Who checks it?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/01-miri/01-miri-passed.md:29
+msgid ""
+"Same lesson as [Write the Fourth Test](../../day1-morning/05-unsafe-vs-"
+"unsound/08-exercises/02-write-the-fourth-test.md) (green tests don't prove "
+"soundness), now with Miri in the loop."
+msgstr ""

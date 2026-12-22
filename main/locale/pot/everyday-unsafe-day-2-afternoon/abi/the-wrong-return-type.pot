@@ -1,0 +1,86 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:1
+msgid "The Wrong Return Type"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:3
+msgid "C's `size_t` is Rust's `usize`, not `i32`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:4
+msgid "C's `int` is `c_int`, not `bool`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:5
+msgid "Both mistakes pass tests on x86-64."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:6
+msgid "Both are UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:11
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:12
+msgid ""
+"// Wrong: C's `strlen` returns `size_t`. Nothing checks this declaration.\n"
+"    // fn strlen(s: *const c_char) -> i32;\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:16
+msgid ""
+"// C: `int lib_has_data(void);` returns 1, 0, or -1 on error.\n"
+"    // fn lib_has_data() -> bool; // UB when it returns -1.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:22
+msgid ""
+"// SAFETY: `lib_has_data` has no preconditions, per its C documentation.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:34
+msgid ""
+"**Point:** a wrong return type in an `extern` declaration compiles and "
+"passes tests, but it's UB: bind `size_t` as `usize` and `int` as `c_int`, "
+"never `bool`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:38
+msgid ""
+"`strlen` as `i32`: on x86-64 the result comes back in a 64-bit register, and "
+"`i32` reads the low half. Every test with a short string passes. It's still "
+"UB, and it gives wrong answers for long strings and on other targets."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:41
+msgid ""
+"`bool` has exactly two valid values, 0 and 1. The day C returns -1, the "
+"program holds an invalid `bool`, which is UB immediately, not when it's used."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:43
+msgid ""
+"The fix for `int` results: bind `c_int` and convert with a `match`, like "
+"`has_data`. Ask: \"What should `lp_feed` return?\" (`c_int`, which it does.)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi/02-wrong-return-type.md:45
+msgid ""
+"[Compile error > panic > UB](../../day1-afternoon/05-resilient-code/06-"
+"ladder.md): none of these mistakes is a compile error, which is the argument "
+"for [generating the bindings](05-generate-them.md)."
+msgstr ""

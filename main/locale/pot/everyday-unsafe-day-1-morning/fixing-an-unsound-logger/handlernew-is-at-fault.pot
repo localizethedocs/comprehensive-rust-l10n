@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:1
+msgid "`Handler::new` Is at Fault"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:3
+msgid "At fault: `Handler::new`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:4
+msgid "It accepted a pointer `log` can't check."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:5
+msgid "Blame goes where the promise was made."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:7
+msgid "Code"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:7
+msgid "What it did"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:9
+msgid "`make_handler`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:9
+msgid "Passed a pointer to a local"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:10
+msgid "`Handler::new`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:10
+msgid "Accepted it: a safe `fn` takes anything"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:11
+msgid "`log`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:11
+msgid "Used it after it dangled: UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:16
+msgid ""
+"**Answer:** `Handler::new`, a safe `fn` that accepted a pointer `log` can't "
+"check, then blame goes where the promise was made, not where the UB happens."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:19
+msgid ""
+"Answer to the question on [A Safe `Handler::new`](05-a-safe-handler-new.md): "
+"`Handler::new` is unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:21
+msgid ""
+"`log` can't check the pointer, and making every `log` call `unsafe` would be "
+"absurd. The pointer came in through `new`, so that's where the promise has "
+"to be made."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:24
+msgid ""
+"`make_handler` isn't at fault this time: it made a safe call, and safe code "
+"that only calls sound interfaces is never at fault for UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:26
+msgid ""
+"The fixes are the same: [Fix 1](02-fix-1-stay-safe.md) (`Handler<'a>` "
+"holding a `&'a mut Logger`) or [Fix 2](03-fix-2-make-handler-new-unsafe.md) "
+"(`unsafe fn new` with a `# Safety` section), even though its body has no "
+"unsafe operation."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:30
+msgid ""
+"Blame goes where the promise was made, not where the UB happens. "
+"`Vec::set_len` is the same shape: see [`set_len` Is Just a Field Write](../"
+"07-operation-vs-interface/02-set-len.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/06-handler-new-is-at-fault.md:33
+msgid "**Bridge to next:** What if the promise is about a type's fields?"
+msgstr ""

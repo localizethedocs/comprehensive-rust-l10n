@@ -1,0 +1,112 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:1
+msgid "Library vs Language Invariants"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:3
+msgid "A `bool` holding 2 breaks the language."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:4
+msgid "A `str` that isn't UTF-8 breaks a library."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:5
+msgid "Both are bugs. They fail at different times."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:7
+msgid "Language invariant"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:7
+msgid "Library invariant"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:9
+msgid "Example"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:9
+msgid "`bool` is 0 or 1"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:9
+msgid ""
+"[`str` is UTF-8](https://doc.rust-lang.org/std/primitive.str.html#invariant)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:10
+msgid "Set by"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:10
+msgid "The compiler"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:10
+msgid "The type's docs"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:11
+msgid "When broken"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:11
+msgid "UB immediately"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:11
+msgid "UB later, where code relies on it"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:18
+msgid ""
+"**Goal:** students tell a language rule (broken: UB at once) from a library "
+"rule (broken: UB later, elsewhere), and know privacy is where soundness is "
+"decided. **Arc:** two kinds of rule → non-UTF-8 `str`: who's at fault? → UB "
+"later, in safe code → your type's rules → a safe `set_head` → privacy is the "
+"boundary → trusting a dependency → exercises."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:24
+msgid ""
+"Language invariants are the validity rules from [Type Validity](03-type-"
+"validity.md). The compiler assumes them everywhere, all the time."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:27
+msgid ""
+"Library invariants are what a type's safe API relies on. Breaking one "
+"doesn't do anything by itself. The library is then allowed to cause UB "
+"later, and you don't know where."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:30
+msgid ""
+"A `str` that isn't UTF-8 isn't UB on the spot. But any `str` method may now "
+"cause UB, so treat it as a bug just as serious."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:32
+msgid ""
+"Ask: \"Name a library invariant from C++.\" Expected: a `std::set` stays "
+"sorted, a `std::string`'s `c_str()` ends in `\\0`, a `string_view` points "
+"into a live buffer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants.md:35
+msgid "Your own types get library invariants too: that's most of this section."
+msgstr ""

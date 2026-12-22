@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:1
+msgid "`unsafe` Is Only for Memory Safety"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:3
+msgid "`unsafe` means: misuse can cause UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:4
+msgid "Not for application rules."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:5
+msgid "Other bugs: `Result`, `panic!`, or types."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:6
+msgid ""
+"`unsafe fn connect()`'s `# Safety`: \"Call this at most once per program.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:8
+msgid "A second `connect()` call..."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:8
+msgid "Tool"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:10
+msgid "Returns an error"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:10
+msgid "`Result<Connection, AlreadyOpen>`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:11
+msgid "Stops the program"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:11
+msgid "`panic!`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:12
+msgid "Can't be written"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:12
+msgid "A type that can only be built once"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:17
+msgid ""
+"**Answer:** no: a second `connect` breaks an application rule, not a "
+"language rule, then `unsafe` is only for UB; use `Result`, `panic!`, or "
+"types for other bugs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:21
+msgid ""
+"Answer to the question on [A Dangerous `connect`](04-memory-safety-only.md): "
+"no. Opening two connections may be a serious bug, but no rule of the "
+"language is broken. That's an application invariant."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:24
+msgid ""
+"`unsafe` here is crying wolf: callers write `SAFETY:` comments that have "
+"nothing to do with memory, and reviewers learn to skim them."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/05-memory-safety-only.md:26
+msgid ""
+"Instead: return an error on a second call, or panic, or make a type that can "
+"only be created once."
+msgstr ""

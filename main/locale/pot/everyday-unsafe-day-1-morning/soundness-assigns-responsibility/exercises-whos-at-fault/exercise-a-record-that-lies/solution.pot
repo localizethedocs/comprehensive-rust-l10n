@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:3
+msgid ""
+"The liar: `fn size(&self) -> usize { 100 }`. `write_record` writes 36 bytes "
+"past `buf`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:5
+msgid "At fault: `write_record`. It trusted a safe trait's docs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:6
+msgid "Fix 1 checks. Fix 2 makes implementors promise."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:8
+msgid "Fix 1, the better one:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:12
+msgid "/// How many bytes `write` produces. At most 64.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:14
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:35
+msgid ""
+"/// Writes the record into `out`, which is exactly `size()` bytes long.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:17
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:38
+msgid "/// Writes `r` into `buf`, and returns the bytes written.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:20
+msgid "// Panics if `size()` lies: a bug, not UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:26
+msgid "Fix 2:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:29
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// Implementors must ensure that `size` returns at most 64.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:33
+msgid "/// How many bytes `write` produces.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:42
+msgid "// SAFETY: `n <= 64`, by the `# Safety` section of `Record`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:47
+msgid "// SAFETY: `size` always returns 4.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:61
+msgid ""
+"**Walk through first:** \"Two versions. Fix 1 keeps the safe trait, and "
+"replaces `get_unchecked_mut` with checked slicing, `&mut buf[..r.size()]`. "
+"Fix 2 makes `Record` an `unsafe trait` with a `# Safety` section, so the "
+"`u32` impl becomes an `unsafe impl` with a `SAFETY:` comment.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:66
+msgid ""
+"**Answer:** `size` returning 100 overflows `buf`, and `write_record` is at "
+"fault; fix it with a checked slice, or make `Record` an `unsafe trait`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:69
+msgid ""
+"with Fix 2, the liar has to write `unsafe impl`, and its `SAFETY:` comment "
+"can't be true. Blame moves to the impl."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:71
+msgid ""
+"Fix 2 is crying wolf here. It's worth it only when the check is expensive, "
+"or impossible, like [`Size32`](../../03-size32.md) (\"implementors must be "
+"exactly 4 bytes\", which `write_to` relies on)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:74
+msgid ""
+"At fault: `write_record`. Its `SAFETY:` comment cites a safe trait's docs. "
+"Like [`Eq`](../../02-eq-can-lie.md) (a `Liar` whose `eq` returns `false`), a "
+"safe trait's rules can be broken by safe code."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:77
+msgid ""
+"Usual wrong answer: \"the impl broke the documented rule\". That's a logic "
+"bug. A safe impl can't be at fault for UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:79
+msgid ""
+"Hint if needed: one fix is a check, the other makes `Record` an `unsafe "
+"trait`, with a `# Safety` section and a `SAFETY:` comment on the impl."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:81
+msgid "Fix 1: `&mut buf[..n]`. One comparison. Prefer it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:82
+msgid ""
+"Fix 2: an `unsafe trait`, like [`Size32`](../../03-size32.md). Now the liar "
+"must write `unsafe impl`, and its `SAFETY:` comment is false, so the fault "
+"moves to it. The cost: every implementor writes `unsafe` to save one "
+"comparison."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:86
+msgid ""
+"What isn't a fix: \"at most 64\" in bold in the docs, or a `debug_assert!`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:87
+msgid ""
+"In `std`: [`ExactSizeIterator::len`](https://doc.rust-lang.org/std/iter/"
+"trait.ExactSizeIterator.html) is safe and can lie, so `unsafe` code can't "
+"trust it. [`TrustedLen`](https://doc.rust-lang.org/std/iter/"
+"trait.TrustedLen.html#safety) (unstable) is the `unsafe trait` version."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies/01-solution.md:92
+msgid ""
+"**Bridge to next:** (afternoon) How do you read and write those promises "
+"precisely?"
+msgstr ""

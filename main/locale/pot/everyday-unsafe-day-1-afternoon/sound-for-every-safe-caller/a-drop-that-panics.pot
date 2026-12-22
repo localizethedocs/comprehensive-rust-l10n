@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:1
+msgid "A `Drop` That Panics"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:3
+msgid "`T`'s `Drop` runs inside `clear_bad`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:4
+msgid "It panics before `set_len(0)`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:5
+msgid "Unwinding drops `\"a\"` a second time."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:8
+msgid "/// Drops every element of `v`, keeping its buffer.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:11
+msgid ""
+"// SAFETY: `x` is a live `T`, and `set_len(0)` below stops anyone\n"
+"        // from dropping it again.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:15
+msgid "// SAFETY: `0 <= capacity()`, and there are no elements in `0..0`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:23
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:30
+msgid "\"boom\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:24
+msgid "\"surprise\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:30
+msgid "\"a\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:31
+msgid ""
+"// Dropping \"boom\" panics before `set_len(0)` runs. `v` still has length "
+"2,\n"
+"    // so unwinding drops \"a\" a second time: a double free.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:40
+msgid ""
+"**Skip if behind.** Day 2 covers drops that panic; it goes with [A Generic "
+"Type](04-generic-type.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:42
+msgid ""
+"**Walk through first:** Same `clear_bad`. `Bomb` wraps a `String` and its "
+"`Drop` panics on `\"boom\"`; `main` clears a `Vec` holding `\"a\"`, then "
+"`\"boom\"`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:45
+msgid ""
+"**Answer:** a panicking `Drop` stops `set_len(0)` from running, so unwinding "
+"drops earlier elements twice, then the takeaway: set the length first, "
+"because leaking is safe."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:49
+msgid "Answer to the question on [A Generic Type](04-generic-type.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:50
+msgid ""
+"`T` is the caller's code. Its `Drop` runs in the middle of your function, "
+"and can do anything safe code can, including panic."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:52
+msgid ""
+"The second `SAFETY:` comment is fine. The first one assumed `set_len(0)` "
+"always runs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:54
+msgid ""
+"Fix: call `v.set_len(0)` first. A panic then leaks the remaining elements, "
+"and leaking is safe. `Vec::truncate` and `Vec::clear` set the length first, "
+"for this reason."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:57
+msgid ""
+"If asked: a panic while already unwinding aborts the process. Here, "
+"unwinding drops `v` again: first \"a\" (the double free, which is already "
+"UB), then \"boom\", whose `Drop` panics a second time and aborts."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/06-sound-for-every-safe-caller/05-drop-that-panics.md:60
+msgid ""
+"Zero-sized types break code that divides by `size_of::<T>()` or expects a "
+"pointer to move after `add(1)`. This course doesn't cover them further."
+msgstr ""

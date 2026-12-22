@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:1
+msgid "When No Lifetime Fits"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:3
+msgid "`ctime` returns one buffer for the whole process."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:4
+msgid "No lifetime says \"until anyone calls again\"."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:5
+msgid "Copy the result out. Better: `ctime_r`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:11
+msgid "// On most 64-bit targets. Real code uses the `libc` crate.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:13
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:14
+msgid ""
+"/// Returns a static buffer that the next `ctime` call overwrites, from\n"
+"    /// any caller on any thread. Returns null on error.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:18
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// No other thread may call `ctime`, `asctime`, or `localtime` during this\n"
+"/// call.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:24
+msgid "// SAFETY: `&t` points to a valid `time_t`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:29
+msgid ""
+"// SAFETY: `p` is a non-null C string, valid until the next `ctime` call,\n"
+"    // and the caller guarantees none happens before we finish copying it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:37
+msgid ""
+"**Point:** when one buffer is shared by the whole process, no lifetime fits: "
+"copy the result out, or use `ctime_r`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:40
+msgid ""
+"The buffer is shared by every caller in the process, including C code and "
+"other crates. `&mut self` can't help: there's no `self` to borrow."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:42
+msgid ""
+"Copying out fixes the lifetime. It doesn't fix the race with other threads, "
+"so the function stays `unsafe`, with a `# Safety` section."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:44
+msgid ""
+"`ctime_r` writes into a buffer you pass in. With it, a safe wrapper is "
+"possible. Better still, use a Rust time crate."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/05-no-lifetime-fits.md:46
+msgid "Cut candidate if time is short."
+msgstr ""

@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises.md:1
+msgid "Bonus Exercises"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises.md:3
+msgid "More practice, for after class or if you finish early."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises.md:4
+msgid ""
+"A Safe `ColorId::new` (after [Operation vs Interface](07-operation-vs-"
+"interface.md))"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises.md:6
+msgid ""
+"A Sentinel Search (after [Soundness Assigns Responsibility](08-soundness-"
+"assigns-responsibility.md))"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises.md:11
+msgid ""
+"**Goal:** more practice finding the code at fault and fixing it: a "
+"constructor that must check its input, and `unsafe` code that trusted a "
+"caller's `Ord`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/09-bonus-exercises.md:14
+msgid ""
+"Exercises that didn't fit in class. Point students here at the end of the "
+"day, as homework."
+msgstr ""

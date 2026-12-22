@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:1
+msgid "Check Before You Compute"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:3
+msgid "`add` first, compare later: too late."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:4
+msgid "The out-of-bounds `add` was already UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:5
+msgid "Compare sizes, then `add`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:9
+msgid ""
+"// Safety invariant: `next` and `end` point into (or one past the end of)\n"
+"    // the same allocation, and `next <= end`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:20
+msgid ""
+"// SAFETY: `size <= end - next` (checked above), so by the invariant on\n"
+"        // the fields, `next + size` stays within the allocation or one past "
+"it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:30
+msgid ""
+"**Answer:** no, the out-of-bounds `add` was already UB and the compiler may "
+"delete the check, then: compare sizes first, then `add`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:33
+msgid ""
+"Answer to the question on [The Bump Allocator](01-check-before-compute.md): "
+"no. By the time it compares, the UB has happened, and the compiler may "
+"assume `new <= end` and delete the check."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:36
+msgid ""
+"A huge `size` can also wrap the address around, so the check passes anyway."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:37
+msgid ""
+"The C version, `if (next + size > end)`, has the same bug. Compare sizes: "
+"`size > end - next`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/02-check-before-compute.md:39
+msgid ""
+"The `SAFETY:` comment on [The Bump Allocator](01-check-before-compute.md), "
+"\"checked right below\", is the tell: a check after the `unsafe` can't be "
+"its proof."
+msgstr ""

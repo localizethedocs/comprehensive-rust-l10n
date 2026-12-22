@@ -1,0 +1,137 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:1
+msgid "Soundly reading a slice"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:3
+msgid "The same operation each time: get the first element."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:4
+msgid "Which are sound?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:5
+msgid "Which are `unsafe` to call?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:14
+msgid "// SAFETY: The `assert!` above guarantees `0 < x.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:17
+msgid "/// The caller must pass a non-empty slice.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:20
+msgid "// SAFETY: The docs say `x` must be non-empty.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:23
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that `x` is non-empty.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:28
+msgid "// SAFETY: The caller guarantees `0 < x.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:36
+msgid ""
+"**Walk through first:** \"Four functions. `first_index` indexes `x[0]`. "
+"`first_or_assert` asserts `x` isn't empty, then calls `get_unchecked(0)`. "
+"`first_unchecked_safe` has a doc comment saying non-empty, and calls "
+"`get_unchecked(0)`. `first_unchecked` is an `unsafe fn` whose `# Safety` "
+"says non-empty.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:41
+msgid ""
+"**Answer is on the next slide** ([Safe, Checked, or `unsafe fn`](06-safe-"
+"checked-or-unsafe-fn.md)): only `first_unchecked_safe` is unsound (a doc "
+"comment on a safe `fn` binds nobody); only `first_unchecked` is `unsafe` to "
+"call."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:46
+msgid ""
+"**Question:** students place four reads of `x[0]` in the safe/`unsafe` × "
+"sound/unsound grid (only `first_unchecked_safe` is unsound). The answer is "
+"on [Safe, Checked, or `unsafe fn`](06-safe-checked-or-unsafe-fn.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:50
+msgid "Place each function in the grid:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:52
+msgid "Interface"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:52
+msgid "Sound"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:52
+msgid "Unsound"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:54
+msgid "Safe"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:54
+msgid "`first_index`, `first_or_assert`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:54
+msgid "`first_unchecked_safe`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:55
+msgid "`unsafe`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:55
+msgid "`first_unchecked`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:57
+msgid ""
+"`first_index` and `first_or_assert` both panic on an empty slice. A panic is "
+"a bug, not UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:59
+msgid ""
+"Usual wrong answer: \"`first_unchecked_safe` is sound, its docs say non-"
+"empty\". `first_unchecked_safe(&[])` is safe to call, and reads out of "
+"bounds. Its doc comment isn't a `# Safety` section on an `unsafe fn`, so the "
+"compiler can't make callers read it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:63
+msgid ""
+"[Safe, Checked, or `unsafe fn`](06-safe-checked-or-unsafe-fn.md) opens with "
+"the answer."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/05-soundly-reading-a-slice.md:65
+msgid ""
+"Usual question: \"can an `unsafe fn` be unsound?\" Yes, if its `# Safety` "
+"section misses a requirement. That's the empty cell."
+msgstr ""

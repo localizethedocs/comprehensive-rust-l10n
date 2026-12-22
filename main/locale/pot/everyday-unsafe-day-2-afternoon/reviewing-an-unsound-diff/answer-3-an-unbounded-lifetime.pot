@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:1
+msgid "Answer 3: An Unbounded Lifetime"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:3
+msgid "`'static` says forever. Nothing ties it to the memory."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:4
+msgid "And `from_ptr` is safe, so callers needn't read the doc comment."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:5
+msgid "Best fix: borrow from whatever owns the memory."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:8
+msgid "/// Caller must pass a pointer valid for reads of `len` elements.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:10
+msgid "// SAFETY: The caller passes a valid pointer, as documented above.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:18
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:18
+msgid "// Use after free, and no `unsafe` in sight.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:25
+msgid ""
+"**Answer:** a `main` that drops the `Vec` and then reads the slice, a use-"
+"after-free with no `unsafe`, then the takeaway: borrow from whatever owns "
+"the memory."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:29
+msgid ""
+"In the PR this is how record fields were returned \"without copying\": C's "
+"strings only live until the callback returns, and `'static` says forever."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:31
+msgid ""
+"Two bugs: a safe function with a precondition in its doc comment, and a "
+"lifetime that isn't tied to anything."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:33
+msgid ""
+"Not a fix: `fn from_ptr<'a, T>(..) -> &'a [T]`. Still safe, and now the "
+"caller picks `'a`, which can still be `'static`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:35
+msgid ""
+"Sound but fragile: `unsafe fn` with that signature, like "
+"[`slice::from_raw_parts`](https://doc.rust-lang.org/std/slice/"
+"fn.from_raw_parts.html#caveat). Inference may pick a lifetime that's far too "
+"long."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/06-unbounded-lifetime-answer.md:38
+msgid ""
+"Best: borrow from whatever owns the memory, like `Record::host(&self) -> &'a "
+"CStr` in [One `unsafe` Constructor](../03-where-the-unsafe-goes/01-one-"
+"unsafe-constructor.md)."
+msgstr ""

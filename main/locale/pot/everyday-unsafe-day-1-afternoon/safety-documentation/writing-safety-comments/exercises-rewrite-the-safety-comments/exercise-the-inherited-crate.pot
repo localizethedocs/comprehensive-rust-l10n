@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:1
+msgid "Exercise: The Inherited Crate"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:3
+msgid ""
+"The author has been laid off. Add a `SAFETY:` comment to each `unsafe` block."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:4
+msgid ""
+"Read each callee's `# Safety` first: [`slice::get_unchecked`](https://"
+"doc.rust-lang.org/std/primitive.slice.html#method.get_unchecked) and "
+"[`str::from_utf8_unchecked`](https://doc.rust-lang.org/std/str/"
+"fn.from_utf8_unchecked.html#safety)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:8
+msgid "Stuck on one? Find a record that causes UB, then fix the code."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:11
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:8
+msgid ""
+"/// Returns the name in a record: one length byte, then that many bytes of\n"
+"/// UTF-8 name. Records come from a file on disk.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:17
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:15
+msgid "// Block 1\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:21
+msgid "// Block 2\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:22
+msgid "// Block 3\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:26
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:29
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:30
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:26
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:29
+msgid "b\"\\x05alice\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:32
+msgid ""
+"**Walk through first:** `record_name` parses one record: a length byte, then "
+"that many name bytes. Three numbered `unsafe` blocks read the length byte, "
+"slice out the name, and turn it into a `&str`, with checks in between."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:36
+msgid ""
+"**Goal:** justifying each `unsafe` block from the callee's `# Safety`, and "
+"spotting a precondition (UTF-8 bytes from a file) that nothing checks."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:39
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:40
+msgid ""
+"Hint: for each block, what does the callee require, and which line checks it?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:42
+msgid "Bigger hint for block 2: can `1 + len` overflow?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:43
+msgid "Hint: one block's requirement isn't checked anywhere in `record_name`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:44
+msgid ""
+"Bigger hint: a record like `[2, 0xFF, 0xFF]` makes a `&str` that isn't UTF-8."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:46
+msgid ""
+"If they say \"The file format says names are UTF-8\": is a file a contract, "
+"or input?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:48
+msgid ""
+"If they say \"The caller passes a valid record\": what does the caller of a "
+"safe `fn` promise?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:50
+msgid ""
+"If they add a doc comment saying \"`rec` must hold UTF-8\": who has to read "
+"a safe `fn`'s docs?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:52
+msgid ""
+"If they're stuck on the fix: does `from_utf8_unchecked` have a checked "
+"version?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate.md:54
+msgid ""
+"Nothing breaks when the bad `&str` is made. It breaks later, when something "
+"like `chars()` trusts it. Day 2's [Library vs Language Invariants](../../../"
+"day2-morning/06-library-vs-language-invariants.md) calls this a library "
+"invariant."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:3
+msgid "Blocks 1 and 2: the checks above them."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:4
+msgid ""
+"Block 3, `from_utf8_unchecked(name)`, can't be justified: it's the bug. Use "
+"`str::from_utf8`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:14
+msgid ""
+"// SAFETY: `get_unchecked` requires `0 < rec.len()`. Checked just above.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:19
+msgid ""
+"// SAFETY: `get_unchecked` requires `1 + len <= rec.len()`. Checked just\n"
+"    // above, and `1 + len <= 256` can't overflow.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:21
+msgid ""
+"// Block 2\n"
+"    // Block 3 was `unsafe { str::from_utf8_unchecked(name) }`. No "
+"`SAFETY:`\n"
+"    // comment is true there: the bytes come from a file, and nothing "
+"checked\n"
+"    // them. Use the checked version.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:30
+msgid "b\"\\x02\\xff\\xff\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:36
+msgid ""
+"**Walk through first:** Same function: blocks 1 and 2 now have `SAFETY:` "
+"comments, block 3 is replaced by `str::from_utf8(name).ok()`, and `main` "
+"adds a bad record."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:40
+msgid ""
+"**Answer:** blocks 1 and 2 are justified by the checks above them. Block 3 "
+"has no evidence, so use `str::from_utf8`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:43
+msgid ""
+"Blocks 1 and 2 are justified by the checks right above them. Block 2 also "
+"needs \"`1 + len` can't overflow\": `len` is at most 255."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:45
+msgid ""
+"Block 3 has no evidence. A record like `[2, 0xFF, 0xFF]` makes a `&str` that "
+"isn't UTF-8."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:47
+msgid ""
+"Usual wrong answer: \"The file format says names are UTF-8.\" A file is "
+"input, not a contract. Another: \"The caller passes a valid record.\" "
+"`record_name` is safe, so the caller promised nothing."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:50
+msgid ""
+"Not a fix: a doc comment saying \"`rec` must hold UTF-8\" on a safe `fn`. "
+"Fix: `str::from_utf8(name).ok()`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:52
+msgid ""
+"blocks 1 and 2 don't need `unsafe` either: `rec.first()?` and `rec.get(1..1 "
+"+ len)?` do the same checks. Once each block has a proof, ask whether the "
+"`unsafe` still earns its place."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:55
+msgid ""
+"the alternative is an `unsafe fn` whose `# Safety` says the name must be "
+"UTF-8. That moves the check to every caller, who also can't trust the file."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/03-writing-safety-comments/07-exercises/02-the-inherited-crate/01-solution.md:57
+msgid ""
+"**Bridge to next:** And when you're the one asking, how do you write the "
+"contract?"
+msgstr ""

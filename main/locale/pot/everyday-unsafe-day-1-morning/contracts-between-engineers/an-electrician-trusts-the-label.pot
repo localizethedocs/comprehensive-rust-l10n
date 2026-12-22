@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:1
+msgid "An Electrician Trusts the Label"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:3
+msgid ""
+"The electrician follows electrical code. The equipment they use and install "
+"is certified to operate within parameters. They trust an equipment "
+"manufacturer to correctly label a circuit breaker."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:7
+msgid "Who"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:7
+msgid "Follows"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:7
+msgid "Trusts"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:9
+msgid "Electrician"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:9
+msgid "Electrical code"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:9
+msgid "The breaker's label"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:14
+msgid ""
+"**Point:** nobody re-checks every part: they trust the label, and a wrong "
+"label is the labeler's fault."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:17
+msgid ""
+"Nobody re-tests every part they install. They check the label, and the label "
+"is a promise from someone else."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:19
+msgid ""
+"If a breaker labeled 20 A trips at 40 A, whose fault is the fire? The "
+"manufacturer's, not the electrician's."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:21
+msgid ""
+"Ask: what's the \"label\" you trust most at work? (Usually: documentation.)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/01-electrician.md:22
+msgid "[A Stack of Contracts](02-stack.md) is the same table, for software."
+msgstr ""

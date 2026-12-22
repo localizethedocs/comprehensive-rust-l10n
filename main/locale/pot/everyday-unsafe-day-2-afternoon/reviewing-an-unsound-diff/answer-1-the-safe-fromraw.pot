@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/02-safe-from-raw-answer.md:1
+msgid "Answer 1: The Safe `from_raw`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/02-safe-from-raw-answer.md:3
+msgid "Safe caller: `Buffer::from_raw(ptr::null_mut(), 1)`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/02-safe-from-raw-answer.md:4
+msgid "`drop` frees a pointer `Box` never allocated."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/02-safe-from-raw-answer.md:5
+msgid "The bug is in `from_raw`. It must be `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/02-safe-from-raw-answer.md:16
+msgid ""
+"/// Takes ownership of a buffer from `Box<[u8]>`, without copying it.\n"
+"    ///\n"
+"    /// # Safety\n"
+"    ///\n"
+"    /// `ptr` and `len` must be the pointer and length of a `Box<[u8]>` "
+"that\n"
+"    /// was released with `Box::into_raw`. The caller must not use or free "
+"it\n"
+"    /// afterward.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/02-safe-from-raw-answer.md:30
+msgid ""
+"// SAFETY: By the `# Safety` section of `from_raw`, the only\n"
+"        // constructor, `ptr` came from a `Box<[u8]>` of `len` bytes, and "
+"the\n"
+"        // `Buffer` owns it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/02-safe-from-raw-answer.md:43
+msgid ""
+"**Answer:** any pointer that didn't come from `Box<[u8]>`, like "
+"`ptr::null_mut()`, then the takeaway: the precondition belongs where the "
+"pointer enters, so `from_raw` must be `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/02-safe-from-raw-answer.md:47
+msgid ""
+"The `unsafe` block is in `drop`, but the bug is in `from_raw`. The "
+"precondition belongs where the pointer enters, in a `# Safety` section "
+"saying where `ptr` must come from: [`Box`'s memory layout](https://doc.rust-"
+"lang.org/std/boxed/index.html#memory-layout) is what makes a `Box::into_raw` "
+"pointer safe to hand back."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/02-safe-from-raw-answer.md:52
+msgid ""
+"Not a fix: a doc comment saying \"only pass pointers from `Box`\". Safe "
+"functions can't have preconditions."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/02-safe-from-raw-answer.md:54
+msgid ""
+"Not a fix: checking `ptr.is_null()`. Non-null is one item on "
+"[`Box::from_raw`'s list](https://doc.rust-lang.org/std/boxed/"
+"struct.Box.html#method.from_raw), not the whole list."
+msgstr ""

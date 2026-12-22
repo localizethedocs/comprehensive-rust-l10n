@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:1
+msgid "`Cell` and `RefCell`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:3
+msgid "`Cell<T>`: get and set through `&self`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:4
+msgid "`RefCell<T>`: borrows checked at run time."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:5
+msgid "No `unsafe`. C++ calls this `mutable`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:12
+msgid "// Filled in on first use.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:21
+msgid "// Mutation through `&self`, with no `unsafe`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:29
+msgid ""
+"**Point:** `Cell` and `RefCell` mutate behind `&self` with no `unsafe`, like "
+"C++ `mutable`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:32
+msgid ""
+"Story: caching a hash inside a `&self` method, the job C++ gives `mutable`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:33
+msgid ""
+"`Cell` never hands out a reference to its contents, only copies in and out. "
+"So nobody can hold a `&u64` while it changes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:35
+msgid ""
+"`RefCell` hands out references, and panics if a `borrow_mut` overlaps "
+"another borrow. Thread: [_compile error > panic > UB_](../../../day1-"
+"afternoon/05-resilient-code/06-ladder.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/01-cell-refcell.md:38
+msgid ""
+"Ask: \"Can two threads share a `Name`?\" No: `Cell` isn't `Sync`. That's "
+"[`Send`, `Sync`, and Data Races](../../09-send-sync-and-data-races.md)."
+msgstr ""

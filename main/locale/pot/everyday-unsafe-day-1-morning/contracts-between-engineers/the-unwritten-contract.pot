@@ -1,0 +1,85 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:1
+msgid "The Unwritten Contract"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:3
+msgid "Production isn't full of heap overflows."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:4
+msgid "Every team stored the decompressed size."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:5
+msgid "The contract lived in people's heads."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:9
+msgid "// Written by whoever compressed the data.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:22
+msgid ""
+"**Skip if behind.** Part of the LZO chain, which returns in the afternoon's "
+"\"A Precondition Nobody Can Check\"; if skipping, say: a contract that lives "
+"only in people's heads can't be reviewed."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:25
+msgid ""
+"**Walk through first:** \"A `blob` struct stores `decompressed_len` and "
+"`compressed_len` before the data. The caller `malloc`s `decompressed_len` "
+"bytes and passes that buffer to the trusting `lzo1x_decompress`.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:28
+msgid ""
+"**Answer is on the next slide** ([Writing the Contract Down](08-writing-it-"
+"down.md)): a new format without the size, or an untrusted "
+"`decompressed_len`: `dst` is too small, a heap overflow with no compiler "
+"warning."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:33
+msgid ""
+"**Question:** students work out what breaks the unwritten \"store the size "
+"next to the data\" contract: a new format without the size, or a size from "
+"an untrusted file. The answer is on [Writing the Contract Down](08-writing-"
+"it-down.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:38
+msgid ""
+"The header never says \"store the size next to the data\". Teams found that "
+"out, and passed it on by word of mouth."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:40
+msgid ""
+"Ask: what goes wrong? A new teammate writes a new file format without the "
+"size. Or `decompressed_len` comes from an untrusted file."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:42
+msgid ""
+"Either way, the result is a heap overflow, with no warning from the "
+"compiler. [Writing the Contract Down](08-writing-it-down.md) opens with that."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/04-contracts-between-engineers/07-unwritten.md:44
+msgid ""
+"A contract existed. It just wasn't written anywhere a reviewer could check."
+msgstr ""

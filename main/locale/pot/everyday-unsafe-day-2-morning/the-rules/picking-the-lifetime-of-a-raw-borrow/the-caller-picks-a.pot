@@ -1,0 +1,86 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:1
+msgid "The Caller Picks `'a`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:3
+msgid "`'a` is only in the output, so nothing limits it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:4
+msgid "Here, `'a` is `'static`. `x` isn't."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:5
+msgid "At fault: the caller's `SAFETY:` comment."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:6
+msgid "Better API: tie `'a` to something real."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:9
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// `p` must point to a live `u32` for all of `'a`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:13
+msgid "// SAFETY: The caller guarantees `p` points to a live `u32` for `'a`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:21
+msgid ""
+"// SAFETY: (wrong) `x` is live, but `'a` is `'static` here, and `x`\n"
+"        // doesn't live that long.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:25
+msgid "// println!(\"{r}\"); // Use after the end of `x`'s scope.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:31
+msgid ""
+"**Answer:** the caller picks `'a`, here `'static`, so its `SAFETY:` comment "
+"is at fault, then: tie `'a` to an input."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:34
+msgid ""
+"Answer to the question on [The Unbounded Lifetime](01-unbounded.md): the "
+"caller picks `'a`. The compiler accepts any lifetime the caller's code "
+"needs, here `'static`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:37
+msgid ""
+"Who's at fault? The caller's `SAFETY:` comment, which never checked how long "
+"`'a` would be."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:39
+msgid ""
+"[`ptr.as_ref()`](https://doc.rust-lang.org/std/"
+"primitive.pointer.html#method.as_ref) and [`CStr::from_ptr`](https://"
+"doc.rust-lang.org/std/ffi/struct.CStr.html#method.from_ptr) return unbounded "
+"lifetimes too."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/02-caller-picks.md:43
+msgid ""
+"Fix: take the lifetime from an input. For example, a method on an owner, `fn "
+"get(&self) -> &u32`, ties the result to the borrow of `self`."
+msgstr ""

@@ -1,0 +1,94 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:1
+msgid "Zero-Cost Wrapper Trick"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:3
+msgid "Zero-cost wrapper trick"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:5
+msgid ""
+"Zero-cost wrapper to turn an `unsafe` deferred init API into a safe one:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:10
+msgid "// ensures the no-op `assume_init_mut` inlines\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:12
+msgid ""
+"// Could be defined here or perhaps be an `extern fn`.\n"
+"    /// # Safety\n"
+"    ///\n"
+"    /// `p` must be valid for aligned writes of a `Foo`. If it is,\n"
+"    /// `fill_in_inner` initializes every field of `*p`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:17
+msgid "// Swap the stub for a body that Run and Miri can execute.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:18
+msgid "/* ... */"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:24
+msgid "// SAFETY: `val.as_mut_ptr()` is valid for aligned writes\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:26
+msgid ""
+"// SAFETY: `fill_in_inner`'s `# Safety` promises it initialized every\n"
+"    // field of `Foo`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:37
+msgid ""
+"**Point:** wrap the fragile raw-pointer API in the best shape, so one "
+"function holds the `unsafe` and every caller is safe."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:40
+msgid ""
+"Now, if you're given an implementation that requires `unsafe` to use "
+"properly, you can actually wrap it in the preferred form."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:42
+msgid ""
+"This means there's a single `unsafe` location that must review the impl of "
+"`fill_in_inner` to ensure it actually does the init."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:45
+msgid ""
+"`fill_in_inner` is the fragile `fill_in(*mut Foo)` from [Fair: Takes a Raw "
+"Pointer](08-fair-shape.md). Every call site used to repeat the same two "
+"`unsafe` blocks; now one function does."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:48
+msgid ""
+"Stacking: the [Best shape](10-best-shape.md)'s `&mut MaybeUninit` discharges "
+"the inner function's \"valid for writes\", and its documented promise to "
+"initialize discharges `assume_init_mut`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/13-zero-cost-wrapper-trick.md:51
+msgid ""
+"Ask: \"Where does a reviewer look now?\" At this one function, and at "
+"`fill_in_inner`'s documentation."
+msgstr ""

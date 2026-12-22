@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:1
+msgid "Exercise: A Stack of Numbers"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:3
+msgid "`as_slice` trusts one invariant. Which fields does it cover?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:4
+msgid ""
+"Which methods let a safe caller break it? Fix each one: an `unsafe fn` with "
+"a `# Safety` section, or a check."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:6
+msgid "Is any `unsafe` here for no reason?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:10
+msgid "/// A stack of up to `capacity` numbers.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:13
+msgid ""
+"// Every slot holds a number. The length of `data` is the capacity.\n"
+"    // `len` says how many are in use.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:16
+msgid "// Safety invariant: `len <= data.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:51
+msgid "// SAFETY: `len <= data.len()`, by the invariant on `len`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:61
+msgid ""
+"**Skip if behind.** `set_len` and `truncate` already made the point on "
+"`Vec`; if skipping, say: every method that writes a field the invariant "
+"names is part of the proof. The bridge question is at the bottom of its "
+"Solution."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:64
+msgid ""
+"**Walk through first:** \"`Stack` holds a boxed slice `data` and a `len`, "
+"with the invariant `len <= data.len()`. Then seven small methods that build "
+"or change it: `with_capacity`, `from_parts`, `push`, `set_len`, `truncate`, "
+"an `unsafe fn clear`, and `replace_storage`. Last, `as_slice`, the one "
+"`unsafe` block, which trusts the invariant.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:69
+msgid ""
+"**Answer is on the next slide** ([Solution](01-a-stack-of-numbers/01-"
+"solution.md)): `set_len` and `from_parts` become `unsafe fn` (or check), "
+"`replace_storage` clamps `len`, and `clear` doesn't need `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:74
+msgid ""
+"**Goal:** reviewing a type like `Vec`: find every method that can break the "
+"safety invariant `as_slice` relies on, fix each one, and spot `unsafe` that "
+"isn't needed."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:78
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:79
+msgid "Hint: the invariant names some fields. Which methods write any of them?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:80
+msgid "Hint: for each method, try to pick arguments that break the invariant."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:81
+msgid ""
+"If they say \"`push` writes `len`, so it needs `unsafe`\": what does the "
+"first line of `push` do when the stack is full?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:83
+msgid ""
+"If they say \"`replace_storage` doesn't touch `len`\": which fields does the "
+"invariant name? See [The Renovation](../../05-unsafe-vs-unsound/06-"
+"renovation.md): a new safe method broke an invariant that an untouched "
+"`unsafe` block relied on."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:87
+msgid ""
+"Hint for the last question: for each `unsafe fn`, is there a call that "
+"breaks the invariant?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:89
+msgid ""
+"If they make `as_slice` an `unsafe fn`: who would have to prove the "
+"invariant, and can they see it?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:91
+msgid ""
+"If they add a doc comment to `set_len`: does a safe caller have to read it?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises/01-a-stack-of-numbers.md:92
+msgid ""
+"Bigger hint: look up which of [`Vec`'s methods](https://doc.rust-lang.org/"
+"std/vec/struct.Vec.html) with the same names are `unsafe`."
+msgstr ""

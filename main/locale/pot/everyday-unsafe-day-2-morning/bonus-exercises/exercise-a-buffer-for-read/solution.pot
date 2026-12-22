@@ -1,0 +1,124 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:3
+msgid ""
+"`set_len(n)` requires bytes `0..n` to be initialized already. They weren't."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:4
+msgid "`read` needs a `&mut [u8]`, so zero the buffer first."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:5
+msgid "`c_fill` takes a raw pointer, so call it first, then `set_len`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:11
+msgid "// Cheap next to the `read` itself.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:16
+msgid ""
+"/// Simulates a C function: writes the first `k <= len` bytes of `dst`, and\n"
+"/// returns `k`.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// `dst` must be valid for writes of `len` bytes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:26
+msgid "// SAFETY: `i < k <= len`, and the caller guarantees `len` bytes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:27
+msgid "b'x'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:34
+msgid ""
+"// `&mut [MaybeUninit<u8>]`: no promise.\n"
+"    // SAFETY: `spare` has room for at least `n` bytes, so its pointer is "
+"valid\n"
+"    // for writes of `n` bytes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:38
+msgid ""
+"// SAFETY: `c_fill` initialized bytes `0..k`, and `k <= n <= capacity`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:44
+msgid "b\"hello\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:45
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:46
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:52
+msgid ""
+"**Answer:** zero the buffer for `read`; for `c_fill`, pass the spare "
+"capacity's pointer, then `set_len`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:55
+msgid ""
+"the two halves of the answer are the same rule: no reference to "
+"uninitialized bytes. `read` needs one, and `c_fill` doesn't."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:57
+msgid ""
+"`Read::read_buf` (unstable) is the zero-copy version of `read`. Mention it "
+"only if asked."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:59
+msgid ""
+"[`set_len`](https://doc.rust-lang.org/std/vec/"
+"struct.Vec.html#method.set_len) requires that the elements at "
+"`old_len..new_len` are _already_ initialized. The contract was broken before "
+"`read` ran."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:62
+msgid ""
+"`read` takes `&mut [u8]`, so it gets a reference to uninitialized bytes. "
+"`Read` is a safe trait: an implementation may read the buffer first."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:64
+msgid ""
+"Usual wrong fix: move `set_len` after `read`. You still need a `&mut [u8]` "
+"for `read` to write into, and that's the same uninitialized memory."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:66
+msgid ""
+"Zeroing is the right fix here: it's cheap next to a syscall. For the zero-"
+"copy version, `src.take(n as u64).read_to_end(&mut buf)` handles the spare "
+"capacity inside `std`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/11-bonus-exercises/01-a-buffer-for-read/01-solution.md:69
+msgid ""
+"`c_fill` is different: it takes a raw pointer, so no reference to "
+"uninitialized memory exists. Here, `set_len` _after_ the call is correct."
+msgstr ""

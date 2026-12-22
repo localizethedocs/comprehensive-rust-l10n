@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:1
+msgid "How Long Must It Stay Valid?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:3
+msgid "`Handler::new` is an `unsafe fn` now."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:4
+msgid "`make_handler` writes a `SAFETY:` comment."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:5
+msgid "Check it against the `# Safety` section."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:7
+msgid "`handler.rs`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:18
+msgid ""
+"/// Creates a handler that logs to `*logger`.\n"
+"    ///\n"
+"    /// # Safety\n"
+"    ///\n"
+"    /// - `logger` must point to a live `Logger` for as long as the\n"
+"    ///   `Handler` exists.\n"
+"    /// - Nothing else may use `*logger` while a `Handler` method runs.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:26
+msgid ""
+"// SAFETY: The caller promised `logger` points to a live `Logger`,\n"
+"        // and nothing else uses it during this call.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:29
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:53
+msgid "\"handler started\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:40
+msgid "`main.rs`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:64
+msgid ""
+"// SAFETY: `&mut logger` points to a live `Logger`, and nothing else\n"
+"    // uses it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:71
+msgid "\"request 1\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:78
+msgid ""
+"**Walk through first:** \"On top, `Handler::new` from Fix 2: an `unsafe fn` "
+"with two `# Safety` bullets. Below, `make_handler` makes a local `Logger`, "
+"calls `Handler::new(&mut logger)` with a `SAFETY:` comment, and returns the "
+"handler. `main` calls `make_handler` and logs once.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:82
+msgid ""
+"**Answer is on the next slide** ([A Safe `Handler::new`](05-a-safe-handler-"
+"new.md)): no: the comment checked \"live\" but skipped \"for as long as the "
+"`Handler` exists\", so `make_handler` is at fault."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:87
+msgid ""
+"**Question:** students find the requirement the caller's `SAFETY:` comment "
+"forgot: how long. The answer is on [A Safe `Handler::new`](05-a-safe-handler-"
+"new.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:91
+msgid ""
+"Ask: is `make_handler`'s `SAFETY:` comment right? Usual wrong answer: \"yes, "
+"`&mut logger` is a valid pointer\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:93
+msgid ""
+"Expected answer: no. `new` asked for \"for as long as the `Handler` "
+"exists\". The comment checked \"live\" and skipped \"how long\". `logger` is "
+"dropped when `make_handler` returns, the `Handler` still points to it, and "
+"`log` uses it after that: UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:97
+msgid ""
+"`Handler::new` is `unsafe` and documented, so the blame is on "
+"`make_handler`. [A Safe `Handler::new`](05-a-safe-handler-new.md) opens with "
+"that."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/04-how-long-must-it-stay-valid.md:99
+msgid ""
+"Ask: how would [Fix 1](02-fix-1-stay-safe.md) handle this? `Handler<'a>` "
+"ties the handler to the borrow of `logger`, and `make_handler` doesn't "
+"compile (E0515)."
+msgstr ""

@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:1
+msgid "Provenance"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:3
+msgid "`*r` is UB: `r` has the address, but no permission to access `b`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:4
+msgid ""
+"A pointer is an address plus [_provenance_](https://doc.rust-lang.org/std/"
+"ptr/index.html#provenance): which allocation it may access."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:7
+msgid "\"In bounds\" means in bounds of the allocation its provenance covers."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:8
+msgid ""
+"To change an address, [keep the provenance](https://doc.rust-lang.org/std/"
+"ptr/index.html#strict-provenance): `map_addr`, `with_addr`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:15
+msgid "// Aligned to 4, so the low bit is free.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:18
+msgid ""
+"// SAFETY: `untagged` keeps `q`'s provenance, and has `q`'s address, which\n"
+"    // points to `b[0]`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:20
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:26
+msgid ""
+"**Answer:** an address alone doesn't let you access memory: `r` has no "
+"provenance, so `*r` is UB even though `r == q`. Keep provenance when you "
+"change an address."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:29
+msgid ""
+"`ptr::without_provenance` makes a pointer with no provenance on purpose. "
+"Here it stands in for every way to lose it, like turning a `usize` back into "
+"a pointer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:32
+msgid ""
+"Comparing pointers only compares addresses. `p == q` doesn't mean `p` may "
+"access what `q` points to. Two arrays side by side are the classic case: a "
+"pointer one past the end of `a` can have the same address as `b`, and still "
+"may only access `a`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:36
+msgid ""
+"Tagged pointers are where this comes up in practice. [Resilient Code]"
+"(../../../day1-afternoon/05-resilient-code.md)'s notes mentioned them: "
+"pointer signing on iOS took bits that tagged pointers assumed were free. "
+"`map_addr` changes the address and keeps the provenance. Low-bit tags only "
+"work if alignment guarantees the bit is free: with `u8`, they wouldn't."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:42
+msgid ""
+"If code really needs an integer round trip, `expose_provenance` and "
+"`with_exposed_provenance` are the [explicit APIs](https://doc.rust-lang.org/"
+"std/ptr/index.html#exposed-provenance). The rules there are less settled, so "
+"prefer `map_addr`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/04-provenance.md:46
+msgid ""
+"In the [unsafe Rust review skill](https://github.com/google/rust-skills/blob/"
+"main/unsafe_rust_review/SKILL.md)'s terms, this is `[hazard.provenance]`."
+msgstr ""

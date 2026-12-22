@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:1
+msgid "Valid at Creation"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:3
+msgid ""
+"A reference must be [valid when it's created](https://doc.rust-lang.org/"
+"reference/behavior-considered-undefined.html#invalid-values)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:5
+msgid "Even if nothing reads through it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:6
+msgid "`&(*null).field` is UB. Use `offset_of!`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:16
+msgid ""
+"// C: `offsetof(struct packet, len)`, or `&((struct packet *)0)->len`.\n"
+"    // UB in Rust: creates a reference through a null pointer.\n"
+"    // let off = unsafe { &(*std::ptr::null::<Packet>()).len as *const u32 "
+"as usize\n"
+"    // };\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:21
+msgid "// Sound, with no `unsafe`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:28
+msgid ""
+"**Answer:** not sound, because a reference must be valid when it's created "
+"even if unused, then: use `offset_of!`, or `&raw const` for field pointers."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:31
+msgid ""
+"Answer to the question on [Validity](03-validity.md): not sound. In Rust, "
+"the `&` alone promises a valid `u32` at that address."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:33
+msgid ""
+"To get a field pointer from a raw pointer, use `&raw const (*p).len`: no "
+"reference is created. `p` must still point to a real `Packet`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:35
+msgid "For offsets, `offset_of!` is the answer, with no `unsafe` at all."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/04-valid-at-creation.md:36
+msgid ""
+"Same rule for `&*p` where `p` is dangling, even if the result is never used."
+msgstr ""

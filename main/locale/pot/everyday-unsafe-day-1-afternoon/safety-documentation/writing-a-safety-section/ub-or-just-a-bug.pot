@@ -1,0 +1,111 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:1
+msgid "UB or Just a Bug?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:3
+msgid "Only UB goes in `# Safety`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:4
+msgid "Errors go in `# Errors`, panics in `# Panics`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:5
+msgid "For each row: what if the caller gets it wrong?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:7
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:7
+msgid "From the header"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:7
+msgid "If the caller gets it wrong"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:7
+msgid "Goes in"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:9
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:9
+msgid "`buf` is at least `len` bytes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:9
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:10
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:11
+msgid "?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:10
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:10
+msgid "Returns `-1` on error"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:11
+msgid "3"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:11
+msgid "Leaves `*out` unwritten"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:15
+msgid ""
+"**Answer is on the next slide** ([Where Each Line Goes](04-where-each-line-"
+"goes.md)): rows 1 (buffer size) and 3 (unwritten `*out`) are UB and go in `# "
+"Safety`; row 2 (`-1`) is a bug and goes in `# Errors`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:20
+msgid ""
+"**Question:** for each header item, students decide whether getting it wrong "
+"is UB or just a bug, and so whether it goes in `# Safety` or `# Errors`. The "
+"answer is on [Where Each Line Goes](04-where-each-line-goes.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:24
+msgid ""
+"Ask the class to fill in both columns before moving on. [Where Each Line "
+"Goes](04-where-each-line-goes.md) has the answers."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:26
+msgid ""
+"Expected: rows 1 and 3 are UB and go in `# Safety`. Row 2 goes in `# Errors`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:27
+msgid ""
+"Usual wrong answer: \"Ignoring `-1` is UB, so it goes in `# Safety`.\" On "
+"its own it's a logic bug. It only becomes UB through row 3."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/03-ub-or-bug.md:29
+msgid ""
+"Another: \"Row 3 is just a wrong number.\" Only if the caller initialized "
+"`*out` first."
+msgstr ""

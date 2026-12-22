@@ -1,0 +1,102 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:3
+msgid "Both `add`s can leave the arena: the padding, and the size."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:4
+msgid "Check `pad + size` against the free space in `usize`, then `add`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:8
+msgid ""
+"// Safety invariant: `next` and `end` point into (or one past the end of)\n"
+"    // the same live allocation, and `next <= end`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:20
+msgid ""
+"/// Returns `size` bytes aligned to `align`, or `None` if the arena is\n"
+"    /// full. Panics if `align` isn't a power of two.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:23
+msgid "// `next <= end`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:24
+msgid "// May be `usize::MAX`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:28
+msgid ""
+"// SAFETY: `pad <= free`, so `next + pad` is in the allocation or one\n"
+"        // past its end, by the invariant on the fields.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:31
+msgid ""
+"// SAFETY: `pad + size <= free`, so the same holds for `start + size`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:39
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:40
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:40
+msgid "// `None`, and no UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:46
+msgid ""
+"**Answer:** both `add`s (padding and size) can leave the arena; check `pad + "
+"size` against the free space first."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:49
+msgid ""
+"Usual wrong answer: \"the `if` catches it.\" The compiler may assume `add` "
+"stayed in bounds, so it may assume `new_next <= end` and delete the check."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:51
+msgid ""
+"`align_offset` may return `usize::MAX` by [its docs](https://doc.rust-"
+"lang.org/std/primitive.pointer.html#method.align_offset). Then `add` is UB "
+"even for `size == 0`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:54
+msgid ""
+"What isn't a fix: `wrapping_add` for both computations, then the same `if`. "
+"The arithmetic is no longer UB, but a huge `size` wraps around, passes the "
+"check, and hands out memory outside the arena."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:57
+msgid ""
+"each `add` gets its own `SAFETY:` comment, and each one cites the check and "
+"the field invariant. That's the shape a reviewer can verify."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/07-exercises/02-the-aligned-bump-allocator/01-solution.md:59
+msgid ""
+"the new `next` keeps the field invariant, so the next call's proof still "
+"works."
+msgstr ""

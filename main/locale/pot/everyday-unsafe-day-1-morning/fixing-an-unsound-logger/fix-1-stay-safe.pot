@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:1
+msgid "Fix 1: Stay Safe"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:3
+msgid ""
+"The preferred fix: just stay safe! Don't use `unsafe` unless you really have "
+"to. Let the compiler do its job of validation while you declare what's "
+"required."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:6
+msgid "`handler.rs`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:20
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:42
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:77
+msgid "\"handler started\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:30
+msgid "`cpp_glue.rs`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:48
+msgid ""
+"/// Called by the C++ server for each request.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// `logger` must point to a live `Logger` that nothing else uses until "
+"this\n"
+"/// function returns.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:56
+msgid ""
+"// SAFETY: The caller promised `*logger` is live, and unused by others,\n"
+"    // until we return. The reference doesn't escape this function.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:58
+msgid "// The one raw-pointer conversion.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:60
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:91
+msgid "\"request 1\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:64
+msgid "`main.rs`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:88
+msgid ""
+"// Different type: the compiler *requires* the callee pass a valid Logger.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:98
+msgid ""
+"**Walk through first:** \"Three pieces. `Handler<'a>` now holds a `&'a mut "
+"Logger`, so `new` and `log` have no `unsafe`. `cpp_glue.rs` has "
+"`handle_request`, an `unsafe fn` that turns C++'s raw pointer into a `&mut` "
+"once and makes a `Handler`. `main` makes a `Logger` and passes `&mut logger`."
+"\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:103
+msgid ""
+"**Point:** the preferred fix is a reference: `Handler<'a>` makes the "
+"compiler check that the logger is valid and outlives the handler, with one "
+"raw-pointer conversion at the C++ boundary."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:107
+msgid ""
+"If we switch `Handler::new` to using a reference type, the compiler "
+"guarantees the referent is valid - there's no unsafe in `handler.rs`, so no "
+"UB there."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:109
+msgid ""
+"We declare how long the pointer must be valid _in the type_ itself. `'a` "
+"means \"borrowed for as long as the `Handler` exists\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:111
+msgid ""
+"If we still wanted optionality, then `Option<&mut Logger>` is just as "
+"efficient as passing `*mut Logger`: [null is `None`](https://doc.rust-"
+"lang.org/std/option/index.html#representation)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:115
+msgid "C++ still hands us a pointer. Convert it once, at the boundary."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:116
+msgid "The rest of the Rust code, including `main`, gets a checked reference."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:117
+msgid ""
+"`'a` says the handler can't outlive the logger. The compiler enforces it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/06-fixing-an-unsound-logger/02-fix-1-stay-safe.md:118
+msgid ""
+"`handle_request`'s `# Safety` section is a promise about C++ code. If C++ "
+"also uses the logger while a handler exists, Fix 1 doesn't fit: that's [Fix "
+"2](03-fix-2-make-handler-new-unsafe.md)."
+msgstr ""

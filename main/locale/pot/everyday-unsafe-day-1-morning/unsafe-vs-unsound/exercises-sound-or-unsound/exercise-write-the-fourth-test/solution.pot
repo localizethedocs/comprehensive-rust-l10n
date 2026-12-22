@@ -1,0 +1,134 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:3
+msgid "`payload(b\"\\x05hi\")` reads 3 bytes past the end."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:4
+msgid "At fault: `payload`. Its safe signature accepts any message."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:5
+msgid ""
+"Fix 1 returns `None` for a bad length. Fix 2 hands the check to the caller."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:8
+msgid "/// Fix 1: stay safe. A wrong length byte is an error, not UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:13
+msgid ""
+"/// Fix 2: an `unsafe fn`, for callers who already checked the message.\n"
+"///\n"
+"/// # Panics\n"
+"///\n"
+"/// Panics if `msg` is empty.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that the length byte `msg[0]` is less than\n"
+"/// `msg.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:25
+msgid ""
+"// Panics if `msg` is empty: not UB.\n"
+"    // SAFETY: The caller guarantees `len < msg.len()`, so `1..1 + len` is "
+"in\n"
+"    // bounds.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:33
+msgid ""
+"// With the original `payload`, this was UB: it read 3 bytes past the end.\n"
+"    // Now it's an error.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:35
+msgid "b\"\\x05hi\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:41
+msgid ""
+"**Skip if behind.** It's the solution to the skippable fourth-test exercise; "
+"if skipping, still ask the bridge question at the bottom."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:43
+msgid ""
+"**Walk through first:** \"Two versions. Fix 1: `payload` now returns "
+"`Option`, using `split_first` and `get`. Fix 2: `payload_unchecked`, an "
+"`unsafe fn` with a `# Safety` section. One test checks that the lying length "
+"now gives `None`.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:47
+msgid ""
+"**Answer:** `payload(b\"\\x05hi\")` reads past the end and `payload` is at "
+"fault; fix it by returning `Option`, or with an `unsafe fn` and a `# Safety` "
+"section."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:50
+msgid ""
+"the answer is `payload(b\"\\x05hi\")`. A length from the message is trusted, "
+"just like Heartbleed."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:52
+msgid ""
+"Usual wrong answer: \"the test sent a bad message\". A safe `fn` promises "
+"any input is fine, so `payload` is at fault."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:54
+msgid ""
+"The two fixes: keep `payload` safe, or make it an `unsafe fn` with a `# "
+"Safety` section."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:56
+msgid ""
+"What isn't a fix: `assert!(!msg.is_empty())`. `msg[0]` already panics on an "
+"empty message. It's this example's null check: it checks the easy thing, not "
+"the requirement."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:59
+msgid ""
+"An `assert!` that checks the requirement, `1 + len <= msg.len()`, is a fix: "
+"it turns UB into a panic."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:61
+msgid ""
+"for bytes from the network, use Fix 1. Fix 2 only makes sense when callers "
+"have already validated the message, and can say how in their `SAFETY:` "
+"comment."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:64
+msgid ""
+"Fix 2 doesn't need \"non-empty\" in its `# Safety` section, because `msg[0]` "
+"panics first."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/02-write-the-fourth-test/01-solution.md:66
+msgid "**Bridge to next:** How do you fix an unsound function?"
+msgstr ""

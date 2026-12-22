@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:1
+msgid "A Long List"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:3
+msgid ""
+"[`slice::from_raw_parts`](https://doc.rust-lang.org/std/slice/"
+"fn.from_raw_parts.html#safety) has five requirements."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:5
+msgid "Don't memorize them. Answer them one by one."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:7
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:7
+msgid "`std::slice::from_raw_parts(data, len)` requires"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:9
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:9
+msgid "`data` is non-null and aligned, even if `len == 0`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:10
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:10
+msgid ""
+"`data` is valid for reads of `len * size_of::<T>()` bytes, in one allocation"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:11
+msgid "3"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:11
+msgid "`data` points to `len` initialized values of type `T`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:12
+msgid "4"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:12
+msgid "The memory isn't mutated for `'a` (except inside an `UnsafeCell`)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:13
+msgid "5"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:13
+msgid ""
+"`len * size_of::<T>()` is at most `isize::MAX`, with no address wraparound"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:17
+msgid ""
+"**Point:** `from_raw_parts` has five preconditions. Don't memorize them; "
+"answer them one by one (non-null applies even for `len == 0`)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:20
+msgid ""
+"This is a summary of the `std` docs. Open [the real page](https://doc.rust-"
+"lang.org/std/slice/fn.from_raw_parts.html#safety) and compare: it groups "
+"them as four bullets, some with sub-bullets."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:23
+msgid ""
+"Bullet 1 surprises C programmers: a null pointer is not OK even for an empty "
+"slice. Keep that in mind for [Writing `SAFETY:` Comments](../03-writing-"
+"safety-comments.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:26
+msgid ""
+"If asked why the slice must be one allocation, even when two allocations "
+"happen to sit side by side: indexing compiles to LLVM's `getelementptr "
+"inbounds`, which lets the optimizer assume the result stays inside the same "
+"allocation. Day 2's [Provenance](../../day2-morning/07-the-raw-pointer-"
+"checklist/04-in-bounds/04-provenance.md) covers this."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:32
+msgid ""
+"Bullet 4 has a clock again: \"for `'a`\", the lifetime the caller picks."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/06-a-long-list.md:33
+msgid ""
+"[Answer Every Bullet](../03-writing-safety-comments/01-answer-every-"
+"bullet.md) writes a `SAFETY:` comment that answers each row."
+msgstr ""

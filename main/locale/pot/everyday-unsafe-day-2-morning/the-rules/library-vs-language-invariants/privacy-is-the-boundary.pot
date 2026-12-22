@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:1
+msgid "Privacy Is the Boundary"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:3
+msgid ""
+"[A Safe `set_head`](04-harmless-setter.md): `set_head` is at fault, not "
+"`current`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:5
+msgid "Fix: check `head`, or make `set_head` an `unsafe fn`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:6
+msgid "`unsafe` code relies on `head`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:7
+msgid "Every function that writes `head` is in the proof."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:8
+msgid "Keep the field private."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:14
+msgid "// Safety invariant: `head < buf.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:15
+msgid "// UNSOUND: code outside `ring` can write `head`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:25
+msgid "// SAFETY: `head < buf.len()`, by the invariant on `head`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:33
+msgid "// Safe code, in another module.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:34
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:34
+msgid "// UB: reads past the end of `buf`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:40
+msgid ""
+"**Answer:** `set_head` is at fault, not `current`, then: every function that "
+"can write `head` is in the proof, so keep the field private."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:43
+msgid ""
+"Answer to the question on [A Safe `set_head`](04-harmless-setter.md): "
+"`current` is now unsound, but `set_head` is at fault. `current`'s proof was "
+"right until `set_head` broke the invariant it cites."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:46
+msgid "A `pub` field is a setter with no checks."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:47
+msgid ""
+"Privacy in Rust is per module, not per type. Everything inside `mod ring` "
+"can write `head`, so the whole module is what a reviewer reads."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/05-privacy-boundary.md:49
+msgid ""
+"Keep modules with `unsafe` small, so that \"every function that writes the "
+"field\" is a short list."
+msgstr ""

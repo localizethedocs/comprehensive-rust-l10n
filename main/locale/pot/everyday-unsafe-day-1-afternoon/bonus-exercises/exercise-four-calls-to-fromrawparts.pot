@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:1
+msgid "Exercise: Four Calls to `from_raw_parts`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:3
+msgid ""
+"Use the table below, from [A Long List](../02-reading-a-safety-section/06-a-"
+"long-list.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:5
+msgid "For each call: which numbered row does it break, if any?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:7
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:7
+msgid "`std::slice::from_raw_parts(data, len)` requires"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:9
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:9
+msgid "`data` is non-null and aligned, even if `len == 0`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:10
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:10
+msgid ""
+"`data` is valid for reads of `len * size_of::<T>()` bytes, in one allocation"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:11
+msgid "3"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:11
+msgid "`data` points to `len` initialized values of type `T`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:12
+msgid "4"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:12
+msgid "The memory isn't mutated for `'a` (except inside an `UnsafeCell`)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:13
+msgid "5"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:13
+msgid ""
+"`len * size_of::<T>()` is at most `isize::MAX`, with no address wraparound"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:19
+msgid "// 1. A C library returned `(NULL, 0)` to communicate an empty list.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:23
+msgid "// 2. A live `Vec`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:27
+msgid "// 3. The whole buffer, like C's `malloc(cap)`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:32
+msgid "// 4. Keep the slice, then add to the `Vec`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:37
+msgid "// Running this is UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:38
+msgid "\"{a:?} {b:?} {c:?} {d:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:44
+msgid "**Skip if behind.** Bonus; homework."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:45
+msgid ""
+"**Walk through first:** Four numbered `from_raw_parts` calls in `main`: a "
+"`(NULL, 0)` from C, a live `Vec`, a `Vec`'s whole capacity, and a slice kept "
+"across a `push`. Then one `println!`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:49
+msgid ""
+"**Goal:** answering every bullet of `from_raw_parts` for each call, "
+"including how long bullets 2 and 4 must hold."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:52
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:53
+msgid ""
+"Hint: answer every bullet of the table for every call, even the ones that "
+"look obviously fine."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:55
+msgid ""
+"If they say \"Length 0 reads nothing\": does bullet 1 make an exception for "
+"`len == 0`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:57
+msgid ""
+"If they say \"I allocated it, so I can read it\": how many `u32`s were "
+"written?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:59
+msgid ""
+"Hint for 4: what does `push` do when the `Vec` is full? How long must the "
+"bullets hold: at the call, or for all of `'a`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:61
+msgid ""
+"If someone runs it: a debug build's precondition check stops at the first "
+"call it catches. That doesn't mean the later calls are fine."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/07-bonus-exercises/01-four-calls-to-from-raw-parts.md:63
+msgid ""
+"If they say \"It printed the right numbers\": does freeing memory erase it? "
+"Try Miri."
+msgstr ""

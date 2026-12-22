@@ -1,0 +1,138 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:1
+msgid "Exercise: Export a Counter to C"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:3
+msgid "Fill in the four functions with `Box::into_raw` and `Box::from_raw`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:4
+msgid ""
+"Write each `# Safety` section for a C caller, and the `SAFETY:` comment in "
+"`main`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:6
+msgid ""
+"What if C passes NULL? Frees twice? Adds past `u32::MAX`? Uses two threads?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:7
+msgid "Could any of them be a safe `extern \"C\" fn`?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:11
+msgid ""
+"/// Opaque to C: the header only declares `typedef struct Counter "
+"Counter;`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:16
+msgid ""
+"// SAFETY: `counter_new` is a unique symbol name in the final linked "
+"binary.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:19
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:28
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:37
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:46
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:20
+msgid "\"`Box::into_raw`\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:22
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// TODO\n"
+"// SAFETY: `counter_add` is a unique symbol name in the final linked "
+"binary.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:31
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// TODO\n"
+"// SAFETY: `counter_total` is a unique symbol name in the final linked "
+"binary.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:40
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// TODO\n"
+"// SAFETY: `counter_free` is a unique symbol name in the final linked "
+"binary.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:47
+msgid "\"`Box::from_raw`\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:49
+msgid "// Plays the C caller.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:53
+msgid "// SAFETY: TODO\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:65
+msgid ""
+"**Goal:** write the contract for a C caller of exported Rust functions: "
+"NULL, double free, overflow, and threads."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:68
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:69
+msgid ""
+"Hint for NULL: what does `free(NULL)` do? Is there a Rust type that means "
+"\"NULL or a valid pointer\"?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:71
+msgid ""
+"If they add a \"freed\" flag inside `Counter`: where does that flag live "
+"after the free?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:73
+msgid ""
+"Ask: what does `+=` do on overflow, in debug and in release builds? What "
+"does a panic do at an `extern \"C\"` boundary?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:75
+msgid ""
+"Hint for threads: is it something Rust can check here, or does it go in the "
+"docs?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/07-bonus-exercises/02-export-a-counter-to-c.md:77
+msgid ""
+"For the last question: recall `stats_get` in [Exporting Rust to C](../05-ffi/"
+"04-exporting.md): `extern \"C\" fn stats_get(out: Option<&mut "
+"MaybeUninit<Stats>>) -> bool`. Does C ever see inside `Counter`?"
+msgstr ""

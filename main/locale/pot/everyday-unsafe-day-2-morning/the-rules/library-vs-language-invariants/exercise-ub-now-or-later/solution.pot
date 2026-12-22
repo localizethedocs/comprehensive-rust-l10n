@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:3
+msgid "Line 2 breaks a library rule; lines 4 and 5 are where it may bite."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:4
+msgid "Line 3 breaks a language rule: UB on the spot."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:5
+msgid "Both conversions have a safe, checked version."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:9
+msgid "b\"2 GET /caf\\xE9\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:14
+msgid "b'0'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:14
+msgid "// 1: fine.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:15
+msgid "// 2: was a library rule. Now \"caf�\".\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:16
+msgid "// 3: was a language rule. Now any level works.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:17
+msgid "' '"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:17
+msgid "// 4: was \"may be UB\".\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:18
+msgid "// 5: was \"may be UB\".\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:19
+msgid "\"{verbose} {words} {chars} {}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:19
+msgid "// 6: fine.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:25
+msgid ""
+"**Answer:** line 3 is UB now; line 2 breaks UTF-8, so lines 4 and 5 may be "
+"UB later. Both have checked versions."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:28
+msgid ""
+"1 fine. 2 breaks a library rule, but nothing happens yet. 3 breaks a "
+"language rule: UB right there. 4 and 5 may be UB: every `str` method may "
+"rely on UTF-8. 6 is fine by itself, but the program is already UB from line "
+"3."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:31
+msgid ""
+"The crash, if any, is inside `chars()` or `split`: safe code in `std`, far "
+"from line 2. That's what \"UB later, somewhere else\" means."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:33
+msgid ""
+"Usual wrong answer: \"line 4 is fine, `split(' ')` only looks for spaces.\" "
+"Maybe today. The [`str` docs](https://doc.rust-lang.org/std/"
+"primitive.str.html#invariant) only promise anything for valid UTF-8."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:37
+msgid ""
+"Fixes: `String::from_utf8_lossy(&raw)` or `str::from_utf8`, and `level != 0` "
+"or a `match`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/07-exercises/01-ub-now-or-later/01-solution.md:39
+msgid ""
+"if a log _must_ be valid UTF-8, `str::from_utf8` returns an error instead, "
+"and the caller decides."
+msgstr ""

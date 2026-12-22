@@ -1,0 +1,131 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:1
+msgid "Solution"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:3
+msgid "Three bullets, one per check in `parse_header`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:4
+msgid "`parse_header` checks them, then calls `parse_header_unchecked` once."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:5
+msgid "Each `SAFETY:` comment cites one bullet."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:24
+msgid "/// Byte 0 is the kind, byte 1 the payload length, then the payload.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:30
+msgid "// SAFETY: The `if` above checked each `# Safety` bullet.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:33
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that:\n"
+"/// - `buf.len() >= 2`,\n"
+"/// - `buf[0] <= 2`, and\n"
+"/// - `buf.len() >= 2 + buf[1]`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:41
+msgid "\"too short\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:42
+msgid "\"bad kind\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:43
+msgid "\"bad length\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:44
+msgid "// SAFETY: Indices 0 and 1 are in bounds: `buf.len() >= 2`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:46
+msgid "// SAFETY: `kind <= 2`, a discriminant of the `repr(u8)` enum `Kind`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:48
+msgid "// SAFETY: `2 + len <= buf.len()`. Can't overflow: `len` is a `u8`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:54
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:57
+msgid "b'a'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:54
+msgid "b'b'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:54
+msgid "b'c'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:55
+msgid "b\"abc\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:63
+msgid ""
+"**Answer:** three bullets, `buf.len() >= 2`, `buf[0] <= 2`, and `buf.len() "
+">= 2 + buf[1]`, each mirrored by a `debug_assert!`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:66
+msgid ""
+"three bullets: `buf.len() >= 2`, `buf[0] <= 2`, and `buf.len() >= 2 + "
+"buf[1]`. The usual miss is the third, or getting it off by two (`buf.len() "
+">= buf[1]`)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:68
+msgid ""
+"Usual wrong `# Safety`: \"`buf` must be a valid header.\" A reviewer can't "
+"compare that with `parse_header`. Each bullet should be an expression you "
+"could put in an `assert!`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:71
+msgid ""
+"`transmute::<u8, Kind>` with a 3 is an invalid enum value: UB at once, not "
+"when someone `match`es on it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:73
+msgid ""
+"Not a fix: making `parse_header_unchecked` safe because it has `debug_assert!"
+"`s. Release builds skip them."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:75
+msgid ""
+"the `debug_assert!`s use the same expressions as the `# Safety` bullets. "
+"Reviewers can check one against the other at a glance."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/02-the-checked-unchecked-pair/01-solution.md:77
+msgid ""
+"in `parse_header`, `buf.len() - 2` can't underflow, because `||` stops at "
+"`buf.len() < 2`."
+msgstr ""

@@ -1,0 +1,75 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:1
+msgid "Aliasing"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:3
+msgid "`&mut T`: nothing else accesses the `T`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:4
+msgid "Not even reads."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:5
+msgid "One thread, no race. Why is this UB?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:17
+msgid "\"{r}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:23
+msgid ""
+"**Question:** students explain why single-threaded code is UB: a live `&i32` "
+"and `&mut i32` to one `n`, and the compiler assumes no aliasing. The answer "
+"is on [The Plugin Calls Back](05-aliasing/01-plugin-callback.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:27
+msgid ""
+"C parallel: every `&mut` is like a `restrict` pointer, and the compiler "
+"doesn't need you to write it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:29
+msgid ""
+"Safe code can't call `f(&n, &mut n)`: the borrow checker rejects it. Raw "
+"pointers skip that check, so the promise is yours."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:31
+msgid ""
+"Ask: \"It's single-threaded. Why is this UB?\" Aliasing isn't about threads. "
+"It's about what the optimizer may assume. [The Plugin Calls Back](05-"
+"aliasing/01-plugin-callback.md) opens with the answer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:35
+msgid ""
+"Expected: a `&i32` and a `&mut i32` to the same `n` are both live during "
+"`f`. The compiler may assume they don't alias, and return the old `*x`, so "
+"it may print 0 or 1."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:38
+msgid "Usual wrong answer: \"it's fine, it always prints 1.\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/05-aliasing.md:39
+msgid ""
+"[The Plugin Calls Back](05-aliasing/01-plugin-callback.md): how this happens "
+"by accident, through a C callback."
+msgstr ""

@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:1
+msgid "Exercise: A Record That Lies"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:3
+msgid "Write a safe `impl Record` that makes `write_record` cause UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:4
+msgid "Who's at fault: your impl, or `write_record`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:5
+msgid "Fix it so that no safe impl can cause UB. Find two ways."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:9
+msgid "/// How many bytes `write` produces. At most 64.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:11
+msgid ""
+"/// Writes the record into `out`, which is exactly `size()` bytes long.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:14
+msgid "/// Writes `r` into `buf`, and returns the bytes written.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:18
+msgid "// SAFETY: `n <= 64`, by the docs on `Record::size`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:32
+msgid "// TODO: A safe `impl Record` that makes `write_record` cause UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:37
+msgid "\"{:?}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:43
+msgid ""
+"**Walk through first:** \"A safe `Record` trait whose docs say `size` is at "
+"most 64. `write_record` takes `n = r.size()`, gets `buf[..n]` with "
+"`get_unchecked_mut`, and calls `write` on it. Then one `impl Record for "
+"u32`, a `TODO` for your impl, and a `main` that writes `42u32`.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:47
+msgid ""
+"**Answer is on the next slide** ([Solution](01-a-record-that-lies/01-"
+"solution.md)): `fn size(&self) -> usize { 100 }` overflows `buf`; "
+"`write_record` is at fault; fix it with `&mut buf[..r.size()]`, or make "
+"`Record` an `unsafe trait`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:52
+msgid ""
+"**Goal:** `unsafe` code can't rely on a safe trait's docs: a lying safe impl "
+"leads to UB, and the code that trusted it is at fault."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:55
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:56
+msgid ""
+"Hint: `write_record` trusts one number from the impl. What does it do with "
+"that number?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:58
+msgid ""
+"Bigger hint: `fn size(&self) -> usize { 100 }` makes `write_record` write 36 "
+"bytes past `buf`. That's a stack buffer overflow, from safe code."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:60
+msgid ""
+"Hint for \"who's at fault\": can safe code break a safe trait's documented "
+"rules? See [`Eq` Can Lie](../02-eq-can-lie.md): a safe `Eq` impl can return "
+"`false` for `x == x`, and that's a logic bug, never UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:63
+msgid ""
+"If they say \"the impl broke the documented rule\": is breaking a doc rule "
+"in safe code UB, or a logic bug?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:65
+msgid ""
+"Hint for the fixes: one changes `write_record`. The other changes what "
+"implementing `Record` promises."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:67
+msgid ""
+"Bigger hint: `std` has the same problem. [`ExactSizeIterator::len`](https://"
+"doc.rust-lang.org/std/iter/trait.ExactSizeIterator.html) is safe and can "
+"lie. How does [`TrustedLen`](https://doc.rust-lang.org/std/iter/"
+"trait.TrustedLen.html#safety) (unstable) solve it?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:72
+msgid ""
+"If they put \"at most 64\" in bold in the docs, or add a `debug_assert!`: "
+"does either one stop UB in a release build?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/08-soundness-assigns-responsibility/06-exercises/01-a-record-that-lies.md:74
+msgid ""
+"Ask: if `size` returns 100 but `write` does nothing, is it still UB? Yes: "
+"[`get_unchecked_mut(..n)`](https://doc.rust-lang.org/std/"
+"primitive.slice.html#method.get_unchecked_mut) with `n > 64` is UB the "
+"moment the slice is made. Nothing has to be written through it."
+msgstr ""

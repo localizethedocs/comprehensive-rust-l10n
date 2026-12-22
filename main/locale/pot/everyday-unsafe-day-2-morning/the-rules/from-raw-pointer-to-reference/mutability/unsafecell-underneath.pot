@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:1
+msgid "`UnsafeCell` Underneath"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:3
+msgid "`Cell` and `RefCell` are built on `UnsafeCell`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:4
+msgid ""
+"It's the [only sound way](https://doc.rust-lang.org/std/cell/"
+"struct.UnsafeCell.html) to mutate behind `&`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:7
+msgid "You prove nobody else is looking."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:13
+msgid "// Also makes `Counter` `!Sync`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:18
+msgid ""
+"// SAFETY: `Counter` is `!Sync`, so no other thread can access `n`, and\n"
+"        // no reference to the contents of `n` exists outside this "
+"statement.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:27
+msgid ""
+"**Point:** `UnsafeCell` is the only sound way to mutate behind `&`, and you "
+"prove the aliasing yourself."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:30
+msgid ""
+"`BadCounter` from [Mutability](../06-mutability.md), with one change: `n` is "
+"an `UnsafeCell<u32>`. It tells the compiler \"this may change behind `&`\"."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:32
+msgid ""
+"`get()` is safe and returns `*mut u32`. Using that pointer is `unsafe`, and "
+"the proof is aliasing again: no other reference to `n`'s contents is live."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:34
+msgid ""
+"Why it has to be `!Sync`: two threads calling `incr` at once would race on "
+"`n`. `UnsafeCell` is `!Sync`, so `Counter` is too, unless someone writes "
+"`unsafe impl Sync`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/08-from-raw-pointer-to-reference/06-mutability/02-unsafecell.md:37
+msgid ""
+"Closes [From Raw Pointer to Reference](../../08-from-raw-pointer-to-"
+"reference.md). Next: other threads, in [`Send`, `Sync`, and Data Races]"
+"(../../09-send-sync-and-data-races.md)."
+msgstr ""

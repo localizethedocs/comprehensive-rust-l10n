@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:1
+msgid "Parsing a Wire Protocol"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:3
+msgid "In C, `(enum kind)buf[0]` accepts any byte."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:4
+msgid "What about in Rust?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:5
+msgid "A newer peer sends kind 3. Who's at fault?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:15
+msgid "// The C port: `return (enum kind)buf[0];`\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:23
+msgid "\"hello\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:24
+msgid "\"data\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:25
+msgid "\"bye\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:32
+msgid ""
+"**Question:** students find who's at fault when kind 3 arrives: "
+"`parse_kind`, a safe function that `transmute`s any byte. The answer is on "
+"[The Sound `parse_kind`](06-try-from.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:36
+msgid ""
+"`#[repr(u8)]` fixes the size and the values of the variants. It doesn't make "
+"other bytes valid."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:38
+msgid ""
+"The `match` may compile to a jump table with three entries. Kind 3 jumps "
+"past its end."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:40
+msgid ""
+"Ask: \"Who's at fault: the peer, `handle`, or `parse_kind`?\" Expected: "
+"`parse_kind`. It's a safe function, and a safe caller passing `[3]` gets UB. "
+"In Rust, only the listed variants are valid, so kind 3 is an invalid value."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:43
+msgid ""
+"Usual wrong answers: \"the peer sent bad data\" (input is never trusted), "
+"and \"`handle` needs a `_ =>` arm\". That arm isn't a fix: the compiler "
+"warns it's unreachable, and it may remove it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/05-wire-protocol.md:46
+msgid "[The Sound `parse_kind`](06-try-from.md) opens with the answer."
+msgstr ""

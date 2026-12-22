@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:1
+msgid "`unsafe` in a Trait"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:3
+msgid "`unsafe` on the trait, on a method, and inside method bodies."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:4
+msgid ""
+"For each `unsafe` does it **declare** a requirement or does it **uphold** "
+"the requirement?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:6
+msgid "In the case of code that can invoke UB, how does one know it is sound?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:7
+msgid "Who has the \"homework\" to prove that a `# Safety` condition is met?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:10
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// `len` must return `as_slice().len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:17
+msgid ""
+"/// # Safety\n"
+"    ///\n"
+"    /// `i` must be less than `self.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:27
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:35
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:47
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:55
+msgid "// SAFETY: ?\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:63
+msgid ""
+"**Skip if behind.** [Two Roles of `unsafe`](03-two-roles.md) already makes "
+"the ask/answer point; if skipping, say: `unsafe` on a trait is homework for "
+"implementors, on a method for callers."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:66
+msgid ""
+"**Walk through first:** \"Here's an `unsafe trait Buffer` with two safe "
+"methods, `as_slice` and `len`, an `unsafe fn get_unchecked`, and a default "
+"method `last`. Then `Packet`, a wrapper around a `Vec<u8>` that implements "
+"it. `main` calls `last` and `get_unchecked(0)`. Every `SAFETY: ?` is a blank "
+"to fill in.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:71
+msgid ""
+"**Answer is on the next slide** ([Who Has the Homework](05-trait-"
+"homework.md)): `unsafe trait`: implementors; `unsafe fn`: callers; `unsafe {}"
+"`: whoever wrote that body."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:75
+msgid ""
+"**Question:** students fill in each `SAFETY: ?` and work out who has the "
+"homework for each `unsafe`: implementors, callers, or the author of that "
+"body. The answer is on [Who Has the Homework](05-trait-homework.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:79
+msgid ""
+"Builds on [Two Roles of `unsafe`](03-two-roles.md): the same ask/answer "
+"split, now with traits."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:81
+msgid "Ask: fill in each `SAFETY: ?`. Whose promise does each block lean on?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:82
+msgid "Expected answers:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:83
+msgid "`last`'s block leans on the trait's promise, made by each implementor."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:84
+msgid "`Packet::get_unchecked`'s block leans on its caller's promise."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:85
+msgid "`main`'s block is the caller keeping that promise: `0 < 3`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:86
+msgid "The `unsafe impl` is `Packet`'s author signing the trait's promise."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:87
+msgid ""
+"Usual wrong answer: \"`unsafe fn` in a trait means implementors must be "
+"careful.\" It's the callers who have the homework. Implementors get to rely "
+"on it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/04-trait-positions.md:90
+msgid ""
+"Hint if stuck: `# Safety` on the trait talks about `len`. Who writes `len`?"
+msgstr ""

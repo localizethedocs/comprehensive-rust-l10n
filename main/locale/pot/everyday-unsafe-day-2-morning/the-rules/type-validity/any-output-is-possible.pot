@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:1
+msgid "Any Output Is Possible"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:3
+msgid "57 isn't a valid `bool`: UB at the `transmute`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:4
+msgid "After UB, the program has no meaning."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:5
+msgid "C's `(bool)57` converts. `transmute` only relabels."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:10
+msgid "// Same as the `transmute`, safe.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:12
+msgid "// C's meaning of `(bool)57`, safe.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:13
+msgid "\"{n} {b}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:19
+msgid ""
+"**Answer:** anything, because the `transmute` itself is UB, then use safe "
+"conversions (`from_ne_bytes`, `!= 0`) instead."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:22
+msgid ""
+"Answer to the question on [`transmute` Reinterprets Bit Patterns](02-"
+"transmute.md): anything at all. `true`, `false`, something that's neither, "
+"or a crash."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:25
+msgid ""
+"The second `SAFETY:` comment, \"Same size: a `bool` is one byte.\", only "
+"said the sizes match, which `transmute` checks for you. A true one would "
+"have to say 57 is a valid `bool`, and it isn't."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/03-type-validity/03-any-output.md:28
+msgid ""
+"Prefer safe conversions: `u32::from_ne_bytes(bytes)`, and `byte != 0` for a "
+"`bool`."
+msgstr ""

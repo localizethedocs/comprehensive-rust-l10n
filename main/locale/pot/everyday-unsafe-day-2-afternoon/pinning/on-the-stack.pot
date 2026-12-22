@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:1
+msgid "Pinning on the Stack"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:3
+msgid ""
+"[`pin!(value)`](https://doc.rust-lang.org/std/pin/macro.pin.html) pins a "
+"value on the stack."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:5
+msgid "It takes ownership: the old name is gone."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:6
+msgid ""
+"[`Pin::new_unchecked(&mut x)`](https://doc.rust-lang.org/std/pin/"
+"struct.Pin.html#method.new_unchecked) leaves `x` movable."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:20
+msgid ""
+"// SAFETY: (wrong) Nothing stops `fut` from being moved after this `Pin`\n"
+"    // is gone.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:23
+msgid "// Compiles, and breaks the pinning promise.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:25
+msgid "// `pin!` owns the future, so it can't move.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:33
+msgid ""
+"**Point:** `pin!` pins on the stack by taking ownership. "
+"`Pin::new_unchecked(&mut x)` is wrong when `x` can still move after the "
+"`Pin` is gone."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:37
+msgid ""
+"Futures are the everyday `!Unpin` type: an `async` block that holds a borrow "
+"across an `.await` points into itself, like `SelfRef` in [Registering `this`]"
+"(01-registers-this.md). `poll` takes `Pin<&mut Self>` for that reason."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:41
+msgid ""
+"The `SAFETY:` comment on `new_unchecked` is wrong because [the promise]"
+"(https://doc.rust-lang.org/std/pin/struct.Pin.html#method.new_unchecked) "
+"outlives the `Pin`: the value must never move again, even after the "
+"`Pin<&mut F>` is gone. The next line moves it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:45
+msgid ""
+"`pin!` moves the value into a place nobody can name, and hands back only a "
+"`Pin<&mut T>`. There's no way left to move it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/04-stack.md:47
+msgid ""
+"The pinned value lives until the end of the enclosing block. A stack-pinned "
+"C++ object can't be returned from the function that created it; for that, "
+"use the heap."
+msgstr ""

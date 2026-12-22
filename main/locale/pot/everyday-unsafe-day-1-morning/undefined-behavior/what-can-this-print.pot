@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:1
+msgid "What Can This Print?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:3
+msgid "`session` is freed, then read."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:4
+msgid "Something else is allocated in between."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:5
+msgid "Suppose it printed `false`. Is it fine?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:15
+msgid "// The memory is freed.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:20
+msgid "\"{is_admin}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:27
+msgid ""
+"**Walk through first:** \"`main` boxes a `Session` with `is_admin: false` "
+"and keeps a raw pointer to it. Then it drops the box, allocates a one-byte "
+"`_attacker`, reads `is_admin` through the old pointer, and prints it.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:30
+msgid ""
+"**Answer is on the next slide** ([UB Isn't a Crash](05-not-a-crash.md)): no, "
+"it's a use after free: it may print `false`, `true` (the exploit), or crash."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:33
+msgid ""
+"**Question:** students work out that printing `false` doesn't make a use "
+"after free fine: it's UB, so no output is promised. The answer is on [UB "
+"Isn't a Crash](05-not-a-crash.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:37
+msgid ""
+"Ask: what can this print? Then: suppose it printed `false`. Is it fine? "
+"(Live, it may print `true`: that's the point.)"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:39
+msgid ""
+"Usual wrong answer: \"it printed `false`, so it's fine\", or \"it'll crash\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:40
+msgid ""
+"Expected answer: no. It's a use after free, which is UB, so nothing about "
+"the output is promised. [UB Isn't a Crash](05-not-a-crash.md) has the "
+"outcomes."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/04-not-a-crash.md:42
+msgid "Hint if needed: `_attacker` is the same size as a `Session`."
+msgstr ""

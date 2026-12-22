@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:1
+msgid "Moving Pinned Values"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:3
+msgid ""
+"[`Pin::set`](https://doc.rust-lang.org/std/pin/struct.Pin.html#method.set): "
+"drop it in place, write a new one."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:5
+msgid ""
+"[Projection](https://doc.rust-lang.org/std/pin/index.html#projections-and-"
+"structural-pinning): from a pinned struct to a pinned field."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:7
+msgid "Hand-written projection is `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:8
+msgid "`pin-project` writes it for you."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:17
+msgid "// Structurally pinned.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:18
+msgid "// Not structurally pinned: a plain `&mut` is fine.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:28
+msgid ""
+"// SAFETY: `inner` is structurally pinned: `Timeout` never moves it out\n"
+"        // of a pinned `self`, has no `Drop` impl, isn't `repr(packed)`, and "
+"is\n"
+"        // only `Unpin` when `F` is.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:40
+msgid ""
+"**Point:** a pinned value can still be replaced in place (`Pin::set`) or "
+"reached through a field (projection). Hand-written projection is `unsafe`, "
+"and its proof is about the whole type."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:44
+msgid ""
+"A pinned value can't move, but it can be replaced: `Pin::set` runs the old "
+"value's destructor where it is, then writes the new value at the same "
+"address."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:46
+msgid ""
+"`Timeout` needs `Pin<&mut F>` for its field to call `poll`. Getting one is a "
+"projection with [`map_unchecked_mut`](https://doc.rust-lang.org/std/pin/"
+"struct.Pin.html#method.map_unchecked_mut), and the `SAFETY:` comment lists "
+"what makes it sound: the [conditions for structural pinning](https://"
+"doc.rust-lang.org/std/pin/index.html#choosing-pinning-to-be-structural-for-"
+"field)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:51
+msgid ""
+"Every item in that comment is a promise about the whole type, not this line: "
+"add a `Drop` impl that moves `inner` later, and this block becomes unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/06-moving.md:53
+msgid ""
+"`pin-project` and `pin-project-lite` generate the projection and check those "
+"promises at compile time."
+msgstr ""

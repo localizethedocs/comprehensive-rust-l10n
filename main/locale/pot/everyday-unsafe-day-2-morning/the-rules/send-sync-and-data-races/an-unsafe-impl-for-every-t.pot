@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:1
+msgid "An `unsafe impl` for Every `T`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:3
+msgid "`unsafe impl<T>` promises it for every `T`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:4
+msgid "The caller picks `T`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:5
+msgid "Is this `unsafe impl` sound? Which `T` breaks it?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:16
+msgid ""
+"// SAFETY:\n"
+"        // - `*self.0` is never mutated.\n"
+"        // - `self.0` is valid for aligned reads of initialized `T` for the "
+"entire\n"
+"        //   `&self` borrow, because it came from `Box::into_raw`, is never "
+"freed,\n"
+"        //   and is only accessed as `&T`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:24
+msgid ""
+"// SAFETY: `LeakyBox` owns its `T`, so sending it sends the only pointer.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:31
+msgid ""
+"**Question:** students find the `T` that breaks `unsafe impl<T> Send`: "
+"`Rc<u8>`, because the caller picks `T`. The answer is on [Add the Bound](06-"
+"add-the-bound.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:35
+msgid ""
+"`T` is chosen by the caller, so it's caller input, like a function argument."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:36
+msgid ""
+"Ask: \"Is this sound? Which `T` breaks it?\" [Add the Bound](06-add-the-"
+"bound.md) has the answer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:38
+msgid ""
+"Answer: `get` is sound, but the `unsafe impl` is unsound. We're emulating a "
+"`Box`, so we should copy [`Box`'s requirements](https://doc.rust-lang.org/"
+"std/boxed/struct.Box.html#impl-Send-for-Box%3CT,+A%3E). `T = Rc<u8>`: keep "
+"one clone, send a `LeakyBox` holding another. Two threads then update one "
+"reference count."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/05-every-t.md:43
+msgid ""
+"Possible wrong answer: \"the `SAFETY:` comment is true, so it's fine.\" It's "
+"true about pointer ownership, but not whether `T` can be sent across threads."
+msgstr ""

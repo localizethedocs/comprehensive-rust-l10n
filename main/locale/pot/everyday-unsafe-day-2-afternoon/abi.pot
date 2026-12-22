@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:1
+msgid "ABI"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:3
+msgid "This afternoon: wrap `logparse`, a small C library."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:4
+msgid "A handle with a lifecycle: new, feed, free."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:5
+msgid "C calls us back for every record."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:8
+msgid "// logparse.h: parses syslog lines.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:9
+msgid "// Opaque handle.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:11
+msgid "// Seven strings, valid only during the callback.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:16
+msgid "// NULL on failure.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:17
+msgid "// `cb` may be NULL.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:18
+msgid "// 0, or -1 on error.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:25
+msgid ""
+"**Goal:** students can declare C functions and structs whose types and "
+"layout match C, and know the compiler can't check either, so they generate "
+"bindings. **Arc:** the `logparse` header → hand-written `unsafe extern` → "
+"wrong return types → `#[repr(C)]` → nullable callbacks as `Option` → "
+"generate them with `bindgen` → exercises."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:31
+msgid ""
+"This library is the whole afternoon: bindings now, then [a safe wrapper](03-"
+"where-the-unsafe-goes.md), [the callback](05-ffi.md), and [a review](06-"
+"reviewing-an-unsound-diff.md) of someone else's changes to it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:34
+msgid ""
+"Open Compiler Explorer with this header in a C pane and an empty Rust pane "
+"next to it. Every example today fits there, with no build system."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:36
+msgid ""
+"Ask: \"What does this header promise, and what does it leave to the docs?\" "
+"The types are in the header. Who frees what, how long `rec` lives, and which "
+"thread runs `cb` are only in comments."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/01-abi.md:39
+msgid ""
+"Lifecycle: `lp_new`, any number of `lp_feed`s, then exactly one `lp_free`. C+"
+"+ developers will want a destructor; that's where we're headed."
+msgstr ""

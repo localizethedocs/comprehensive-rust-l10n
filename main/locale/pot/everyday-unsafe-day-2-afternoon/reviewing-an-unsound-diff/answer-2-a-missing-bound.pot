@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:1
+msgid "Answer 2: A Missing Bound"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:3
+msgid "Safe caller: a handler that captures an `Rc`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:4
+msgid "Two threads update one reference count: a data race."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:5
+msgid "`unsafe impl<H> Send` sends `H` too. Fix: require `H: Send`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:11
+msgid "// The C parser.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:12
+msgid "// Called on the library's worker thread.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:14
+msgid ""
+"// SAFETY: The C library permits use from any thread, one thread at a time,\n"
+"// and `H: Send` lets the handler go with it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:23
+msgid ""
+"**Answer:** a handler that captures an `Rc`, with a clone kept on this "
+"thread (a data race on its count), then the takeaway: an `unsafe impl` "
+"promises for every `H`, so require `H: Send`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:27
+msgid ""
+"The `SAFETY:` comment was true about `raw` and silent about `H`. An `unsafe "
+"impl` is a promise for every `H` the caller can choose."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:29
+msgid ""
+"Not a fix: \"`H` must be `Send`\" in a doc comment. The caller picks `H`, "
+"and the compiler only checks bounds."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/06-reviewing-an-unsound-diff/04-missing-bound-answer.md:31
+msgid ""
+"Same bug as `LeakyBox` in [An `unsafe impl` for Every `T`](../../day2-"
+"morning/09-send-sync-and-data-races/05-every-t.md) (`unsafe impl<T> Send for "
+"LeakyBox<T> {}`, with no `T: Send`), fixed the same way in [Add the Bound]"
+"(../../day2-morning/09-send-sync-and-data-races/06-add-the-bound.md)."
+msgstr ""

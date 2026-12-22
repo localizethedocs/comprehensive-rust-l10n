@@ -1,0 +1,117 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:1
+msgid "Not Every Rule Is Settled"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:3
+msgid "The rules live in documents."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:4
+msgid "Some are still being decided."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:5
+msgid "This course: the settled ones."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:6
+msgid "At the edge: ask an expert."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:8
+msgid "Question"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:8
+msgid "Status"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:8
+msgid "This course"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:10
+msgid "Dereference a null pointer?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:10
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:11
+msgid "UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:10
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:11
+msgid "Never"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:11
+msgid "Read an uninitialized `u8`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:12
+msgid "Make a `&mut u8` to uninitialized memory?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:12
+msgid "Not settled"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:12
+msgid "Use `MaybeUninit`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:17
+msgid ""
+"**Point:** the UB rules live in documents and some aren't settled yet; this "
+"course stays on the settled side, and says when to ask an expert."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:20
+msgid ""
+"The documents: the Rust Reference's [\"Behavior considered undefined\"]"
+"(https://doc.rust-lang.org/reference/behavior-considered-undefined.html) "
+"list, and the `# Safety` sections in the standard library docs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:23
+msgid ""
+"The Reference says its list isn't exhaustive. Some rules, like exactly how "
+"`&mut` aliasing works, are still being decided. Memory models for them "
+"exist, but they aren't final."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:26
+msgid ""
+"\"Uninitialized\" means memory nothing has written yet, like a fresh "
+"`malloc`. It isn't \"some unknown byte\": reading it as a `u8` is UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:28
+msgid ""
+"Unsettled means \"may become UB\". Code that relies on it may be fine with "
+"today's compiler and break with the next one."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:30
+msgid ""
+"So stay on the settled side: \"use [`MaybeUninit`](https://doc.rust-lang.org/"
+"std/mem/union.MaybeUninit.html#initialization-invariant) everywhere\" avoids "
+"the third row (\"Make a `&mut u8` to uninitialized memory?\") entirely."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/03-undefined-behavior/08-unsettled.md:34
+msgid "**Bridge to next:** So who is responsible for keeping them?"
+msgstr ""

@@ -1,0 +1,159 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:1
+msgid "Move It into a Type"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:3
+msgid "A slice carries its own length."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:4
+msgid "A `Result` can't be ignored silently."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:5
+msgid "Nothing left for `# Safety`: a safe `fn`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:7
+msgid "\\#"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:7
+msgid "From the header"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:7
+msgid "If the caller gets it wrong"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:7
+msgid "Goes in"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:9
+msgid "1"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:9
+msgid "`buf` is at least `len` bytes"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:9
+msgid "C writes past the buffer: UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:9
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:11
+msgid "`# Safety`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:10
+msgid "2"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:10
+msgid "Returns `-1` on error"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:10
+msgid "The error is ignored: a bug"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:10
+msgid "`# Errors`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:11
+msgid "3"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:11
+msgid "Leaves `*out` unwritten"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:11
+msgid "Reading an uninitialized `*out`: UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:16
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:17
+msgid ""
+"/// `buf` must be at least `len` bytes. Returns -1 on error and leaves\n"
+"    /// `*out` unwritten.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:23
+msgid ""
+"/// Fills `buf` and returns how many bytes were written.\n"
+"///\n"
+"/// # Errors\n"
+"///\n"
+"/// Returns `FillError` if the library reports an error.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:31
+msgid ""
+"// SAFETY: `buf` is valid for writes of `buf.len()` bytes, and `out` is a\n"
+"    // live `usize`, valid for writes.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:40
+msgid ""
+"**Walk through first:** An `extern \"C\"` declaration of `lib_fill`, then a "
+"safe `fill` that takes `&mut [u8]`, starts `out` at `0`, calls `lib_fill`, "
+"and returns a `Result`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:44
+msgid ""
+"**Point:** move each requirement into a type (a slice, a `Result`, an "
+"initialized `out`) and nothing is left for `# Safety`, so `fill` is safe."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:47
+msgid "Row 1: `&mut [u8]` makes \"at least `len` bytes\" true by construction."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:48
+msgid "Row 2: the `Result` puts the error in the caller's face."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:49
+msgid ""
+"Row 3: `out` is initialized before the call, and only returned on success."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:50
+msgid ""
+"Everything moved into types, so `fill` is a safe function. What can't move "
+"into a type stays in `# Safety`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:52
+msgid ""
+"Starting `out` at `0` is the conservative choice. An `*out` that might not "
+"be written is a natural fit for `MaybeUninit`, which is Day 2's "
+"[Initialization](../../day2-morning/04-initialization.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/05-move-it-into-a-type.md:55
+msgid ""
+"`size_t` is `usize` here. Day 2 afternoon's [ABI](../../day2-afternoon/01-"
+"abi.md) section is precise about C types."
+msgstr ""

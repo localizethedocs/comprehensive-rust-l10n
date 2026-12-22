@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:1
+msgid "Exercise: The Wrong Input"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:3
+msgid ""
+"`lookup` compiles. Write a safe `main` that uses its result after the "
+"`Config` is dropped."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:5
+msgid "Fix `lookup`'s signature so your `main` doesn't compile."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:6
+msgid ""
+"Change `as_ref` so the compiler would have rejected the wrong signature."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:10
+msgid ""
+"// Simulated C library: `const char *cfg_get(const cfg_t *, const char "
+"*key);`\n"
+"// Docs: \"The result is owned by the config, and valid until `cfg_free`.\"\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:23
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// `p` must point to a live `T` that nothing mutates for all of `'a`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:28
+msgid "// SAFETY: The caller upholds this function's `# Safety` section.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:33
+msgid ""
+"// Safety invariant: `raw` came from `Box::into_raw`. Only `Drop` frees it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:39
+msgid "\"user\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:39
+msgid "\"ferris\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:46
+msgid "// SAFETY: By the invariant on `raw`, nothing else frees it.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:50
+msgid "// Two reference inputs, so elision needs help.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:53
+msgid "// SAFETY: `cfg.raw` is live, by the invariant on `raw`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:58
+msgid "// SAFETY: `p` points into `cfg`, which nothing mutates.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:63
+msgid "\"use `lookup`'s result after the `Config` is gone\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:69
+msgid ""
+"**Goal:** a lifetime tied to the wrong input is as bad as none; tie it to "
+"the owner the result points into."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:72
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:73
+msgid ""
+"Bigger hint: the hostile caller: `let v = { let cfg = Config::load(); "
+"lookup(&cfg, \"user\") };`. A string literal key makes `'a` `'static`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:77
+msgid "If stuck on the fix: the result points into which input?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:78
+msgid ""
+"If they say \"`'a` came from an input, so it's tied\": tied to which input? "
+"Does `as_ref` care which?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/10-picking-the-lifetime-of-a-raw-borrow/07-exercises/02-the-wrong-input.md:80
+msgid ""
+"For `as_ref`: what extra argument would force `'a` to come from a real "
+"borrow?"
+msgstr ""

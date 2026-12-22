@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:1
+msgid "FFI"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:3
+msgid "The wrapper keeps its state in a `Pin<Box<State>>`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:4
+msgid "C stores a `void*` to it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:5
+msgid "C calls `on_record(user, rec)` for every record."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:6
+msgid "`on_record` turns `user` back into `&mut State`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:37
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:38
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:61
+msgid "\"C\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:55
+msgid "// C's `user` pointer points here.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:57
+msgid ""
+"/// # Safety\n"
+"///\n"
+"/// `user` points to a live `State` that nothing else is using.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:62
+msgid "// SAFETY: By this function's precondition.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:69
+msgid ""
+"// SAFETY:\n"
+"        // - `raw` is live: `new` made it, and only this `drop` frees it.\n"
+"        // - So C won't call `on_record` after this, and `state` can go.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:73
+msgid "// `state`'s box is freed after this.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:78
+msgid "// SAFETY: `lp_new` has no preconditions.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:80
+msgid "\"lp_new failed\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:82
+msgid "// SAFETY: The `State` doesn't move: we only take its address.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:84
+msgid ""
+"// SAFETY:\n"
+"        // - `raw` is live: it isn't null, and only `Parser`'s `drop` frees "
+"it.\n"
+"        // - `user` stays valid until `lp_free`: the `State` is pinned, and\n"
+"        //   `drop` calls `lp_free` before its box is freed.\n"
+"        // - So C may pass `user` to `on_record` until `lp_free`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:98
+msgid ""
+"**Goal:** students can review an FFI boundary for panics, reentrancy, and "
+"threads, and export Rust functions to C. **Arc:** the callback's `void*` to "
+"a pinned `State` → a panic → re-entry and a second `&mut` → another thread "
+"and `set_var` → exporting to C → questions for every boundary → exercise."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:103
+msgid ""
+"Teach Pinning before this section. Where the `unsafe` Goes can be skipped: "
+"the code here shows everything this section needs."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:105
+msgid ""
+"This is where the pieces meet: the bindings from [ABI](01-abi.md) and the "
+"pinned heap value from [Pinning on the Heap](04-pinning/05-heap.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:107
+msgid ""
+"`Parser::new` calls `lp_new`, boxes and pins a `State`, and passes "
+"`lp_set_callback(raw, Some(on_record), user)`. C keeps `user` until "
+"`lp_free`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:109
+msgid ""
+"Until when? `State` must stay put until C can no longer call back, so "
+"`Parser`'s `Drop` calls `lp_free` before the box is freed. Fields are "
+"dropped after `drop` returns, so that order comes for free."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/05-ffi.md:112
+msgid ""
+"Ask: \"What can go wrong inside `on_record`?\" Collect answers. The usual "
+"ones are [a panic](05-ffi/01-panics.md), [a second `&mut`](05-ffi/02-re-"
+"entry.md), and [another thread](05-ffi/03-other-thread.md)."
+msgstr ""

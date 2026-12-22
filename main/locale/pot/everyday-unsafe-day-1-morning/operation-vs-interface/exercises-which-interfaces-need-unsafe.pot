@@ -1,0 +1,36 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises.md:1
+msgid "Exercises: Which Interfaces Need `unsafe`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises.md:3
+msgid "A Stack of Numbers"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises.md:4
+msgid "Each exercise is followed by its solution."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises.md:9
+msgid ""
+"**Goal:** deciding which methods need an `unsafe` interface, by finding "
+"every method that writes a field the safety invariant names."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/07-operation-vs-interface/07-exercises.md:12
+msgid ""
+"\"A Safe `ColorId::new`\" is in [Bonus Exercises](../09-bonus-exercises.md), "
+"for students who want more."
+msgstr ""

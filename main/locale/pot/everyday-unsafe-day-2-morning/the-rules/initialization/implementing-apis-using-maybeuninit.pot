@@ -1,0 +1,93 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:1
+msgid "Implementing APIs Using `MaybeUninit`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:3
+msgid "Implementing APIs using `MaybeUninit`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:5
+msgid "Two common implementations of deferred initialization."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:14
+msgid ""
+"**Initialize elementwise**. Usually the point of deferred init. Requires "
+"internal `unsafe`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:23
+msgid ""
+"// SAFETY:\n"
+"    // - `(*p).x` is in bounds: `p` is from `val`, a live\n"
+"    //   `&mut MaybeUninit<Foo>`, so it points to all of a `Foo`'s bytes, "
+"and\n"
+"    //   field `x` lies inside them.\n"
+"    // - `&raw mut` doesn't read the uninitialized `x` or make a `&mut u8`.\n"
+"    // - So `x` is valid for aligned writes of a `u8`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:30
+msgid ""
+"// SAFETY:\n"
+"    // - `(*p).y` is in bounds, and isn't read, for the same reasons as "
+"`x`.\n"
+"    // - So `y` is valid for aligned writes of a `u16`, and doesn't overlap "
+"`x`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:35
+msgid ""
+"// SAFETY:\n"
+"    // - `x` and `y` are both valid for aligned writes.\n"
+"    // - We initialize all fields of `Foo`, letting us treat it as init.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:51
+msgid ""
+"**Point:** initializing field by field takes `unsafe`, raw field pointers, "
+"and a `SAFETY:` comment that lists every field."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:54
+msgid ""
+"Field by field: `&raw mut (*p).x` makes a field pointer without making a "
+"`&mut Foo` to uninitialized memory. `ptr::addr_of_mut!((*p).x)` is the older "
+"spelling, now [soft-deprecated](https://doc.rust-lang.org/std/ptr/"
+"macro.addr_of_mut.html)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:58
+msgid ""
+"`*x = 10` is fine here only because `u8` has no drop glue. For a `String` "
+"field, use `x.write(...)`, as in [Assignment vs `write`](06-assign-vs-"
+"write.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:61
+msgid ""
+"Forget one field, and `assume_init_mut` is UB. The `SAFETY:` comment is "
+"where you list every field."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/04-initialization/11-implementing-apis-using-maybeuninit.md:63
+msgid ""
+"`Foo` has one padding byte (`size_of::<Foo>()` is 4), and `fill_in` never "
+"writes it. That's fine: a struct is initialized when its fields are, and "
+"padding may stay uninitialized. Padding only matters if you expose `Foo`'s "
+"raw bytes, for example as a `&[u8]`: then safe code could read an "
+"uninitialized byte."
+msgstr ""

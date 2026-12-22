@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:1
+msgid "What `unsafe` Doesn't Do"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:3
+msgid "The borrow checker still runs."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:4
+msgid "Types are still checked."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:5
+msgid "It unlocks a few extra operations."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:12
+msgid "// Still an error: `unsafe` doesn't turn off borrowck.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:13
+msgid "\"{first}\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:21
+msgid ""
+"**Walk through first:** \"This is the borrow-checker example from the start "
+"of the section: take `&v[0]`, `push`, then print `first`. The only change is "
+"that the body is now inside an `unsafe` block.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:25
+msgid ""
+"**Point:** `unsafe` turns off no checks: the borrow checker and type checks "
+"still run, and it only unlocks a few extra operations."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:28
+msgid ""
+"The same code as [Purpose of `unsafe`](../01-purpose-of-unsafe.md), inside "
+"`unsafe`. Same error."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:30
+msgid ""
+"[The extra operations](https://doc.rust-lang.org/reference/unsafety.html): "
+"dereference a raw pointer, call an `unsafe fn`, access a `static mut`, read "
+"a `union` field, and `unsafe impl` a trait. There are a few more, such as "
+"`unsafe extern` blocks."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:34
+msgid ""
+"Usual wrong answer: \"`unsafe` turns off Rust's checks.\" It turns off none "
+"of them. It only permits these operations."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/01-purpose-of-unsafe/06-doesnt-do.md:36
+msgid "**Bridge to next:** What happens when the human is wrong?"
+msgstr ""

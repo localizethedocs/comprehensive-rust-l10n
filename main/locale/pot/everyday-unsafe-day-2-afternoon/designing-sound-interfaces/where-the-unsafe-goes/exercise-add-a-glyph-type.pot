@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:1
+msgid "Exercise: Add a `Glyph` Type"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:3
+msgid "`last_glyph_width` is unsound. Find a `&str` that makes it UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:4
+msgid "Add a `Glyph` type with one checked constructor."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:5
+msgid "Make `Font::advance` take a `Glyph`, and make it safe."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:6
+msgid "No `unsafe` outside `Font::advance`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:10
+msgid ""
+"/// Advance widths for the 95 printable ASCII characters, `' '..='~'`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:21
+msgid ""
+"/// # Safety\n"
+"    ///\n"
+"    /// The caller must ensure that `i < 95`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:25
+msgid "// SAFETY: The caller guarantees that `i < 95`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:33
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:42
+msgid "' '"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:33
+msgid "'~'"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:34
+msgid "// SAFETY: `c` is one of the 95 chars from `' '` to `'~'`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:43
+msgid "// SAFETY: Text is printable ASCII, so this is below 95.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:49
+msgid "\"hi there\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:50
+msgid "\"hi!\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:56
+msgid ""
+"**Goal:** spot a `SAFETY:` comment that assumes unchecked input, then hand "
+"back the proof in a `Glyph` type so `Font::advance` becomes safe."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:59
+msgid ""
+"Do this exercise first. Short on time: skip [The Checked/Unchecked Pair](02-"
+"the-checked-unchecked-pair.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:62
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:63
+msgid ""
+"Hint: what does the `SAFETY:` comment assume about `text`? Who checks it?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:64
+msgid ""
+"Bigger hint: `\"café\"` reads `advance[201]`. `\"hi\\n\"` overflows the "
+"subtraction: a panic in debug builds, a huge index in release builds."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:66
+msgid ""
+"If they make `last_glyph_width` an `unsafe fn`: is that sound? Who has to "
+"prove it then?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:68
+msgid "Ask: \"What would break `Glyph`?\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/03-where-the-unsafe-goes/07-exercises/01-add-a-glyph-type.md:69
+msgid "Ask: \"What if `Font` held a `Vec<u8>` of any length?\""
+msgstr ""

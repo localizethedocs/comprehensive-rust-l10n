@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Comprehensive Rust 🦀\n"
-"POT-Creation-Date: 2026-05-19T11:02:32Z\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -31,24 +31,31 @@ msgstr ""
 
 #: src/unsafe-deep-dive/setup.md:30
 msgid ""
+"`cargo xtask install-tools` needs the prerequisites listed in the "
+"repository's [README](https://github.com/google/comprehensive-rust#setup), "
+"including Bazel."
+msgstr ""
+
+#: src/unsafe-deep-dive/setup.md:33
+msgid ""
 "```console\n"
 "$ git clone --depth=1 https://github.com/google/comprehensive-rust.git\n"
 "Cloning into 'comprehensive-rust'...\n"
 "...\n"
 "$ cd comprehensive-rust\n"
-"$ cargo install-tools\n"
+"$ cargo xtask install-tools\n"
 "...\n"
-"$ cargo serve # then open http://127.0.0.1:3000/ in a browser\n"
+"$ cargo xtask serve # then open http://127.0.0.1:3000/ in a browser\n"
 "```"
 msgstr ""
 
-#: src/unsafe-deep-dive/setup.md:43
+#: src/unsafe-deep-dive/setup.md:46
 msgid ""
 "Ask everyone to confirm that everyone is able to execute `rustc` with a "
 "version newer than 1.87."
 msgstr ""
 
-#: src/unsafe-deep-dive/setup.md:46
+#: src/unsafe-deep-dive/setup.md:49
 msgid ""
 "For those people who do not, tell them that we'll resolve that in the break."
 msgstr ""

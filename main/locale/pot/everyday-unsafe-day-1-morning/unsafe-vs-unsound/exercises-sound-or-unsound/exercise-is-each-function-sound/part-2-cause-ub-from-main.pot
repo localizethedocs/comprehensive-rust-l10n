@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:1
+msgid "Part 2: Cause UB from `main`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:3
+msgid ""
+"[Part 1](../01-is-each-function-sound.md)'s answer: `midpoint` and `pair_at` "
+"are unsound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:5
+msgid "For each one, write a call in `main` that causes UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:6
+msgid "Follow every `# Safety` section you call."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:10
+msgid "/// Returns the middle element.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:13
+msgid "// SAFETY: `v.len() / 2` is less than `v.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:16
+msgid "/// Returns element `i`, wrapping around at the end.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:19
+msgid "// SAFETY: `i % v.len()` is less than `v.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:22
+msgid ""
+"/// Returns elements `i` and `i + 1`.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that `i < v.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:29
+msgid "// SAFETY: The caller guarantees that `i` is in bounds.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:32
+msgid ""
+"/// Returns the last element.\n"
+"///\n"
+"/// # Safety\n"
+"///\n"
+"/// The caller must ensure that `v` is non-empty.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:39
+msgid ""
+"// SAFETY: The caller guarantees `v.len() >= 1`, so `v.len() - 1` is in\n"
+"    // bounds.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:45
+msgid "// TODO: For each unsound function, a call that causes UB.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:51
+msgid ""
+"**Walk through first:** \"The same four functions as Part 1. The only new "
+"thing is a `TODO` in `main`: one call per unsound function that causes UB.\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:53
+msgid ""
+"**Answer is on the next slide** ([Part 3: Fix the Contracts](02-fix-the-"
+"contracts.md)): `midpoint(&[])`, and `pair_at(&[7], 0)`, which follows "
+"`pair_at`'s `# Safety` section."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:57
+msgid ""
+"**Goal:** proving a function unsound by writing a caller that follows every "
+"`# Safety` section and still causes UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:60
+msgid ""
+"Answer to [Exercise: Is Each Function Sound?](../01-is-each-function-"
+"sound.md): `midpoint` is safe and unsound, `wrapping_get` safe and sound, "
+"`pair_at` `unsafe` and unsound, `last_unchecked` `unsafe` and sound."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:64
+msgid "Hints:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:65
+msgid ""
+"Bigger hint: `midpoint`'s `SAFETY:` comment is false for an empty slice."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound/08-exercises/01-is-each-function-sound/01-cause-ub.md:66
+msgid ""
+"Hint for `pair_at`: how many indices does the body read? How many does the "
+"`# Safety` section cover?"
+msgstr ""

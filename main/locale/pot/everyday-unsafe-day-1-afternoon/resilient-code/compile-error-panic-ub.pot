@@ -1,0 +1,133 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:1
+msgid "Compile Error > Panic > UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:3
+msgid "Fail as early as you can."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:4
+msgid "A compile error beats a panic."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:5
+msgid "A panic beats UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:7
+msgid "Fails as"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:7
+msgid "You find out..."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:7
+msgid "`Image::new`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:9
+msgid "Compile error"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:9
+msgid "When building"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:9
+msgid "`const _: () = assert!(usize::BITS >= 64);`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:10
+msgid "Panic"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:10
+msgid "At the bad input"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:10
+msgid "`checked_mul`, then `.expect(\"image too big\")`"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:11
+msgid "UB"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:11
+msgid "Maybe never, maybe later"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:11
+msgid "`w * h * 4` wraps, then `red` reads past the end"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:17
+msgid "// Safety invariant: `rgba.len() == w * h * 4`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:21
+msgid "// `red(x, y)` reads `rgba[(y * w + x) * 4]` with `get_unchecked`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:23
+msgid "// Wraps on 32-bit targets.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:32
+msgid ""
+"**Walk through first:** The table ranks three ways `Image::new` from "
+"Contextually Sound can fail, best to worst; the code below is that "
+"`Image::new`."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:36
+msgid ""
+"**Point:** fail as early as you can: a compile error beats a panic, and a "
+"panic beats UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:39
+msgid "The ladder the whole day has been climbing."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:40
+msgid ""
+"The logger's [Fix 1: Stay Safe](../../day1-morning/06-fixing-an-unsound-"
+"logger/02-fix-1-stay-safe.md) (`Handler<'a>` holds a `&'a mut Logger`) "
+"turned UB into a compile error. `first_or_assert`'s `assert!(!x.is_empty())` "
+"before `get_unchecked(0)`, in [Soundly reading a slice](../../day1-morning/"
+"07-operation-vs-interface/05-soundly-reading-a-slice.md), turned UB into a "
+"panic. The ESP32 `cfg` (`#[cfg(all(target_arch = \"xtensa\", feature = "
+"\"esp32\"))]`) in [The Sibling Chip](02-sibling-chip.md) made the wrong "
+"build fail to compile."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:48
+msgid ""
+"For `Image`, either the compile error or the panic is fine. Which one to "
+"pick depends on whether 32-bit targets matter to you."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:50
+msgid ""
+"Close the section: the question for every `unsafe` review is \"can any safe "
+"caller, on any target we support, cause UB?\""
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/05-resilient-code/06-ladder.md:52
+msgid "**Bridge to next:** Who exactly do you have to be sound for?"
+msgstr ""

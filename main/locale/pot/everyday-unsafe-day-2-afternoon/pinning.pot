@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:1
+msgid "Pinning"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:3
+msgid "A C++ move runs a move constructor."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:4
+msgid "A Rust move is a `memcpy`. No code runs."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:5
+msgid "The moved-from Rust value is gone: no destructor."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:6
+msgid "So C++ objects can rely on their address. Rust ones can't."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:11
+msgid "// A C++ move runs code: the new object fixes up the registration.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:22
+msgid ""
+"**Goal:** students can explain why a Rust move (a `memcpy`) breaks a C++ "
+"object that relies on its address, and use `Pin` so safe code can't move it. "
+"**Arc:** C++ vs. Rust moves → registering `this` goes stale → `Box` isn't "
+"enough → `Pin` → on the stack → on the heap → replacing and projection → "
+"until when? → leaking is fine → exercise."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:28
+msgid ""
+"C++ developers know this pattern: observers, intrusive lists, and "
+"`std::string`'s small-string buffer all depend on the object's address, and "
+"the move constructor keeps them correct."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:31
+msgid ""
+"Rust has no move constructors. Moving a value copies its bytes, and the old "
+"location is treated as uninitialized. Nothing gets a chance to update "
+"`Registry`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:34
+msgid ""
+"Ask: \"What happens if Rust code moves a `Widget`?\" The registry still "
+"points at the old address. [Registering `this`](04-pinning/01-registers-"
+"this.md) shows it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning.md:37
+msgid ""
+"Teams that need C++ objects in Rust often work around this in ways that "
+"create debt. This hour is the alternative: `Pin`."
+msgstr ""

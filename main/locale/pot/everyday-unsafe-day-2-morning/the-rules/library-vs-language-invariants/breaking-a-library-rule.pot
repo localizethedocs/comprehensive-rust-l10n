@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:1
+msgid "Breaking a Library Rule"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:3
+msgid ""
+"[`from_utf8_unchecked`](https://doc.rust-lang.org/std/str/"
+"fn.from_utf8_unchecked.html#safety) requires UTF-8."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:5
+msgid "Latin-1 `é` is one byte, `0xE9`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:6
+msgid "Which line goes wrong? Who's at fault?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:10
+msgid "b\"caf\\xE9\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:10
+msgid "// Latin-1, not UTF-8.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:16
+msgid "// SAFETY: Our logs are always ASCII.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:18
+msgid "\"{}\""
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:24
+msgid ""
+"**Question:** students find which line goes wrong and who's at fault (UB "
+"later in `chars()`; the `unsafe` block is at fault). The answer is on [UB "
+"Later, in Safe Code](02-ub-later.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:28
+msgid ""
+"Ask: \"Which line goes wrong?\" Then: \"Where would it crash, and who's at "
+"fault?\" [UB Later, in Safe Code](02-ub-later.md) has the answers."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:30
+msgid ""
+"Expected: the `unsafe` line breaks the rule, but nothing happens there. "
+"`chars()` may go wrong later, in safe code. The `unsafe` block is at fault."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/01-breaking-library-rule.md:32
+msgid ""
+"Usual wrong answers: \"the `unsafe` line is UB right away\", by analogy with "
+"a `bool` holding 2; and \"`chars()` has the bug, since that's where it "
+"crashes\"."
+msgstr ""

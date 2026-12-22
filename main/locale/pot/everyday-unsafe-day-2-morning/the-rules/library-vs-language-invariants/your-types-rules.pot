@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:1
+msgid "Your Type's Rules"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:3
+msgid "`head < buf.len()` is a library invariant."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:4
+msgid "Write it on the field."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:5
+msgid "`unsafe` code may rely on it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:6
+msgid "Each write to `head` comments why it's still `< buf.len()`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:11
+msgid "// Safety invariant: `head < buf.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:18
+msgid "// Maintains the invariant on `head`: `0 < len == buf.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:23
+msgid "// SAFETY: `head < buf.len()`, by the invariant on `head`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:28
+msgid ""
+"// Maintains the invariant on `head`: `x % buf.len()` is `< buf.len()`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:36
+msgid ""
+"**Point:** your type can add its own rule (`head < buf.len()`), written on "
+"the field as a safety invariant that `unsafe` code relies on."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:39
+msgid ""
+"The compiler knows nothing about `head < buf.len()`. It's a rule this module "
+"adds on top of the language."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:41
+msgid ""
+"The `SAFETY:` comment in `current` cites the invariant instead of a local "
+"check."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:43
+msgid ""
+"Writing a private field isn't `unsafe`, so there's no `SAFETY:` comment on a "
+"write. \"Maintains the invariant on `head`\" mirrors \"by the invariant on "
+"`head`\", so a reviewer can grep for both. With unsafe fields (RFC 3458, not "
+"stable yet), `head` could be declared `unsafe`. Then writing it needs an "
+"`unsafe` block, and this comment becomes a `SAFETY:` comment."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/06-library-vs-language-invariants/03-your-types-rules.md:48
+msgid ""
+"Ask: \"Which functions do you have to read to trust `current`?\" Every one "
+"that writes `head` or `buf`: `new` and `advance`."
+msgstr ""

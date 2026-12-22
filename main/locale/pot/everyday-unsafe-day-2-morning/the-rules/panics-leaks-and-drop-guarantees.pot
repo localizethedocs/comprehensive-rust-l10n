@@ -1,0 +1,58 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees.md:1
+msgid "Panics, Leaks, and Drop Guarantees"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees.md:3
+msgid "Every value is dropped exactly once."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees.md:4
+msgid "Safe Rust does that for you."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees.md:5
+msgid "`unsafe` code tracks it by hand."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees.md:22
+msgid ""
+"**Goal:** students keep `unsafe` code sound when the code it calls panics: "
+"leaks are safe and double drops aren't, so soundness can't depend on a "
+"destructor. **Arc:** every value dropped once → leaking is safe → callers "
+"can panic → the predicate that panics: who's at fault? → fix: leak → fix: a "
+"guard → don't count on a destructor → exercise."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees.md:28
+msgid ""
+"The other end of the lifecycle from [Initialization](04-initialization.md). "
+"There, `MaybeUninit` made you start the lifecycle by hand. Here, panics and "
+"leaks end it early or not at all."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees.md:31
+msgid ""
+"[`ptr::read`](https://doc.rust-lang.org/std/ptr/fn.read.html#ownership-of-"
+"the-returned-value) copies the bits out, and now two places think they own "
+"the value. Ownership in safe Rust prevents exactly that."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/05-panics-leaks-and-drop-guarantees.md:34
+msgid ""
+"Ask: \"Which arrow can safe code skip?\" Drop: [leaking is safe](05-panics-"
+"leaks-and-drop-guarantees/01-leaking-is-safe.md). Running drop twice never "
+"is."
+msgstr ""

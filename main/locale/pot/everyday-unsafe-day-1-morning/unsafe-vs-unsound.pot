@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound.md:1
+msgid "Unsafe vs Unsound"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound.md:3
+msgid ""
+"Rust has an `unsafe` keyword, so calling code \"unsafe\" means it uses that "
+"keyword. When discussing memory safety in Rust, these are the key terms:"
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound.md:6
+msgid ""
+"**Undefined Behavior**: Some state that _must_ be unreachable is reached "
+"anyway."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound.md:8
+msgid ""
+"**Unsafe**: The compiler cannot prove that undefined behavior is impossible."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound.md:9
+msgid "**Unsound**: The author mislabeled some encapsulated `unsafe` code."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound.md:14
+msgid ""
+"**Opens with:** What is the contract in Rust? Soundness: a safe signature "
+"promises that every caller is fine."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound.md:17
+msgid ""
+"**Goal:** students can tell unsafe (code the compiler can't check) from "
+"unsound (a wrong label: safe code can cause UB), and point at the code at "
+"fault even when every test passes. **Arc:** three words → the soundness "
+"property → a lamp that works → until someone touches it → green tests → "
+"labels and wiring → the renovation → `push_byte` is at fault → exercises."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound.md:23
+msgid ""
+"Three words, one line each, no code yet. Write them on the board: the rest "
+"of the course uses them."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound.md:25
+msgid ""
+"UB: a rule was broken. Unsafe: the compiler can't check this code. Unsound: "
+"safe code can cause UB through it."
+msgstr ""
+
+#: src/everyday-unsafe/day1-morning/05-unsafe-vs-unsound.md:27
+msgid ""
+"Usual confusion: \"unsafe\" and \"unsound\" sound alike. Unsafe is syntax "
+"you can grep for. Unsound is a bug."
+msgstr ""

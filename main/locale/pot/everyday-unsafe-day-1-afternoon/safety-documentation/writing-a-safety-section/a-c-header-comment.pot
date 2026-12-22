@@ -1,0 +1,60 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/02-c-header-comment.md:1
+msgid "A C Header Comment"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/02-c-header-comment.md:3
+msgid "A header comment is a contract."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/02-c-header-comment.md:4
+msgid "Which parts belong in `# Safety`?"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/02-c-header-comment.md:7
+msgid ""
+"/* Fills buf with data and writes the number of bytes to *out.\n"
+"   buf must be at least len bytes.\n"
+"   Returns -1 on error and leaves *out unwritten. */"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/02-c-header-comment.md:15
+msgid ""
+"**Answer is on the next slide** ([UB or Just a Bug?](03-ub-or-bug.md)): its "
+"table rows are the three items: `buf` is at least `len` bytes, returns `-1` "
+"on error, leaves `*out` unwritten."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/02-c-header-comment.md:19
+msgid ""
+"**Question:** students list the requirements and promises in the C header "
+"comment: the buffer size, the `-1` return, and `*out` left unwritten. The "
+"answer is on [UB or Just a Bug?](03-ub-or-bug.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/02-c-header-comment.md:23
+msgid ""
+"You're wrapping this C function. Read the comment like a `# Safety` section."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/02-c-header-comment.md:24
+msgid ""
+"Ask the class to list each requirement and promise in it. Expect three: the "
+"buffer size, the `-1` return, and `*out` left unwritten."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/04-writing-a-safety-section/02-c-header-comment.md:26
+msgid "Don't sort them yet. [UB or Just a Bug?](03-ub-or-bug.md) does that."
+msgstr ""

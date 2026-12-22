@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:1
+msgid "Pinning on the Heap"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:3
+msgid "`Box::pin(value)` pins a value on the heap."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:4
+msgid "Moving the `Box` doesn't move the value."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:5
+msgid "So its address can go to C as a `void*`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:18
+msgid ""
+"// Moves the futures themselves between the two allocations. Harmless here,\n"
+"    // but not after they've been polled and hold pointers into themselves.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:24
+msgid ""
+"// Fine: this moves the boxes, not the futures.\n"
+"    // `Pin` won't give out a `&mut` to the future inside, so the futures\n"
+"    // themselves can't be swapped.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:33
+msgid ""
+"**Point:** `Box::pin` keeps a value at one heap address for its whole life, "
+"even as the box moves, which is what a C `void *user` needs."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:36
+msgid ""
+"The first half is [Why a `Box` Isn't Enough](02-box-isnt-enough.md) again, "
+"with futures: `mem::swap` through `&mut` moves them. The second half is the "
+"fix: a `Vec` of `Pin<Box<..>>` can be reordered freely, because that only "
+"moves the boxes."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:40
+msgid ""
+"A `Pin<Box<T>>` can be stored in a struct, returned, and sent around, and "
+"the `T` stays at one address the whole time. That's what a C++ object or a C "
+"library's `void *user` needs."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:43
+msgid ""
+"Preview of [FFI](../05-ffi.md): the wrapper keeps its callback state in a "
+"`Pin<Box<State>>` and gives C a pointer to it."
+msgstr ""
+
+#: src/everyday-unsafe/day2-afternoon/04-pinning/05-heap.md:45
+msgid ""
+"Ask: \"Until when is that `void*` valid?\" Until the box is dropped. [Until "
+"It's Dropped](07-until-dropped.md) makes that precise."
+msgstr ""

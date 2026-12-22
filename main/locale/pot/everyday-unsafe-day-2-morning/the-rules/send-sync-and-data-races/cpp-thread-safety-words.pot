@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:1
+msgid "C++ Thread-Safety Words"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:3
+msgid "You already know these words."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:4
+msgid "They map onto `Send` and `Sync`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:6
+msgid "C++ term"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:6
+msgid "Promise"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:6
+msgid "Rust"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:8
+msgid "Thread-safe"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:8
+msgid "Any calls from any threads, at once"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:8
+msgid "`Sync` (and usually `Send`)"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:9
+msgid "Thread-compatible"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:9
+msgid "Concurrent `const` calls are OK"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:9
+msgid "`Send`, and usually `Sync`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:10
+msgid "Thread-unsafe"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:10
+msgid "Not even concurrent `const` calls"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:10
+msgid "Not `Sync`, maybe not `Send`"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:14
+msgid ""
+"**Point:** C++'s thread-safe, thread-compatible, and thread-unsafe map onto "
+"`Sync` and `Send`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:17
+msgid ""
+"Thread-compatible is the common case: `const` methods map to `&self`, and "
+"mutating methods to `&mut self`. The borrow checker then does the locking "
+"discipline for you."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:20
+msgid ""
+"Thread-safe types take `&self` even for mutation, using locks or atomics "
+"inside, like `Mutex` or `AtomicU32`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:22
+msgid ""
+"Thread-unsafe types aren't `Sync`, and if they depend on thread-local state, "
+"aren't `Send` either. `Rc` is one."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/09-send-sync-and-data-races/01-cpp-thread-safety.md:24
+msgid ""
+"Cut candidate: this slide can fold into the speaker notes of [`Send`, "
+"`Sync`, and Data Races](../09-send-sync-and-data-races.md)."
+msgstr ""

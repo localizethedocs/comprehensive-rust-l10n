@@ -1,0 +1,86 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:1
+msgid "A Bullet with a Clock"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:3
+msgid ""
+"[`str::as_bytes_mut`](https://doc.rust-lang.org/std/"
+"primitive.str.html#method.as_bytes_mut): valid UTF-8 when the borrow ends."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:5
+msgid "Bytes may change in between."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:6
+msgid "Every requirement has a \"when\"."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:10
+msgid ""
+"// SAFETY: `as_bytes_mut` requires valid UTF-8 when the borrow ends. Only\n"
+"    // ASCII lowercase bytes change, each into another ASCII byte, so every\n"
+"    // UTF-8 sequence stays valid. (`str::make_ascii_uppercase` does this "
+"safely.)\n"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:16
+msgid "b'a'"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:16
+msgid "b'A'"
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:24
+msgid ""
+"**Walk through first:** `upcase_ascii` takes `as_bytes_mut` on `s`, then "
+"loops over the bytes and subtracts `b'a' - b'A'` from each ASCII lowercase "
+"one. The `SAFETY:` comment says when the bytes must be valid."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:28
+msgid ""
+"**Point:** every requirement has a \"when\". `as_bytes_mut`'s bytes may be "
+"invalid UTF-8 in between, but must be valid when the borrow ends."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:31
+msgid ""
+"[The docs](https://doc.rust-lang.org/std/"
+"primitive.str.html#method.as_bytes_mut): the caller must ensure the bytes "
+"are valid UTF-8 before the borrow ends and the `str` is used again. Using a "
+"`str` that isn't valid UTF-8 is UB."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:34
+msgid ""
+"So this contract has a clock: it can be false for a while, then must be true."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:35
+msgid ""
+"The C port that breaks it: a Latin-1 trick that subtracts `0x20` from bytes "
+"`0xE0..=0xFE`. In UTF-8, those bytes start multi-byte sequences, so the "
+"result isn't UTF-8 when the borrow ends."
+msgstr ""
+
+#: src/everyday-unsafe/day1-afternoon/02-reading-a-safety-section/05-a-bullet-with-a-clock.md:38
+msgid ""
+"Ask: \"When must [`set_len`'s bullets](01-two-bullets.md) hold?\" (1: "
+"`new_len <= capacity()`; 2: elements `old_len..new_len` initialized.) At the "
+"call. Every requirement has a \"when\"."
+msgstr ""

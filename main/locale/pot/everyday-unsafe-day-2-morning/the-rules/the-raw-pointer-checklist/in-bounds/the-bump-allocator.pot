@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Comprehensive Rust 🦀\n"
+"POT-Creation-Date: 2026-12-22T15:29:29Z\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:1
+msgid "The Bump Allocator"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:3
+msgid ""
+"[In Bounds](../04-in-bounds.md): the `sub` that computes `begin - 1` is UB."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:4
+msgid "`alloc` checks `new > end` before it uses `new`."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:5
+msgid "Is that check enough?"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:9
+msgid ""
+"// Safety invariant: `next` and `end` point into (or one past the end of)\n"
+"    // the same allocation, and `next <= end`.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:17
+msgid "// SAFETY: Checked right below.\n"
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:29
+msgid ""
+"**Question:** students work out that checking `new > end` after the `add` is "
+"too late: the `add` was already UB. The answer is on [Check Before You "
+"Compute](02-check-before-compute.md)."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:33
+msgid ""
+"Answer to the question on [In Bounds](../04-in-bounds.md) (first bullet): "
+"computing the pointer is the UB, read or not."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:35
+msgid "Same rule as [In Bounds](../04-in-bounds.md), in a real allocator."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:36
+msgid ""
+"Ask: \"`alloc` checks `new > end`. Is that enough?\" [Check Before You "
+"Compute](02-check-before-compute.md) has the answer."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:38
+msgid ""
+"Expected: no. By the time it compares, the `add` was already UB, and the "
+"compiler may assume `new <= end` and delete the check."
+msgstr ""
+
+#: src/everyday-unsafe/day2-morning/07-the-raw-pointer-checklist/04-in-bounds/01-check-before-compute.md:40
+msgid ""
+"Usual wrong answer: \"the `if` catches it, and nothing reads `new` before "
+"then.\""
+msgstr ""
